@@ -29,6 +29,45 @@ img,video{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:
 .lat{font-family:SG,sans-serif;direction:ltr;unicode-bidi:isolate}
 section{scroll-margin-top:70px}
 
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;color:#fff;clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+.intro.out{clip-path:inset(0 0 100% 0)}
+.intro.gone{display:none}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 40% at 50% 45%,rgba(232,64,28,.25),transparent 70%);opacity:0;animation:glow 1.6s .5s ease forwards}
+@keyframes glow{to{opacity:1}}
+.ib{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.mark{width:clamp(110px,14vw,170px);height:auto;overflow:visible}
+.mark .leg{stroke-dasharray:44 60;stroke-dashoffset:50;animation:draw .7s cubic-bezier(.65,0,.35,1) forwards}
+.mark .leg2{animation-delay:.12s}
+.mark .hd{transform-origin:32px 13px;transform:scale(0);animation:pop .5s .55s cubic-bezier(.34,1.8,.5,1) forwards}
+.mark .arc{stroke-dasharray:30 40;stroke-dashoffset:34;animation:draw .6s .8s cubic-bezier(.65,0,.35,1) forwards}
+.mark .spark{opacity:0;transform-origin:44px 40px;animation:spark .7s 1.3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes spark{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(2.4)}}
+.wm{display:flex;font-family:SG,sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,72px);letter-spacing:-.03em;direction:ltr;overflow:hidden;line-height:1.1;padding-bottom:.08em}
+.wm span{display:inline-block;transform:translateY(110%);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.wm .r{color:var(--red2)}
+@keyframes up{to{transform:none}}
+.tl{font-family:SG,sans-serif;font-size:13px;letter-spacing:.42em;color:#8C909C;direction:ltr;opacity:0;animation:fade .8s 1.9s forwards;text-transform:uppercase}
+@keyframes fade{to{opacity:1}}
+.ibar{position:absolute;bottom:-40px;left:50%;width:160px;height:2px;background:rgba(255,255,255,.1);transform:translateX(-50%);overflow:hidden}
+.ibar i{position:absolute;inset:0;background:var(--red2);transform:scaleX(0);transform-origin:left;animation:load 2.3s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes load{to{transform:scaleX(1)}}
+.skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:SG;font-size:12px;letter-spacing:.2em;color:#6B707C;text-transform:uppercase}
+.skip:hover{color:#fff}
+body.intro-on{overflow:hidden}
+body.intro-on .hero .rv{opacity:0!important;transform:translateY(36px)!important}
+/* header logo micro-animation */
+.brand svg .bl{stroke-dasharray:44 60;stroke-dashoffset:50;animation:draw .9s .2s cubic-bezier(.65,0,.35,1) forwards}
+.brand svg .ba{stroke-dasharray:30 40;stroke-dashoffset:34;animation:draw .7s .8s cubic-bezier(.65,0,.35,1) forwards}
+.brand:hover svg .ba{animation:redraw .8s cubic-bezier(.65,0,.35,1)}
+@keyframes redraw{0%{stroke-dashoffset:34}100%{stroke-dashoffset:0}}
+.brand:hover svg{transform:rotate(-6deg)}
+.brand svg{transition:transform .5s cubic-bezier(.34,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+
 /* header */
 .hdr{position:fixed;top:0;right:0;left:0;z-index:50;color:#fff;transition:background .35s,box-shadow .35s}
 .hdr.solid{background:rgba(14,17,24,.82);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 1px 0 var(--lineD)}
@@ -286,10 +325,25 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+ <div class="ib">
+  <svg class="mark" viewBox="0 0 64 64" fill="none" stroke-linecap="round">
+   <path class="leg" d="M32 16 17 52" stroke="#F4F1EA" stroke-width="5" pathLength="44"/>
+   <path class="leg leg2" d="M32 16l15 36" stroke="#F4F1EA" stroke-width="5" pathLength="44"/>
+   <circle class="hd" cx="32" cy="13" r="3.8" fill="#F4F1EA" stroke="none"/>
+   <path class="arc" d="M20 40q12-9 24 0" stroke="#E8401C" stroke-width="5.5" pathLength="30"/>
+   <circle class="spark" cx="44" cy="40" r="6" stroke="#FF6A45" stroke-width="1.5"/>
+  </svg>
+  <div class="wm" id="wm"></div>
+  <div class="tl">Web · Brand · Animation</div>
+  <div class="ibar"><i></i></div>
+ </div>
+ <button class="skip" id="skip">Skip</button>
+</div>
 <header class="hdr" id="hdr">
  <div class="wrap">
   <a class="brand" href="#" aria-label="AhmadEngArt">
-   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E2430"/><circle cx="32" cy="13" r="3.5" fill="#F4F1EA"/><path d="M32 16 17 52M32 16l15 36" stroke="#F4F1EA" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M20 40q12-9 24 0" stroke="#E8401C" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg>
+   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E2430"/><circle cx="32" cy="13" r="3.5" fill="#F4F1EA"/><path class="bl" d="M32 16 17 52M32 16l15 36" stroke="#F4F1EA" stroke-width="5" stroke-linecap="round" fill="none" pathLength="44"/><path class="ba" d="M20 40q12-9 24 0" stroke="#E8401C" stroke-width="5.5" stroke-linecap="round" fill="none" pathLength="30"/></svg>
    <span>Ahmad<em>Eng</em>Art</span>
   </a>
   <nav class="nav" aria-label="Main">
@@ -601,6 +655,18 @@ document.addEventListener('click',e=>{
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.cm[data-open]');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.click()}});
 $('#burger').onclick=()=>$('#mnav').classList.add('on');
+
+
+/* intro */
+(()=>{const it=$('#intro');if(!it)return;
+ let seen=false;try{seen=sessionStorage.getItem('intro')==='1'}catch(_){}
+ if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){it.classList.add('gone');return}
+ document.body.classList.add('intro-on');
+ $('#wm').innerHTML=[...'AhmadEngArt'].map((c,i)=>`<span class="${i>=5&&i<8?'r':''}" style="animation-delay:${.55+i*.045}s">${c}</span>`).join('');
+ const end=()=>{if(it.classList.contains('out'))return;it.classList.add('out');document.body.classList.remove('intro-on');try{sessionStorage.setItem('intro','1')}catch(_){}
+  setTimeout(()=>it.classList.add('gone'),1050)};
+ setTimeout(end,2700);$('#skip').onclick=end;it.addEventListener('click',end);
+})();
 
 /* language */
 const html=document.documentElement;
