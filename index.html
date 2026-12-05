@@ -328,7 +328,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
    <div class="stack rv" id="stack" aria-label="Featured projects"></div>
   </div>
   <div class="hstats">
-   <div><b><span class="cn" data-n="7">0</span><em>+</em></b><span class="fa">وب‌سایت و فروشگاه زنده</span><span class="en">Live sites and stores</span></div>
+   <div><b><span class="cn" data-n="8">0</span><em>+</em></b><span class="fa">وب‌سایت و فروشگاه زنده</span><span class="en">Live sites and stores</span></div>
    <div><b><span class="cn" data-n="3">0</span></b><span class="fa">برند و هویت بصری</span><span class="en">Brands and identities</span></div>
    <div><b>2D<em>/</em>3D</b><span class="fa">انیمیشن زنده در مرورگر</span><span class="en">Live animation in the browser</span></div>
    <div><b><span class="cn" data-n="100">0</span><em>%</em></b><span class="fa">فارسی و راست‌چین از پایه</span><span class="en">Persian and RTL by design</span></div>
@@ -475,6 +475,13 @@ const CASES=[
   tags:['E-commerce','Fashion','UI/UX','RTL','Responsive'],
   more:{fa:['هیرو مجله‌ای با تایپوگرافی نسخ و لاتین سریف','افزودن سریع به سبد با انتخاب سایز، بدون باز کردن صفحه‌ی محصول','فیلتر هم‌زمان دسته و سایز، و نمایش سایزهای ناموجود','بخش «خرید کل استایل» با نقاط تعاملی روی عکس','راهنمای سایز، جنس پارچه و شرایط تعویض در صفحه‌ی محصول'],en:['Editorial hero pairing Naskh with a Latin serif','Quick add with size picker, straight from the product grid','Combined category and size filters, with sold-out sizes shown','A "shop the look" section with hotspots on the photo','Size guide, fabric and returns details on every product']},
   facts:[[T('نقش','Role'),T('طراحی رابط، تجربه کاربری و پیاده‌سازی','UI, UX and front-end build')],[T('سال','Year'),'2026'],[T('پلتفرم','Platform'),T('وب، دسکتاپ و موبایل','Web, desktop and mobile')]]},
+ {id:'ayla',f:'web',url:'ayla/',host:'ayla · demo',bg:'#E9D3C7',img:'work/web-ayla.webp',gal:['work/web-ayla.webp','work/web-ayla-mobile.webp','work/web-ayla-flow.webp'],
+  lab:T('سالن زیبایی · طراحی رابط و پیاده‌سازی','Beauty salon · UI design & build'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),
+  t:T('آیلا','AYLA'),
+  d:T('سایت یک استودیو زیبایی با الهام از سالن‌های مطرح دنیا: منوی خدمات و قیمت، رزرو آنلاین چهارمرحله‌ای، معرفی متخصص‌ها و کارت هدیه.','A beauty studio site inspired by the world\'s leading salons: service menu with prices, four-step online booking, the artists and gift cards.'),
+  tags:['UI/UX','Booking flow','Editorial','RTL','Responsive'],
+  more:{fa:['رزرو آنلاین چهارمرحله‌ای: خدمت، متخصص، روز و ساعت با تقویم شمسی، و خلاصه‌ی نهایی','منوی خدمات با مدت و قیمت هر خدمت و امکان انتخاب چند خدمت با هم','اسلایدر قبل و بعد برای نمایش نتیجه‌ی کار','رزرو مستقیم با هر متخصص از روی کارتش','کارت هدیه با انتخاب مبلغ، ساعت کاری زنده و دکمه‌ی رزرو ثابت در موبایل'],en:['Four-step online booking: service, artist, day and time on a Persian calendar, then a summary','Service menu with duration and price, with multiple services in one booking','A before/after slider to show results','Book directly with any artist from their card','Gift cards with amount picker, live opening hours and a sticky booking button on mobile']},
+  facts:[[T('نقش','Role'),T('طراحی رابط، تجربه کاربری و پیاده‌سازی','UI, UX and front-end build')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('برند خیالی؛ برای نمونه‌کار','Fictional brand, made for the portfolio')]]},
  {id:'darspol',f:'shop',url:'https://darspol.ir',host:'darspol.ir',bg:'#DCE9E1',img:'work/web-darspol.webp',gal:['work/web-darspol.webp'],
   lab:T('فروشگاه اینترنتی · طراحی و توسعه','Online store · design & development'),c:0,st:T('فعال و در حال فروش','Live and selling'),
   t:T('درس‌پل','Darspol'),
@@ -559,7 +566,7 @@ mg.insertAdjacentHTML('beforeend',MORE.map((m,i)=>[m,i]).filter(([m])=>m.kind===
 
 $('#svc').innerHTML=SVC.map(s=>`<div class="sv rv"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="st rv"><div class="n">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-$('#mq').innerHTML=Array(2).fill(['MASIR','NILA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#mq').innerHTML=Array(2).fill(['MASIR','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
 $('#yr').textContent=new Date().getFullYear();
 
 /* hero stack */
