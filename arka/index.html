@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آرکا | فروشگاه لوازم دیجیتال</title>
+<meta name="description" content="آرکا، فروشگاه آنلاین گوشی، لپ‌تاپ، هدفون، ساعت هوشمند و تجهیزات گیمینگ با گارانتی اصلی و ارسال اکسپرس.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0C0E'/%3E%3Cpath d='M18 46 32 16l14 30' stroke='%23D7FF3B' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 36h16' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#0B0C0E;--bg2:#121317;--card:#16181D;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --tx:#F3F4F6;--mut:#9BA0AA;--dim:#6B707A;--acc:#D7FF3B;--acc2:#8B5CF6;--hot:#FF5A3C;
+  --r:22px;--max:1280px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;font-size:15px;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.en{font-family:SG,Vazirmatn,sans-serif;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+
+/* announcement */
+.ann{background:var(--acc);color:#0B0C0E;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
+.ann .track{display:inline-flex;gap:48px;padding:8px 0;animation:mq 38s linear infinite}
+.ann span{display:inline-flex;align-items:center;gap:10px}
+.ann span::before{content:"";width:6px;height:6px;border-radius:50%;background:#0B0C0E}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(11,12,14,.72);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-family:SG;font-size:10px;letter-spacing:.32em;color:var(--mut);font-weight:500;line-height:1}
+nav.main{display:flex;gap:4px}
+nav.main a{padding:8px 14px;border-radius:999px;color:var(--mut);font-size:14px;transition:.25s}
+nav.main a:hover{color:var(--tx);background:var(--line)}
+.search{flex:1;max-width:380px;margin-inline-start:auto;position:relative}
+.search input{width:100%;height:44px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);padding:0 46px 0 16px;outline:none;transition:.25s}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(215,255,59,.12)}
+.search svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:18px;color:var(--mut)}
+.icons{display:flex;gap:6px}
+.ib{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);transition:.25s}
+.ib:hover{border-color:var(--acc);color:var(--acc)}
+.ib svg{width:20px;height:20px}
+.badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#0B0C0E;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:.3s var(--ease)}
+.badge.on{transform:scale(1)}
+.badge.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
+.burger{display:none}
+
+/* hero */
+.hero{padding:36px 0 24px}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;min-height:600px}
+.hcopy{background:radial-gradient(120% 90% at 100% 0%,#1d2130 0%,var(--bg2) 55%);border:1px solid var(--line);border-radius:32px;padding:56px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hcopy::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(215,255,59,.16),transparent 65%);left:-140px;bottom:-160px;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--acc);border:1px solid rgba(215,255,59,.3);padding:6px 14px;border-radius:999px;width:max-content}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pl 1.8s infinite}
+@keyframes pl{50%{opacity:.35}}
+.hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1.12;font-weight:850;letter-spacing:-.02em;margin:26px 0 18px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{color:var(--mut);font-size:17px;max-width:460px}
+.hcta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;transition:.3s var(--ease);white-space:nowrap}
+.btn-acc{background:var(--acc);color:#0B0C0E}
+.btn-acc:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(215,255,59,.6)}
+.btn-ghost{border:1px solid var(--line2)}
+.btn-ghost:hover{background:var(--line)}
+.btn svg{width:18px;height:18px}
+.hstats{display:flex;gap:36px;margin-top:44px;position:relative;z-index:1}
+.hstats b{display:block;font-size:26px;font-weight:800}
+.hstats span{color:var(--dim);font-size:13px}
+.hvis{position:relative;border-radius:32px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.hvis img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.6s var(--ease)}
+.hvis:hover img{transform:scale(1.08)}
+.hvis .tag1,.hvis .tag2{position:absolute;background:rgba(18,19,23,.66);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:18px;padding:14px 18px}
+.hvis .tag1{top:24px;right:24px}
+.hvis .tag1 small{color:var(--mut);font-size:12px;display:block}
+.hvis .tag1 b{font-size:18px}
+.hvis .tag2{bottom:24px;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hvis .tag2 .pr{font-size:20px;font-weight:800}
+.hvis .tag2 .pr s{font-size:13px;color:var(--dim);font-weight:400;margin-inline-start:8px}
+.mini{height:44px;padding:0 18px;font-size:14px}
+
+/* sections */
+section{scroll-margin-top:72px;padding:72px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.sh h2{font-size:clamp(28px,3.2vw,42px);font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.sh p{color:var(--mut);margin-top:6px}
+.kick{font-family:SG;font-size:12px;letter-spacing:.3em;color:var(--acc);display:block;margin-bottom:10px}
+.link{color:var(--mut);display:inline-flex;gap:8px;align-items:center;font-size:14px;transition:.2s}
+.link:hover{color:var(--acc)}
+
+/* categories bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.cat{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;isolation:isolate}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),transparent 55%);z-index:-1}
+.cat:hover img{transform:scale(1.07)}
+.cat .ct{position:absolute;bottom:20px;right:22px;left:22px;display:flex;justify-content:space-between;align-items:end}
+.cat h3{font-size:21px;font-weight:800}
+.cat small{color:rgba(255,255,255,.7);font-size:13px}
+.cat .go{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);display:grid;place-items:center;transition:.3s}
+.cat:hover .go{background:var(--acc);color:#0B0C0E;transform:rotate(-45deg)}
+.cat .go svg{width:18px}
+.c1{grid-column:span 2;grid-row:span 2}.c2{grid-column:span 2}.c5{grid-column:span 2}
+
+/* deals */
+.deals{background:linear-gradient(180deg,transparent,#101116 30%,#101116 70%,transparent)}
+.timer{display:flex;gap:8px;direction:ltr}
+.timer div{background:var(--card);border:1px solid var(--line2);border-radius:14px;min-width:64px;text-align:center;padding:8px 6px}
+.timer b{display:block;font-family:SG;font-size:24px;font-weight:700;line-height:1.1}
+.timer span{font-size:11px;color:var(--mut)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.railnav{display:flex;gap:8px}
+.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:.2s}
+.railnav button:hover{background:var(--acc);color:#0B0C0E;border-color:var(--acc)}
+.railnav svg{width:18px}
+
+/* product card */
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;transition:.35s var(--ease);position:relative}
+.pc:hover{border-color:var(--line2);transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+.pimg{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#1e2026;cursor:pointer}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.pc:hover .pimg img{transform:scale(1.06)}
+.off{position:absolute;top:10px;right:10px;background:var(--hot);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.new{position:absolute;top:10px;right:10px;background:var(--acc);color:#0B0C0E;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.fav{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;background:rgba(11,12,14,.55);backdrop-filter:blur(8px);display:grid;place-items:center;transition:.25s}
+.fav svg{width:18px;transition:.25s}
+.fav.on svg{fill:var(--hot);stroke:var(--hot)}
+.fav:hover{transform:scale(1.1)}
+.qv{position:absolute;bottom:10px;left:10px;right:10px;height:40px;border-radius:12px;background:rgba(11,12,14,.7);backdrop-filter:blur(10px);font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:.3s var(--ease)}
+.pc:hover .qv{opacity:1;transform:none}
+.pb{padding:14px 6px 4px;display:flex;flex-direction:column;flex:1}
+.pmeta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}
+.stars{color:#FFC94D;display:inline-flex;align-items:center;gap:4px}
+.stars span{color:var(--mut)}
+.pc h3{font-size:16px;font-weight:700;margin:6px 0 2px;cursor:pointer}
+.pc h3 .en{color:var(--mut);font-weight:500;font-size:13px;display:block}
+.dots{display:flex;gap:6px;margin:8px 0 12px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line2)}
+.pfoot{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:10px}
+.price{font-weight:800;font-size:17px;line-height:1.3}
+.price small{font-size:12px;color:var(--mut);font-weight:500}
+.price s{display:block;font-size:12px;color:var(--dim);font-weight:400}
+.add{width:44px;height:44px;border-radius:14px;background:var(--tx);color:#0B0C0E;display:grid;place-items:center;transition:.25s var(--ease);flex-shrink:0}
+.add:hover{background:var(--acc);transform:rotate(90deg)}
+.add svg{width:20px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),#FFB13C);border-radius:3px}
+.sold{font-size:12px;color:var(--mut);margin-top:6px}
+
+/* shop */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{white-space:nowrap;flex-shrink:0;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);font-size:14px;transition:.25s}
+.tab:hover{color:var(--tx)}
+.tab[aria-pressed=true]{background:var(--tx);color:#0B0C0E;border-color:var(--tx);font-weight:700}
+.sel{height:42px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);padding:0 16px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:60px 0}
+.pc.hide{display:none}
+
+/* promo banner */
+.promo{position:relative;border-radius:32px;overflow:hidden;min-height:440px;display:flex;align-items:center;isolation:isolate;border:1px solid var(--line)}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.promo::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,12,14,.92) 0%,rgba(11,12,14,.55) 45%,transparent 75%);z-index:-1}
+.promo .pt{padding:56px;max-width:560px}
+.promo h2{font-size:clamp(30px,4vw,54px);font-weight:850;line-height:1.2;margin:10px 0 14px}
+.promo p{color:#C9CCD3;margin-bottom:28px}
+.specs{display:flex;gap:28px;margin-bottom:30px}
+.specs b{display:block;font-family:SG;font-size:28px;color:var(--acc)}
+.specs span{font-size:13px;color:var(--mut)}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tr .ti{width:48px;height:48px;border-radius:14px;background:rgba(215,255,59,.1);color:var(--acc);display:grid;place-items:center;margin-bottom:16px}
+.tr .ti svg{width:24px}
+.tr h3{font-size:17px;margin-bottom:4px}
+.tr p{color:var(--mut);font-size:14px}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
+.rv p{color:#D5D8DE}
+.rv .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0B0C0E}
+.rv .who small{display:block;color:var(--dim);font-size:12px}
+
+/* newsletter */
+.nl{background:var(--acc);color:#0B0C0E;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+.nl>*{min-width:0}
+.nl h2{font-size:clamp(28px,3.4vw,44px);font-weight:850;line-height:1.2}
+.nl p{opacity:.75;margin-top:8px}
+.nl form{display:flex;background:#0B0C0E;border-radius:999px;padding:6px;gap:6px}
+.nl input{flex:1;background:none;border:0;outline:none;color:#fff;padding:0 18px;min-width:0}
+.nl button{height:50px;padding:0 24px;border-radius:999px;background:var(--acc);font-weight:800}
+.nl .big{position:absolute;left:-10px;bottom:-60px;font-family:SG;font-weight:700;font-size:220px;opacity:.07;line-height:1;pointer-events:none}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:72px;padding:56px 0 28px;color:var(--mut);font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.fg h4{color:var(--tx);font-size:15px;margin-bottom:14px}
+.fg ul{list-style:none;display:grid;gap:8px}
+.fg a:hover{color:var(--acc)}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:40px;padding-top:24px;flex-wrap:wrap}
+.sig{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sig .by{color:var(--tx)}
+.sig .by b{font-family:SG;letter-spacing:.02em}
+.tg{display:inline-flex;align-items:center;gap:8px;direction:ltr;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--tx);transition:.2s}
+.tg:hover{border-color:#29A9EB}
+.tg svg{width:22px;height:22px}
+.pill{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;background:rgba(18,19,23,.82);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:999px;padding:6px 14px 6px 6px;font-size:12px;color:var(--mut);direction:ltr;transition:.3s}
+.pill:hover{color:var(--tx);border-color:var(--acc)}
+.pill i{width:24px;height:24px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#0B0C0E;font-style:normal;font-weight:800;font-family:SG;font-size:12px}
+.pill b{color:var(--tx);font-family:SG}
+
+/* drawer & modal */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:60;opacity:0;pointer-events:none;transition:.35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--bg2);border-right:1px solid var(--line2);z-index:70;transform:translateX(-100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:19px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:22px;line-height:1}
+.x:hover{border-color:var(--acc);color:var(--acc)}
+.ship{padding:16px 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.ship .bar i{background:var(--acc);transition:width .5s var(--ease)}
+.items{flex:1;overflow-y:auto;padding:12px 24px}
+.it{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center;animation:in .4s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateX(-12px)}}
+.it img{width:76px;height:76px;border-radius:14px;object-fit:cover}
+.it h4{font-size:14px}
+.it small{color:var(--dim);font-size:12px;display:block}
+.it .ip{font-weight:700;font-size:14px;margin-top:4px}
+.qty{display:flex;align-items:center;border:1px solid var(--line2);border-radius:999px;height:34px}
+.qty button{width:32px;height:32px;font-size:16px}
+.qty span{min-width:22px;text-align:center;font-size:14px}
+.rm{font-size:12px;color:var(--dim);margin-top:6px;display:block;text-align:center}
+.rm:hover{color:var(--hot)}
+.df{padding:20px 24px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:8px}
+.row.t{color:var(--tx);font-size:18px;font-weight:800;margin:14px 0 18px}
+.df .btn{width:100%}
+.dempty{text-align:center;color:var(--mut);padding:80px 20px}
+.dempty svg{width:56px;margin:0 auto 14px;opacity:.4}
+
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;pointer-events:none}
+.mbox{width:min(980px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:28px;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(24px) scale(.98);transition:.4s var(--ease);pointer-events:none;position:relative}
+.modal.on .mbox{opacity:1;transform:none;pointer-events:auto}
+.mbox .x{position:absolute;top:16px;left:16px;z-index:2;background:var(--bg2)}
+.mimg{background:#1e2026;min-height:420px}
+.mimg img{width:100%;height:100%;object-fit:cover}
+.mb{padding:36px}
+.mb .kick{margin-bottom:6px}
+.mb h2{font-size:28px;line-height:1.3}
+.mb .desc{color:var(--mut);margin:12px 0 18px}
+.opt{margin-bottom:18px}
+.opt label{font-size:13px;color:var(--mut);display:block;margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);font-size:14px;transition:.2s}
+.chip[aria-pressed=true]{border-color:var(--acc);background:rgba(215,255,59,.1);color:var(--acc)}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 3px var(--bg2);transition:.2s}
+.sw[aria-pressed=true]{border-color:var(--acc)}
+.spec{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 22px}
+.spec td{padding:9px 0;border-bottom:1px solid var(--line)}
+.spec td:first-child{color:var(--mut);width:42%}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mfoot .price{font-size:24px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);opacity:0;visibility:hidden;background:var(--tx);color:#0B0C0E;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;z-index:90;transition:.45s var(--ease);display:flex;align-items:center;gap:10px;box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:12px}
+
+.mnav{position:fixed;inset:0;z-index:75;background:var(--bg);padding:24px;transform:translateX(100%);transition:.45s var(--ease);display:flex;flex-direction:column;gap:8px}
+.mnav.on{transform:none}
+.mnav a{font-size:26px;font-weight:800;padding:10px 0;border-bottom:1px solid var(--line)}
+
+.rv-in{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-in.vis{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  nav.main{display:none}.burger{display:grid}
+  .hgrid{grid-template-columns:1fr;min-height:0}.hvis{aspect-ratio:4/3}
+  .grid{grid-template-columns:repeat(3,1fr)}.rail{grid-auto-columns:calc((100% - 32px)/3)}
+  .trust{grid-template-columns:repeat(2,1fr)}.revs{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .hd{gap:10px;height:64px}.search{display:none}.icons{margin-inline-start:auto}
+  .hcopy{padding:34px 26px;border-radius:24px}.hvis{border-radius:24px}
+  .hstats{gap:22px}.hstats b{font-size:21px}
+  section{padding:52px 0}
+  .sh{flex-direction:column;align-items:start}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:10px}
+  .c1{grid-row:span 1}.c5{grid-column:span 2}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}.rail{grid-auto-columns:72%}
+  .pc{padding:8px;border-radius:18px}.pc h3{font-size:14px}.price{font-size:15px}.add{width:38px;height:38px;border-radius:12px}
+  .qv{display:none}
+  .promo{min-height:520px;align-items:end}.promo::after{background:linear-gradient(0deg,rgba(11,12,14,.95) 20%,transparent 80%)}.promo .pt{padding:28px}
+  .trust,.revs{grid-template-columns:1fr}
+  .nl{grid-template-columns:minmax(0,1fr);padding:34px 22px}.nl .big{font-size:140px}
+  .cat h3{font-size:17px}.cat .go{width:36px;height:36px}
+  .mbox{grid-template-columns:1fr}.mimg{min-height:0}.mimg img{height:auto;aspect-ratio:1}.mb{padding:24px}
+  .fg{grid-template-columns:1fr}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+  .pill{bottom:12px;left:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ann" aria-label="اطلاعیه"><div class="track" id="ann"></div></div>
+
+<header>
+  <div class="wrap hd">
+    <a href="#" class="logo" aria-label="آرکا، صفحه اصلی">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#16181D"/><path d="M18 46 32 16l14 30" stroke="#D7FF3B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 36h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      <span>آرکا<small>ARKA DIGITAL</small></span>
+    </a>
+    <nav class="main" aria-label="دسته‌ها">
+      <a href="#shop" data-go="phone">موبایل</a><a href="#shop" data-go="laptop">لپ‌تاپ و تبلت</a><a href="#shop" data-go="audio">صوتی</a><a href="#shop" data-go="watch">ساعت هوشمند</a><a href="#shop" data-go="gaming">گیمینگ</a>
+    </nav>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="جست‌وجو در بین ۱۲۰۰ کالا…" aria-label="جست‌وجو">
+    </label>
+    <div class="icons">
+      <button class="ib" id="favBtn" aria-label="علاقه‌مندی‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9-9.2C1.7 7.4 4 4 7.4 4c2 0 3.4 1.1 4.6 2.6C13.2 5.1 14.6 4 16.6 4 20 4 22.3 7.4 21 10.8 19 15.6 12 20 12 20z"/></svg><span class="badge" id="favCount">۰</span></button>
+      <button class="ib" id="cartBtn" aria-label="سبد خرید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="badge" id="cartCount">۰</span></button>
+      <button class="ib burger" id="burger" aria-label="منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:28px">
+  <div class="wrap hgrid">
+    <div class="hcopy rv-in">
+      <div>
+        <span class="eyebrow"><i></i>تازه رسید · نسل جدید Aura</span>
+        <h1>صدایی که<br>دنیا را <em>بی‌صدا</em><br>می‌کند.</h1>
+        <p class="lead">هدفون Aura Max با حذف نویز تطبیقی، ۶۰ ساعت شارژ و صدای فضایی. با گارانتی ۱۸ ماهه و ارسال همان‌روز در تهران.</p>
+        <div class="hcta">
+          <button class="btn btn-acc" data-quick="1">خرید Aura Max<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+          <a class="btn btn-ghost" href="#shop">همه‌ی محصولات</a>
+        </div>
+      </div>
+      <div class="hstats">
+        <div><b class="cnt" data-n="48000">۰</b><span>مشتری راضی</span></div>
+        <div><b class="cnt" data-n="1200">۰</b><span>کالای اصل</span></div>
+        <div><b>۴٫۹ ★</b><span>امتیاز خریداران</span></div>
+      </div>
+    </div>
+    <div class="hvis rv-in">
+      <img src="img/hero.webp" alt="هدفون مشکی روی پس‌زمینه‌ی تیره" fetchpriority="high">
+      <div class="tag1"><small>حذف نویز</small><b class="en">−42 dB</b></div>
+      <div class="tag2"><div><small style="color:var(--mut);font-size:12px">Aura Max · هدفون بی‌سیم</small><div class="pr" id="heroPrice"></div></div><button class="btn btn-acc mini" data-add="1">افزودن به سبد</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="cats">
+  <div class="wrap">
+    <div class="sh rv-in"><div><span class="kick">CATEGORIES</span><h2>هر چیزی که روشن می‌شود</h2></div><a class="link" href="#shop">مشاهده‌ی همه ←</a></div>
+    <div class="bento">
+      <div class="cat c1 rv-in" data-go="phone"><img src="img/phone-dark.webp" alt="" loading="lazy"><div class="ct"><div><h3>موبایل</h3><small>۲۴۰ مدل</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div></div>
+      <div class="cat c2 rv-in" data-go="laptop"><img src="img/desk.webp" alt="" loading="lazy"><div class="ct"><div><h3>لپ‌تاپ و تبلت</h3><small>۱۸۰ مدل</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div></div>
+      <div class="cat rv-in" data-go="audio"><img src="img/headphones-yellow.webp" alt="" loading="lazy"><div class="ct"><div><h3>صوتی</h3><small>۳۱۰ مدل</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div></div>
+      <div class="cat rv-in" data-go="watch"><img src="img/watch-wrist.webp" alt="" loading="lazy"><div class="ct"><div><h3>ساعت هوشمند</h3><small>۹۵ مدل</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div></div>
+      <div class="cat c5 rv-in" data-go="gaming"><img src="img/console.webp" alt="" loading="lazy"><div class="ct"><div><h3>گیمینگ</h3><small>کنسول، دسته و لوازم</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div></div>
+      <div class="cat c5 rv-in" data-go="camera"><img src="img/camera.webp" alt="" loading="lazy"><div class="ct"><div><h3>دوربین و لوازم جانبی</h3><small>کیبورد، ماوس، دوربین</small></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="deals" id="deals">
+  <div class="wrap">
+    <div class="sh rv-in">
+      <div><span class="kick">FLASH DEALS</span><h2>پیشنهاد شگفت‌انگیز امروز</h2><p>قیمت‌ها تا پایان شمارش معکوس معتبرند.</p></div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div class="timer" id="timer" aria-live="off"><div><b id="th">00</b><span>ساعت</span></div><div><b id="tm">00</b><span>دقیقه</span></div><div><b id="ts">00</b><span>ثانیه</span></div></div>
+        <div class="railnav"><button data-rail="1" aria-label="بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button><button data-rail="-1" aria-label="قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button></div>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sh rv-in"><div><span class="kick">SHOP</span><h2>فروشگاه</h2><p id="resCount"></p></div></div>
+    <div class="toolbar">
+      <div class="tabs" id="tabs" role="group" aria-label="فیلتر دسته">
+        <button class="tab" data-c="all" aria-pressed="true">همه</button>
+        <button class="tab" data-c="phone" aria-pressed="false">موبایل</button>
+        <button class="tab" data-c="laptop" aria-pressed="false">لپ‌تاپ و تبلت</button>
+        <button class="tab" data-c="audio" aria-pressed="false">صوتی</button>
+        <button class="tab" data-c="watch" aria-pressed="false">ساعت هوشمند</button>
+        <button class="tab" data-c="gaming" aria-pressed="false">گیمینگ</button>
+        <button class="tab" data-c="camera" aria-pressed="false">دوربین و جانبی</button>
+      </div>
+      <select class="sel" id="sort" aria-label="مرتب‌سازی">
+        <option value="pop">پرفروش‌ترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option><option value="off">بیشترین تخفیف</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="promo rv-in">
+      <img src="img/earbuds-neon.webp" alt="هندزفری بی‌سیم در نور بنفش و قرمز" loading="lazy">
+      <div class="pt">
+        <span class="kick">ECHO BUDS · NEW</span>
+        <h2>کوچک در جیب،<br>بزرگ در گوش.</h2>
+        <p>هندزفری Echo Buds با درایور ۱۱ میلی‌متری، حالت بازی با تأخیر کم و کیس شارژ بی‌سیم.</p>
+        <div class="specs"><div><b class="en">36h</b><span>شارژ با کیس</span></div><div><b class="en">IPX5</b><span>ضد آب و عرق</span></div><div><b class="en">45ms</b><span>تأخیر صدا</span></div></div>
+        <button class="btn btn-acc" data-quick="7">مشاهده و خرید</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap trust">
+    <div class="tr rv-in"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.4 3.4 8 8 9 4.6-1 8-4.6 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>گارانتی ۱۸ ماهه</h3><p>همه‌ی کالاها اصل و با گارانتی معتبر.</p></div>
+    <div class="tr rv-in"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>ارسال اکسپرس</h3><p>تحویل همان‌روز در تهران، ۴۸ ساعته در کل کشور.</p></div>
+    <div class="tr rv-in"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>خرید اقساطی</h3><p>پرداخت در ۴ قسط بدون کارمزد اضافه.</p></div>
+    <div class="tr rv-in"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4M4 12v5a2 2 0 0 0 2 2h2v-6H4"/></svg></div><h3>مشاوره‌ی خرید</h3><p>کارشناس‌های ما هر روز تا ۱۲ شب پاسخ‌گو هستند.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh rv-in"><div><span class="kick">REVIEWS</span><h2>خریداران چه می‌گویند</h2></div></div>
+    <div class="revs">
+      <div class="rv rv-in"><div class="stars">★★★★★</div><p>«سفارش ساعت ۱۱ صبح ثبت شد و ساعت ۵ عصر دستم بود. بسته‌بندی عالی و گارانتی هم روی فاکتور ثبت شده بود.»</p><div class="who"><span class="av" style="background:#D7FF3B">س</span><div>سارا محمدی<small>خریدار Nova X</small></div></div></div>
+      <div class="rv rv-in"><div class="stars">★★★★★</div><p>«مقایسه‌ی مشخصات توی صفحه‌ی محصول خیلی کمکم کرد. کارشناسشون هم بی‌حوصلگی نکرد و دقیق راهنمایی کرد.»</p><div class="who"><span class="av" style="background:#A78BFA">ع</span><div>علی رضایی<small>خریدار Vertex 14</small></div></div></div>
+      <div class="rv rv-in"><div class="stars">★★★★☆</div><p>«قیمت‌ها منصفانه‌ست و قسطی خریدن خیلی راحت بود. فقط کاش رنگ‌بندی بیشتری داشتن.»</p><div class="who"><span class="av" style="background:#FF8A65">م</span><div>مریم کاظمی<small>خریدار Aura Max</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="nl rv-in">
+      <div><h2>اول از همه باخبر شو.</h2><p>تخفیف‌های شگفت‌انگیز و محصولات تازه، هفته‌ای یک ایمیل. بدون اسپم.</p></div>
+      <form id="nl"><input type="email" required placeholder="ایمیل شما" aria-label="ایمیل"><button>عضویت</button></form>
+      <span class="big" aria-hidden="true">ARKA</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a href="#" class="logo" style="margin-bottom:14px"><svg viewBox="0 0 64 64" aria-hidden="true" style="width:34px"><rect width="64" height="64" rx="16" fill="#16181D"/><path d="M18 46 32 16l14 30" stroke="#D7FF3B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 36h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>آرکا</span></a>
+        <p>آرکا فروشگاه آنلاین کالای دیجیتال اصل است. از سال ۱۳۹۸ کنار شما.</p>
+      </div>
+      <div><h4>فروشگاه</h4><ul><li><a href="#shop" data-go="phone">موبایل</a></li><li><a href="#shop" data-go="laptop">لپ‌تاپ</a></li><li><a href="#shop" data-go="audio">هدفون و اسپیکر</a></li><li><a href="#deals">پیشنهاد شگفت‌انگیز</a></li></ul></div>
+      <div><h4>خدمات مشتریان</h4><ul><li><a href="#">پیگیری سفارش</a></li><li><a href="#">شرایط بازگشت کالا</a></li><li><a href="#">خرید اقساطی</a></li><li><a href="#">سؤالات متداول</a></li></ul></div>
+      <div><h4>ارتباط با ما</h4><ul><li><span class="en" style="direction:ltr;display:inline-block">021 - 9100 0000</span></li><li>تهران، خیابان ولیعصر</li><li>هر روز ۹ صبح تا ۱۲ شب</li></ul></div>
+    </div>
+    <div class="fb">
+      <span>© ۱۴۰۵ آرکا · این سایت یک نمونه‌ی نمایشی است.</span>
+      <div class="sig">
+        <span class="by">طراحی و توسعه: <b>AhmadEngArt</b></span>
+        <a class="tg" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg>@ohokidscartoon</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="pill" href="../" aria-label="AhmadEngArt portfolio"><i>A</i>Design by <b>AhmadEngArt</b></a>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="سبد خرید" aria-hidden="true">
+  <div class="dh"><h3>سبد خرید</h3><button class="x" data-close aria-label="بستن">×</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mbox" id="mbox"></div></div>
+<nav class="mnav" id="mnav" aria-label="منوی موبایل">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><b style="font-size:20px">آرکا</b><button class="x" data-close aria-label="بستن">×</button></div>
+  <a href="#shop" data-go="phone">موبایل</a><a href="#shop" data-go="laptop">لپ‌تاپ و تبلت</a><a href="#shop" data-go="audio">صوتی</a><a href="#shop" data-go="watch">ساعت هوشمند</a><a href="#shop" data-go="gaming">گیمینگ</a><a href="#deals">پیشنهاد شگفت‌انگیز</a>
+</nav>
+<div class="toast" id="toast" role="status"><i>✓</i><span id="toastT"></span></div>
+
+<script>
+const P=[
+ {id:1,c:'audio',n:'هدفون بی‌سیم',m:'Aura Max',p:18900000,o:22500000,img:'hero.webp',r:4.9,rc:812,sold:78,col:[['مشکی','#1b1b1d'],['نقره‌ای','#c9cbd0'],['شنی','#cbb79c']],d:'حذف نویز تطبیقی با ۸ میکروفون، صدای فضایی و ۶۰ ساعت پخش با یک بار شارژ.',s:[['حذف نویز','تطبیقی، تا ۴۲ دسی‌بل'],['باتری','۶۰ ساعت'],['اتصال','بلوتوث ۵٫۳، چندگانه'],['وزن','۲۵۰ گرم']],tag:'new'},
+ {id:2,c:'watch',n:'ساعت هوشمند',m:'Pulse Watch 3',p:12400000,img:'watch.webp',r:4.7,rc:420,col:[['مشکی','#222'],['سبز زیتونی','#5b6148']],opt:['۴۱ میلی‌متر','۴۵ میلی‌متر'],d:'نمایشگر همیشه روشن، سنسور ضربان و اکسیژن خون، GPS دو فرکانسه.',s:[['نمایشگر','AMOLED، ۲۰۰۰ نیت'],['باتری','تا ۷ روز'],['ضد آب','۵ اتمسفر'],['سنسورها','ضربان، SpO2، دما']]},
+ {id:3,c:'phone',n:'گوشی موبایل',m:'Nova X',p:46900000,o:51000000,img:'phone-dark.webp',r:4.8,rc:1320,sold:64,col:[['گرافیتی','#2a2b2f'],['آبی یخی','#b8c9d6']],opt:['۲۵۶ گیگابایت','۵۱۲ گیگابایت'],d:'دوربین ۲۰۰ مگاپیکسل، نمایشگر ۱۲۰ هرتز و شارژ سریع ۸۰ واتی.',s:[['نمایشگر','۶٫۷ اینچ AMOLED، ۱۲۰ هرتز'],['دوربین','۲۰۰ + ۵۰ + ۱۲ مگاپیکسل'],['باتری','۵۰۰۰ میلی‌آمپر'],['شارژ','۸۰ وات سیمی']]},
+ {id:4,c:'phone',n:'گوشی موبایل',m:'Nova Lite',p:31500000,img:'phone-violet.webp',r:4.6,rc:640,col:[['یاسی','#b6a8d8'],['مشکی','#1d1d1f']],opt:['۱۲۸ گیگابایت','۲۵۶ گیگابایت'],d:'بدنه‌ی سبک با فریم آلومینیومی، نمایشگر ۹۰ هرتز و دو روز شارژدهی.',s:[['نمایشگر','۶٫۴ اینچ، ۹۰ هرتز'],['دوربین','۵۰ + ۸ مگاپیکسل'],['باتری','۴۸۰۰ میلی‌آمپر'],['وزن','۱۷۸ گرم']],tag:'new'},
+ {id:5,c:'laptop',n:'تبلت',m:'Slate 11',p:38700000,img:'tablet.webp',r:4.7,rc:290,col:[['خاکستری','#6b6e75'],['نقره‌ای','#d4d6da']],opt:['۱۲۸ گیگابایت','۲۵۶ گیگابایت'],d:'نمایشگر ۱۱ اینچ با پشتیبانی از قلم، مناسب طراحی و یادداشت‌برداری.',s:[['نمایشگر','۱۱ اینچ، ۱۲۰ هرتز'],['پردازنده','۸ هسته‌ای'],['قلم','پشتیبانی می‌کند'],['باتری','۱۰ ساعت']]},
+ {id:6,c:'laptop',n:'لپ‌تاپ',m:'Vertex 14',p:72000000,o:79000000,img:'laptop.webp',r:4.8,rc:210,sold:41,col:[['نقره‌ای','#cfd1d5']],opt:['۱۶ گیگ رم','۳۲ گیگ رم'],d:'لپ‌تاپ سبک ۱٫۲ کیلوگرمی با بدنه‌ی آلومینیومی و ۱۸ ساعت شارژدهی.',s:[['پردازنده','۱۲ هسته‌ای نسل جدید'],['حافظه','SSD یک ترابایت'],['نمایشگر','۱۴ اینچ ۲.۸K'],['وزن','۱٫۲ کیلوگرم']]},
+ {id:7,c:'audio',n:'هندزفری بی‌سیم',m:'Echo Buds',p:6900000,o:8200000,img:'earbuds.webp',r:4.6,rc:980,sold:88,col:[['سفید','#f1f1f1'],['مشکی','#202022']],d:'درایور ۱۱ میلی‌متری، حالت بازی با تأخیر کم و کیس شارژ بی‌سیم.',s:[['باتری','۸ + ۲۸ ساعت'],['ضد آب','IPX5'],['تأخیر','۴۵ میلی‌ثانیه'],['شارژ','بی‌سیم و USB-C']]},
+ {id:8,c:'gaming',n:'دسته‌ی بازی',m:'Orbit Pad',p:4300000,img:'controller.webp',r:4.5,rc:370,col:[['سفید','#eee'],['مشکی','#1c1c1c']],d:'دسته‌ی بی‌سیم با لرزش دقیق و ۴۰ ساعت باتری، سازگار با کامپیوتر و موبایل.',s:[['اتصال','بلوتوث و USB-C'],['باتری','۴۰ ساعت'],['سازگاری','PC، اندروید، iOS'],['وزن','۲۸۰ گرم']]},
+ {id:9,c:'gaming',n:'کنسول بازی',m:'Orbit Console',p:39000000,o:42500000,img:'console.webp',r:4.9,rc:520,sold:57,col:[['سفید','#f3f3f3']],opt:['۸۲۵ گیگابایت','۲ ترابایت'],d:'گرافیک 4K با ۱۲۰ فریم، SSD فوق‌سریع و یک دسته‌ی بی‌سیم در جعبه.',s:[['خروجی تصویر','4K، ۱۲۰ فریم'],['حافظه','SSD'],['در جعبه','یک دسته‌ی بی‌سیم'],['اتصال','Wi-Fi 6']]},
+ {id:10,c:'camera',n:'دوربین بدون آینه',m:'Lumen Z',p:54000000,img:'camera.webp',r:4.8,rc:150,col:[['مشکی','#141414']],opt:['بدنه','با لنز ۲۸-۷۰'],d:'سنسور فول‌فریم ۲۴ مگاپیکسل و فیلم‌برداری 4K با لرزشگیر ۵ محوره.',s:[['سنسور','فول‌فریم ۲۴ مگاپیکسل'],['ویدیو','4K، ۶۰ فریم'],['لرزشگیر','۵ محوره'],['وزن','۶۵۰ گرم']]},
+ {id:11,c:'camera',n:'کیبورد بی‌سیم',m:'Keys Air',p:5600000,img:'keyboard.webp',r:4.6,rc:240,col:[['سفید','#f2f2f2']],d:'کیبورد کم‌صدا و باریک با اتصال هم‌زمان به سه دستگاه و حروف فارسی حک‌شده.',s:[['اتصال','بلوتوث، سه دستگاه'],['باتری','تا ۳ ماه'],['حروف','فارسی و انگلیسی'],['ضخامت','۱۱ میلی‌متر']]},
+ {id:12,c:'camera',n:'ماوس بی‌سیم',m:'Glide',p:2100000,o:2600000,img:'mouse.webp',r:4.4,rc:610,sold:72,col:[['خاکستری','#7a7c80']],d:'ماوس ارگونومیک با سنسور دقیق و دکمه‌های بی‌صدا.',s:[['دقت','۴۰۰۰ DPI'],['اتصال','دانگل و بلوتوث'],['باتری','۱۸ ماه'],['وزن','۸۵ گرم']]},
+ {id:13,c:'audio',n:'هدفون روگوشی',m:'Tone',p:7800000,img:'headphones-yellow.webp',r:4.5,rc:330,col:[['مشکی','#1a1a1a'],['زرد','#f2c230']],d:'هدفون تاشو و سبک با صدای بیس پرقدرت و ۳۰ ساعت شارژدهی.',s:[['باتری','۳۰ ساعت'],['اتصال','بلوتوث ۵٫۲ و جک ۳٫۵'],['تاشو','بله'],['وزن','۱۹۰ گرم']]},
+ {id:14,c:'watch',n:'ساعت ورزشی',m:'Pulse Sport',p:9900000,o:11400000,img:'watch-wrist.webp',r:4.6,rc:280,sold:49,col:[['بنفش','#4b3a5c'],['مشکی','#1d1d1f']],d:'ساعت ورزشی سبک با ۱۰۰ حالت تمرین و پایش خواب.',s:[['نمایشگر','AMOLED ۱٫۷ اینچ'],['باتری','تا ۱۰ روز'],['حالت ورزشی','۱۰۰ حالت'],['ضد آب','۵ اتمسفر']]},
+ {id:15,c:'audio',n:'هدفون حرفه‌ای',m:'Aura Studio',p:24500000,img:'headphones-beige.webp',r:4.9,rc:190,col:[['مشکی','#141414']],d:'هدفون استودیویی با درایور ۴۰ میلی‌متری و حذف نویز هوشمند، برای شنیدن دقیق.',s:[['درایور','۴۰ میلی‌متر'],['حذف نویز','هوشمند'],['باتری','۳۰ ساعت'],['کدک','LDAC و AAC']],tag:'new'},
+ {id:16,c:'laptop',n:'لپ‌تاپ کاری',m:'Vertex 16 Pro',p:96000000,img:'desk.webp',r:4.7,rc:95,col:[['خاکستری','#3d3f44']],opt:['۳۲ گیگ رم','۶۴ گیگ رم'],d:'قدرت ایستگاه کاری در بدنه‌ی یک لپ‌تاپ، مناسب تدوین و طراحی سه‌بعدی.',s:[['پردازنده','۱۶ هسته‌ای'],['گرافیک','۸ گیگابایت اختصاصی'],['نمایشگر','۱۶ اینچ ۳.۲K'],['حافظه','SSD دو ترابایت']]},
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const T=n=>`${fa(n)} <small>تومان</small>`;
+const pct=x=>x.o?Math.round((1-x.p/x.o)*100):0;
+const ic={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9-9.2C1.7 7.4 4 4 7.4 4c2 0 3.4 1.1 4.6 2.6C13.2 5.1 14.6 4 16.6 4 20 4 22.3 7.4 21 10.8 19 15.6 12 20 12 20z"/></svg>'};
+let st={cart:[],fav:[]};
+try{const s=JSON.parse(localStorage.getItem('arka')||'null');if(s&&Array.isArray(s.cart))st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem('arka',JSON.stringify(st))}catch(e){}};
+
+$('#ann').innerHTML=Array(2).fill(['ارسال رایگان برای خرید بالای ۵ میلیون تومان','گارانتی ۱۸ ماهه روی همه‌ی کالاها','۷ روز ضمانت بازگشت بی‌قید و شرط','خرید اقساطی در ۴ قسط','تحویل همان‌روز در تهران'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#heroPrice').innerHTML=`${fa(P[0].p)} <s>${fa(P[0].o)}</s>`;
+
+const card=(x,deal)=>`<article class="pc" data-id="${x.id}" data-c="${x.c}">
+ <div class="pimg" data-quick="${x.id}"><img src="img/${x.img}" alt="${x.n} ${x.m}" loading="lazy">
+  ${x.o?`<span class="off">٪${fa(pct(x))}−</span>`:x.tag?'<span class="new">جدید</span>':''}
+  <button class="fav ${st.fav.includes(x.id)?'on':''}" data-fav="${x.id}" aria-label="افزودن به علاقه‌مندی‌ها">${ic.heart}</button>
+  <button class="qv" data-quick="${x.id}">مشاهده‌ی سریع</button></div>
+ <div class="pb">
+  <div class="pmeta"><span>${x.n}</span><span class="stars">★ <span>${fa(x.r)}</span></span></div>
+  <h3 data-quick="${x.id}"><span class="en">${x.m}</span></h3>
+  <div class="dots">${x.col.map(c=>`<i style="background:${c[1]}" title="${c[0]}"></i>`).join('')}</div>
+  <div class="pfoot"><div class="price">${x.o?`<s>${fa(x.o)}</s>`:''}${T(x.p)}</div><button class="add" data-add="${x.id}" aria-label="افزودن ${x.m} به سبد">${ic.plus}</button></div>
+  ${deal?`<div class="bar"><i style="width:${x.sold}%"></i></div><div class="sold">${fa(x.sold)}٪ فروخته شد</div>`:''}
+ </div></article>`;
+
+$('#rail').innerHTML=P.filter(x=>x.o).map(x=>card(x,1)).join('');
+let cat='all';
+function renderGrid(){
+  const q=$('#q').value.trim().toLowerCase();
+  let L=P.filter(x=>(cat==='all'||x.c===cat)&&(!q||(x.n+' '+x.m).toLowerCase().includes(q)));
+  const so=$('#sort').value;
+  if(so==='low')L.sort((a,b)=>a.p-b.p);else if(so==='high')L.sort((a,b)=>b.p-a.p);else if(so==='off')L.sort((a,b)=>pct(b)-pct(a));else L.sort((a,b)=>b.rc-a.rc);
+  $('#grid').innerHTML=L.length?L.map(x=>card(x)).join(''):'<div class="empty">کالایی با این مشخصات پیدا نشد.</div>';
+  $('#resCount').textContent=`${fa(L.length)} کالا`;
+}
+renderGrid();
+function setCat(c){cat=c;$$('#tabs .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));renderGrid();}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setCat(b.dataset.c)});
+$('#sort').addEventListener('change',renderGrid);
+$('#q').addEventListener('input',()=>{if($('#q').value&&cat!=='all')setCat('all');else renderGrid();});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')$('#shop').scrollIntoView({behavior:'smooth'})});
+
+/* timer: to local midnight */
+function tick(){const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);let s=Math.max(0,(e-n)/1000|0);const p=v=>String(v).padStart(2,'0');$('#th').textContent=p(s/3600|0);$('#tm').textContent=p(s%3600/60|0);$('#ts').textContent=p(s%60);}
+tick();setInterval(tick,1000);
+$$('[data-rail]').forEach(b=>b.onclick=()=>{const r=$('#rail');r.scrollBy({left:-b.dataset.rail*r.clientWidth*.75,behavior:'smooth'})});
+
+/* cart */
+const FREE=5000000;
+function addCart(id,opt){const k=id+'|'+(opt||'');const it=st.cart.find(i=>i.k===k);if(it)it.q++;else st.cart.push({k,id,q:1,opt:opt||''});save();renderCart();const b=$('#cartCount');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast(`${P.find(x=>x.id==id).m} به سبد اضافه شد`);}
+function renderCart(){
+  const n=st.cart.reduce((a,i)=>a+i.q,0), sum=st.cart.reduce((a,i)=>a+i.q*P.find(x=>x.id==i.id).p,0);
+  $('#cartCount').textContent=fa(n);$('#cartCount').classList.toggle('on',n>0);
+  $('#favCount').textContent=fa(st.fav.length);$('#favCount').classList.toggle('on',st.fav.length>0);
+  const left=FREE-sum;
+  $('#ship').innerHTML=(sum>=FREE?'🎉 ارسال این سفارش رایگان است.':`فقط <b style="color:var(--tx)">${fa(left)} تومان</b> تا ارسال رایگان`)+`<div class="bar"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div>`;
+  if(!st.cart.length){$('#items').innerHTML=`<div class="dempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>سبد خرید شما خالی است.</div>`;$('#df').innerHTML='';return;}
+  $('#items').innerHTML=st.cart.map(i=>{const x=P.find(p=>p.id==i.id);return `<div class="it"><img src="img/${x.img}" alt=""><div><h4 class="en">${x.m}</h4><small>${x.n}${i.opt?' · '+i.opt:''}</small><div class="ip">${T(x.p*i.q)}</div></div><div><div class="qty"><button data-q="${i.k}" data-d="1" aria-label="افزایش">+</button><span>${fa(i.q)}</span><button data-q="${i.k}" data-d="-1" aria-label="کاهش">−</button></div><button class="rm" data-rm="${i.k}">حذف</button></div></div>`}).join('');
+  const ship=sum>=FREE?0:180000;
+  $('#df').innerHTML=`<div class="row"><span>جمع کالاها</span><span>${T(sum)}</span></div><div class="row"><span>هزینه‌ی ارسال</span><span>${ship?T(ship):'رایگان'}</span></div><div class="row"><span>یا ۴ قسط ماهانه</span><span>${T(Math.round((sum+ship)/4))}</span></div><div class="row t"><span>مبلغ قابل پرداخت</span><span>${T(sum+ship)}</span></div><button class="btn btn-acc" id="checkout">ادامه‌ی فرایند خرید</button>`;
+}
+renderCart();
+$('#items').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+  if(q){const it=st.cart.find(i=>i.k===q.dataset.q);it.q+=+q.dataset.d;if(it.q<1)st.cart=st.cart.filter(i=>i!==it);}
+  if(r)st.cart=st.cart.filter(i=>i.k!==r.dataset.rm);
+  if(q||r){save();renderCart();}});
+$('#df').addEventListener('click',e=>{if(e.target.id==='checkout')toast('این یک نسخه‌ی نمایشی است؛ اتصال به درگاه پرداخت در نسخه‌ی نهایی فعال می‌شود.')});
+
+/* overlays */
+const open=el=>{el.classList.add('on');el.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';};
+const closeAll=()=>{$$('.drawer,.modal,.mnav').forEach(el=>{el.classList.remove('on');el.setAttribute('aria-hidden','true')});$('#scrim').classList.remove('on');document.body.style.overflow='';};
+$('#cartBtn').onclick=()=>open($('#drawer'));
+$('#burger').onclick=()=>open($('#mnav'));
+$('#favBtn').onclick=()=>{if(!st.fav.length){toast('هنوز کالایی به علاقه‌مندی‌ها اضافه نکرده‌اید');return;}cat='all';$('#q').value='';setCat('all');$$('#grid .pc').forEach(c=>c.classList.toggle('hide',!st.fav.includes(+c.dataset.id)));$('#resCount').textContent=`${fa(st.fav.length)} کالای مورد علاقه`;$('#shop').scrollIntoView({behavior:'smooth'});};
+$('#scrim').onclick=closeAll;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeAll()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+function quick(id){
+  const x=P.find(p=>p.id==id);
+  $('#mbox').innerHTML=`<button class="x" data-close aria-label="بستن">×</button>
+  <div class="mimg"><img src="img/${x.img}" alt="${x.n} ${x.m}"></div>
+  <div class="mb"><span class="kick">${x.n}</span><h2 id="mT" class="en">${x.m}</h2>
+   <div class="stars" style="margin-top:6px">★★★★★ <span>${fa(x.r)} از ${fa(x.rc)} نظر</span></div>
+   <p class="desc">${x.d}</p>
+   <div class="opt"><label>رنگ: <b id="cl">${x.col[0][0]}</b></label><div class="chips" id="cols">${x.col.map((c,i)=>`<button class="sw" style="background:${c[1]}" data-cn="${c[0]}" aria-label="${c[0]}" aria-pressed="${!i}"></button>`).join('')}</div></div>
+   ${x.opt?`<div class="opt"><label>نسخه</label><div class="chips" id="opts">${x.opt.map((o,i)=>`<button class="chip" aria-pressed="${!i}">${o}</button>`).join('')}</div></div>`:''}
+   <table class="spec">${x.s.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+   <div class="mfoot"><div class="price">${x.o?`<s>${fa(x.o)}</s>`:''}${T(x.p)}</div><button class="btn btn-acc" id="madd">افزودن به سبد</button></div>
+  </div>`;
+  const pick=g=>$('#'+g)&&$('#'+g).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#'+g+' button').forEach(z=>z.setAttribute('aria-pressed',z===b));if(g==='cols')$('#cl').textContent=b.dataset.cn;});
+  pick('cols');pick('opts');
+  $('#madd').onclick=()=>{const c=$('#cols [aria-pressed=true]').dataset.cn,o=$('#opts [aria-pressed=true]');addCart(x.id,c+(o?' · '+o.textContent:''));closeAll();setTimeout(()=>open($('#drawer')),250);};
+  open($('#modal'));
+}
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'),f=e.target.closest('[data-fav]'),q=e.target.closest('[data-quick]'),g=e.target.closest('[data-go]'),c=e.target.closest('[data-close]');
+  if(c){closeAll();return;}
+  if(f){e.stopPropagation();const id=+f.dataset.fav;st.fav=st.fav.includes(id)?st.fav.filter(i=>i!==id):[...st.fav,id];save();$$(`[data-fav="${id}"]`).forEach(b=>b.classList.toggle('on',st.fav.includes(id)));renderCart();toast(st.fav.includes(id)?'به علاقه‌مندی‌ها اضافه شد':'از علاقه‌مندی‌ها حذف شد');return;}
+  if(a){const x=P.find(p=>p.id==a.dataset.add);addCart(x.id,x.col[0][0]+(x.opt?' · '+x.opt[0]:''));return;}
+  if(q){quick(q.dataset.quick);return;}
+  if(g){e.preventDefault();closeAll();setCat(g.dataset.go);$('#shop').scrollIntoView({behavior:'smooth'});}
+});
+
+$('#nl').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('عضویت شما ثبت شد. خوش آمدید!')});
+let tt;function toast(m){$('#toastT').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600);}
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('vis');io.unobserve(en.target);}}),{threshold:.12});
+$$('.rv-in').forEach(el=>io.observe(el));
+$$('.cnt').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=fa(v)+'+';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);});
+</script>
+</body>
+</html>

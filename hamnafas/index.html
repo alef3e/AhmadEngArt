@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<!--
+  Designed & developed by AhmadEngArt
+  Demo concept: «هم‌نفس» — temporary brand for a psychotherapy clinic website
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هم‌نفس | روان‌درمانی و روان‌پزشکی آنلاین — نسخه نمایشی</title>
+<meta name="description" content="رزرو جلسه آنلاین روان‌درمانی و ویزیت روان‌پزشکی؛ مشاوره فردی، زوج و کودک با روانشناسان و روان‌پزشکان؛ پروفایل درمانگران، مقالات آموزشی سلامت روان و جلسه آشنایی. نسخه نمایشی طراحی‌شده توسط AhmadEngArt.">
+<meta name="author" content="AhmadEngArt">
+<meta name="generator" content="AhmadEngArt — custom build">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F4A40">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="هم‌نفس | مرکز مشاوره و روان‌درمانی">
+<meta property="og:description" content="درمانگر مناسب خودت را پیدا کن و اولین جلسه را رزرو کن.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalClinic","name":"هم‌نفس (نام نمونه)","medicalSpecialty":"Psychiatric","description":"روان‌درمانی و روان‌پزشکی آنلاین — داده‌های نمونه برای نسخه نمایشی","address":{"@type":"PostalAddress","addressLocality":"تهران","addressCountry":"IR"},"availableService":[{"@type":"MedicalTherapy","name":"مشاوره فردی بزرگسال"},{"@type":"MedicalTherapy","name":"زوج‌درمانی"},{"@type":"MedicalTherapy","name":"مشاوره کودک و نوجوان"},{"@type":"MedicalTherapy","name":"ویزیت آنلاین روان‌پزشکی"}],"creator":{"@type":"Person","name":"AhmadEngArt"}}
+</script>
+<style>
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/vazirmatn-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Naskh";src:url(fonts/noto-naskh-arabic-arabic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Naskh";src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --mist:#EDF1EE; --paper:#FBFCFB; --sage:#C9D8CF; --sage-2:#DCE6E0;
+  --pine:#1F4A40; --pine-deep:#15332C; --plum:#5B4A86; --lilac:#E6E0F1;
+  --ink:#1C2624; --muted:#4F5D59; --line:#D3DDD8; --warn:#8A2D2D;
+  --display:"Naskh","Vazirmatn",serif; --body:"Vazirmatn",Tahoma,sans-serif;
+  --r-arch:999px 999px 18px 18px; --r:14px; --r-sm:10px;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.85;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--pine)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.45;margin:0;color:var(--pine-deep)}
+h2{font-size:clamp(1.75rem,3.4vw,2.4rem)}
+h3{font-size:1.3rem}
+p{margin:0}
+
+/* demo banner */
+.demo-bar{background:var(--pine-deep);color:#DCE6E0;font-size:.82rem;text-align:center;padding:7px 16px;line-height:1.6}
+.demo-bar b{color:#fff;font-weight:500}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(237,241,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pine-deep)}
+.logo svg{width:34px;height:34px}
+.logo span{font-family:var(--display);font-size:1.5rem;font-weight:700;line-height:1}
+.logo small{display:block;font-family:var(--body);font-size:.7rem;color:var(--muted);font-weight:400;margin-top:4px}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:.95rem}
+.nav a:hover{background:var(--sage-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;font-weight:500;text-decoration:none;transition:background .15s,transform .15s}
+.btn-primary{background:var(--pine);color:#fff}
+.btn-primary:hover{background:var(--pine-deep)}
+.btn-ghost{background:transparent;color:var(--pine-deep);box-shadow:inset 0 0 0 1.5px var(--pine)}
+.btn-ghost:hover{background:var(--sage-2)}
+.btn:active{transform:scale(.98)}
+.menu-btn{display:none;margin-inline-start:auto;width:46px;height:46px;border:0;background:var(--sage-2);border-radius:12px;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--pine-deep);margin:4px auto;border-radius:2px}
+@media (max-width:920px){
+  .nav{display:none;position:absolute;top:72px;inset-inline:0;flex-direction:column;background:var(--paper);padding:12px 22px 20px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 10px;border-bottom:1px solid var(--sage-2)}
+  .menu-btn{display:block}
+  .top .btn-primary{display:none}
+}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero .wrap.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.5;letter-spacing:0}
+.hero h1 .l2{display:block;color:var(--plum)}
+.hero .lede{font-size:1.12rem;color:var(--muted);max-width:34em;margin-top:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.start{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.start p{font-weight:500;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:.93rem;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--pine)}
+.chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+
+.breath{position:relative;aspect-ratio:3/4;border-radius:var(--r-arch);overflow:hidden;max-width:440px;justify-self:center;width:100%;background:var(--sage)}
+.breath-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.breath::before{content:"";position:absolute;inset:14px;border-radius:var(--r-arch);border:1.5px solid rgba(255,255,255,.55);z-index:1;pointer-events:none}
+.breath::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,51,44,0) 45%,rgba(21,51,44,.55) 100%)}
+.breath-ui{position:absolute;z-index:2;bottom:28px;inset-inline:22px;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:rgba(251,252,251,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.orb-wrap{flex:none;width:58px;height:58px;display:grid;place-items:center}
+.orb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0%,#E6E0F1 38%,#9C8CC4 100%);box-shadow:0 0 0 6px rgba(91,74,134,.12);transform:scale(.62);will-change:transform}
+.breath-txt{flex:1;line-height:1.4}
+.breath-cap{font-size:.8rem;color:var(--muted)}
+.breath-word{font-family:var(--display);font-size:1.35rem;color:var(--pine-deep);font-weight:700}
+.breath-btn{flex:none;background:var(--sage-2);border:0;border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer;font-size:.82rem;color:var(--pine-deep)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:22px 18px;display:flex;gap:14px;align-items:flex-start}
+.facts div+div{border-inline-start:1px solid var(--line)}
+.facts svg{flex:none;width:28px;height:28px;color:var(--plum)}
+.facts b{display:block;font-weight:500}
+.facts span{font-size:.9rem;color:var(--muted)}
+@media (max-width:920px){
+  .hero{padding-top:28px}
+  .hero .wrap.hgrid{grid-template-columns:1fr;gap:32px}
+  .breath{max-width:360px;aspect-ratio:4/5;order:-1}
+  .facts{grid-template-columns:1fr}
+  .facts div+div{border-inline-start:0;border-top:1px solid var(--line)}
+}
+
+/* sections */
+section{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head p{color:var(--muted);max-width:36em;margin-top:8px}
+.alt{background:var(--paper)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px}
+.svc .ic{width:54px;height:64px;border-radius:var(--r-arch);background:var(--sage-2);display:grid;place-items:center;color:var(--pine)}
+.svc .ic svg{width:26px;height:26px}
+.svc p{color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:.8rem;background:var(--mist);color:var(--pine-deep);padding:3px 10px;border-radius:999px}
+.svc .btn{margin-top:8px;align-self:flex-start;min-height:44px}
+.svc.feature{grid-column:span 3;flex-direction:row;align-items:center;gap:28px;background:var(--pine);color:#E7EFEA;border:0;padding:30px 34px}
+.svc.feature h3{color:#fff;font-size:1.55rem}
+.svc.feature p{color:#C7D8CF;max-width:40em}
+.svc.feature .ic{background:rgba(255,255,255,.12);color:#fff;width:64px;height:78px;flex:none}
+.svc.feature .btn{background:#fff;color:var(--pine-deep);margin:0 auto 0 0;flex:none}
+.svc.feature .tag{background:rgba(255,255,255,.14);color:#fff}
+@media (max-width:920px){.svc-grid{grid-template-columns:1fr 1fr}.svc.feature{grid-column:span 2;flex-direction:column;align-items:flex-start}.svc.feature .btn{margin:0}}
+@media (max-width:600px){.svc-grid{grid-template-columns:1fr}.svc.feature{grid-column:auto}}
+
+/* therapists */
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:28px}
+.seg{display:inline-flex;background:var(--sage-2);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--pine-deep);font-weight:500;box-shadow:0 1px 2px rgba(21,51,44,.12)}
+.th-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.th{background:var(--paper);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.th-btn{all:unset;cursor:pointer;display:flex;flex-direction:column;height:100%}
+.th-btn:focus-visible{outline:3px solid var(--plum);outline-offset:-3px}
+.portrait{margin:18px 18px 0;aspect-ratio:1/1;border-radius:var(--r-arch);display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .ini{font-family:var(--display);font-size:5.2rem;font-weight:700;color:rgba(255,255,255,.92);line-height:1}
+.portrait .sample{z-index:1;position:absolute;bottom:10px;inset-inline-start:12px;font-size:.7rem;background:rgba(255,255,255,.8);color:var(--ink);padding:1px 8px;border-radius:6px}
+.th-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.th-body h3{font-size:1.25rem}
+.th-role{color:var(--muted);font-size:.92rem}
+.th-next{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+.th-next b{color:var(--pine);font-weight:500}
+.th-next .more{color:var(--plum);font-weight:500}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--paper);border:1px dashed var(--line);border-radius:var(--r)}
+.empty p{color:var(--muted);margin:8px auto 16px;max-width:30em}
+@media (max-width:920px){.th-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.th-grid{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+.step{padding:8px 28px 8px 0;position:relative}
+.step+.step{border-inline-start:1px solid var(--line);padding-inline-start:28px}
+.step .n{font-family:var(--display);font-size:2.6rem;color:var(--plum);line-height:1.2}
+.step h3{margin:6px 0}
+.step p{color:var(--muted)}
+@media (max-width:800px){.steps{grid-template-columns:1fr;gap:28px}.step+.step{border:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:24px}}
+
+/* articles */
+.art-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.art-list{display:flex;flex-direction:column;gap:0}
+.art{all:unset;cursor:pointer;display:block;padding:20px 0;border-bottom:1px solid var(--line)}
+.art:first-child{padding-top:0}
+.art:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
+.art .cat{font-size:.82rem;color:var(--plum);font-weight:500}
+.art h3{font-size:1.2rem;margin:4px 0 6px}
+.art:hover h3{color:var(--plum)}
+.art p{color:var(--muted);font-size:.93rem}
+.art .meta{font-size:.8rem;color:var(--muted);margin-top:8px}
+.art.lead{position:sticky;top:96px;background:var(--lilac);border-radius:var(--r);padding:30px;border:0;display:flex;flex-direction:column;gap:10px}
+.art.lead h3{font-size:1.7rem}
+.art.lead .art-fig{aspect-ratio:16/10;border-radius:var(--r-sm);overflow:hidden;margin-bottom:10px;background:#CBBEE3}
+.art-fig img,.art-th img,.r-fig img{width:100%;height:100%;object-fit:cover}
+.art.row{display:grid;grid-template-columns:1fr 96px;gap:16px;align-items:start}
+.art-th{width:96px;height:110px;border-radius:var(--r-arch);overflow:hidden;background:var(--sage-2)}
+.r-fig{aspect-ratio:16/8;border-radius:var(--r);overflow:hidden;margin:4px 0 20px;background:var(--sage-2)}
+@media (max-width:860px){.art-grid{grid-template-columns:1fr}}
+.request{margin-top:26px;padding:18px 20px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.request p{flex:1;min-width:220px;font-size:.93rem}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about .lead-p{font-size:1.1rem;color:var(--muted);margin-top:14px}
+.about-fig{margin:28px 0 0;position:relative;aspect-ratio:16/11;border-radius:var(--r);overflow:hidden}
+.about-fig img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.about-fig figcaption{position:absolute;bottom:10px;inset-inline-start:12px;font-size:.7rem;background:rgba(255,255,255,.85);padding:1px 8px;border-radius:6px}
+.values{display:flex;flex-direction:column;gap:18px}
+.value{display:flex;gap:16px;padding:20px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.value svg{flex:none;width:28px;height:28px;color:var(--pine)}
+.value b{display:block;font-weight:500;margin-bottom:2px}
+.value span{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:28px}}
+
+/* crisis */
+.crisis{background:#F6E9E6;border-inline-start:4px solid var(--warn);border-radius:var(--r-sm);padding:18px 22px;display:flex;gap:14px;align-items:flex-start}
+.crisis svg{flex:none;width:26px;height:26px;color:var(--warn)}
+.crisis p{font-size:.95rem}
+.crisis a{color:var(--warn);font-weight:700}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+.info{display:flex;flex-direction:column;gap:18px;margin-top:22px}
+.info div{display:flex;gap:12px}
+.info svg{width:22px;height:22px;color:var(--pine);flex:none;margin-top:4px}
+.form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:500;font-size:.92rem}
+.field label small{font-weight:400;color:var(--muted)}
+.input{min-height:48px;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:10px 14px;background:#fff;transition:border-color .15s}
+.input:focus{border-color:var(--pine);outline:none;box-shadow:0 0 0 3px rgba(31,74,64,.15)}
+textarea.input{min-height:120px;resize:vertical}
+.input[aria-invalid="true"]{border-color:var(--warn)}
+.err{color:var(--warn);font-size:.83rem;min-height:1.2em}
+.note{font-size:.82rem;color:var(--muted)}
+.ok{grid-column:1/-1;background:var(--sage-2);border-radius:var(--r-sm);padding:16px 18px;color:var(--pine-deep);display:none}
+.ok.show{display:block}
+@media (max-width:860px){.contact{grid-template-columns:1fr}.form{grid-template-columns:1fr;padding:20px}}
+
+/* footer */
+footer{background:var(--pine-deep);color:#BFD0C7;padding:56px 0 28px;font-size:.92rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer h4{color:#fff;margin:0 0 10px;font-weight:500;font-size:1rem}
+footer a{color:#DCE6E0;text-decoration:none;display:block;padding:4px 0}
+footer a:hover{color:#fff}
+.f-logo{color:#fff}
+.f-logo .logo span{color:#fff}
+.sign{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.sign-mark{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;direction:ltr}
+.sign-mark .am{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#B7A9D6,#5B4A86);display:grid;place-items:center;font:700 .85rem/1 "Vazirmatn",sans-serif;letter-spacing:.02em}
+.sign-mark b{font-family:"Vazirmatn",sans-serif;font-weight:700;letter-spacing:.01em}
+.sign-col{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sign-tg{display:inline-flex;align-items:center;gap:8px;direction:ltr;color:#DCE6E0;padding:4px 0;min-height:32px}
+.sign-tg:hover{color:#fff}
+.sign-tg .tg{width:22px;height:22px}
+@media (max-width:760px){.f-grid{grid-template-columns:1fr}.sign-col{align-items:flex-start}}
+
+/* floating signature */
+.badge{position:fixed;bottom:16px;left:16px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;text-decoration:none;color:var(--ink);font-size:.78rem;box-shadow:0 6px 18px rgba(21,51,44,.12);direction:ltr}
+.badge .am{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#B7A9D6,#5B4A86);color:#fff;display:grid;place-items:center;font:700 .7rem/1 "Vazirmatn",sans-serif}
+.badge b{font-weight:700}
+.badge-tg{position:fixed;bottom:16px;left:216px;z-index:30;width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 6px 18px rgba(21,51,44,.12)}
+.badge-tg .tg{width:28px;height:28px}
+@media (max-width:640px){.badge-tg{left:58px;width:38px;height:38px}}
+@media (max-width:640px){.badge{padding:4px}.badge>span:last-child{display:none}}
+
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;color:var(--ink)}
+dialog::backdrop{background:rgba(21,51,44,.45);backdrop-filter:blur(3px)}
+.sheet{background:var(--paper);width:min(720px,100vw);max-height:92vh;overflow:auto;border-radius:22px;position:relative}
+dialog[open] .sheet{animation:rise .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.close{position:sticky;top:14px;float:left;margin:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--mist);cursor:pointer;font-size:1.3rem;z-index:2}
+@media (max-width:640px){
+  dialog{margin:auto 0 0;width:100%}
+  .sheet{width:100vw;border-radius:22px 22px 0 0;max-height:90vh}
+}
+.prof-top{display:grid;grid-template-columns:200px 1fr;gap:26px;padding:30px 30px 0}
+.prof-top .portrait{margin:0;aspect-ratio:4/5}
+.prof-top h2{font-size:1.8rem}
+.prof-body{padding:24px 30px 30px;display:grid;gap:22px}
+.prof-body h4{margin:0 0 8px;font-size:1rem;color:var(--pine-deep)}
+.prof-body ul{margin:0;padding-inline-start:20px;color:var(--muted)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{min-height:44px;padding:0 14px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:.88rem}
+.slot[aria-pressed="true"]{border-color:var(--pine);background:var(--sage-2);color:var(--pine-deep);font-weight:500}
+.sticky-cta{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:14px 30px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+@media (max-width:640px){.prof-top{grid-template-columns:110px 1fr;padding:22px 20px 0;gap:16px}.prof-top h2{font-size:1.4rem}.prof-body{padding:20px}.sticky-cta{padding:12px 20px}}
+
+/* booking */
+.bk-head{padding:28px 30px 0}
+.progress{display:flex;gap:6px;margin:18px 0 4px}
+.progress i{flex:1;height:5px;border-radius:5px;background:var(--sage-2)}
+.progress i.on{background:var(--pine)}
+.bk-step-l{font-size:.85rem;color:var(--muted)}
+.bk-body{padding:20px 30px 8px;min-height:300px}
+.bk-body h3{font-size:1.25rem;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt label{display:block;cursor:pointer;border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px;background:#fff;height:100%}
+.opt label b{display:block;font-weight:500}
+.opt label span{font-size:.86rem;color:var(--muted)}
+.opt input:checked+label{border-color:var(--pine);background:var(--sage-2);box-shadow:inset 0 0 0 1px var(--pine)}
+.opt input:focus-visible+label{outline:3px solid var(--plum);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.day{flex:none;min-width:78px;min-height:64px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.4;font-size:.85rem}
+.day b{font-size:1.05rem;font-weight:500}
+.day[aria-pressed="true"]{border-color:var(--pine);background:var(--pine);color:#fff}
+.bk-foot{padding:16px 30px 26px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:16px}
+.summary{background:var(--mist);border-radius:var(--r);padding:18px 20px;display:grid;gap:6px;font-size:.95rem}
+.summary div{display:flex;justify-content:space-between;gap:12px}
+.summary span{color:var(--muted)}
+.done{text-align:center;padding:20px 10px}
+.done .tick{width:74px;height:88px;margin:0 auto 14px;border-radius:var(--r-arch);background:var(--sage-2);display:grid;place-items:center;color:var(--pine)}
+.done .code{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:8px;background:var(--lilac);font-weight:700;color:var(--plum);direction:ltr}
+@media (max-width:640px){.opts{grid-template-columns:1fr}.bk-head,.bk-body{padding-inline:20px}.bk-foot{padding-inline:20px}}
+
+/* reader */
+.reader{padding:34px 40px 30px}
+.reader .cat{color:var(--plum);font-weight:500;font-size:.88rem}
+.reader h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin:6px 0 10px}
+.reader .meta{color:var(--muted);font-size:.86rem;margin-bottom:22px}
+.reader article p{font-size:1.05rem;line-height:2.05;margin-bottom:1.1em;max-width:38em}
+.reader article h3{font-size:1.2rem;margin:1.2em 0 .4em}
+.disclaimer{font-size:.85rem;color:var(--muted);background:var(--mist);border-radius:var(--r-sm);padding:12px 16px;margin-top:10px}
+.helpful{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:640px){.reader{padding:26px 22px}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="note"><b>نسخه نمایشی</b> نام برند، درمانگران، خدمات و مقالات نمونه هستند و ادعای واقعی پزشکی نیستند.</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="هم‌نفس، صفحه اصلی">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 36V18a14 14 0 0 1 28 0v18" fill="none" stroke="#1F4A40" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="6" fill="#B7A9D6"/></svg>
+      <div><span>هم‌نفس</span><small>روان‌درمانی و روان‌پزشکی آنلاین</small></div>
+    </a>
+    <nav class="nav" id="nav" aria-label="منوی اصلی">
+      <a href="#therapists">درمانگران</a>
+      <a href="#services">خدمات</a>
+      <a href="#articles">مقالات</a>
+      <a href="#about">درباره ما</a>
+      <a href="#contact">تماس با ما</a>
+    </nav>
+    <button class="btn btn-primary" data-book>رزرو جلسه</button>
+    <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hgrid">
+    <div>
+      <h1 id="h1">جایی برای گفتن،<span class="l2">بی‌عجله و بی‌قضاوت.</span></h1>
+      <p class="lede">روان‌درمانگر یا روان‌پزشکی را پیدا کن که با او احساس امنیت می‌کنی و جلسه‌ات را از هر جا که هستی، به‌صورت تصویری یا صوتی شروع کن.</p>
+      <div class="ctas">
+        <button class="btn btn-primary" data-book>رزرو جلسه مشاوره</button>
+        <a class="btn btn-ghost" href="#therapists">آشنایی با درمانگران</a>
+      </div>
+      <div class="start">
+        <p id="startL">از کجا شروع کنم؟ موضوعی را که این روزها درگیرش هستی انتخاب کن:</p>
+        <div class="chips" role="group" aria-labelledby="startL" id="heroChips"></div>
+      </div>
+    </div>
+    <div class="breath">
+      <img class="breath-img" src="img/hero.webp" alt="زنی آرام کنار پنجره با یک فنجان چای در نور صبح" fetchpriority="high">
+      <div class="breath-ui" role="group" aria-label="تمرین تنفس آرام">
+        <div class="orb-wrap"><div class="orb" id="orb"></div></div>
+        <div class="breath-txt"><span class="breath-cap">یک لحظه با ما نفس بکش</span><div class="breath-word" id="bWord" aria-live="polite">دم</div></div>
+        <button class="breath-btn" id="bToggle">توقف تمرین</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>جلسه آشنایی ۱۵ دقیقه‌ای</b><span>قبل از شروع، درمانگرت را بشناس.</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><p><b>جلسه تصویری یا صوتی</b><span>از خانه، محل کار یا هر شهری.</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>محرمانگی گفت‌وگو</b><span>آنچه می‌گویی بین تو و درمانگرت می‌ماند.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="alt" aria-labelledby="svcH">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="svcH">خدمات مشاوره</h2><p>هر جلسه ۵۰ دقیقه است. اگر نمی‌دانی کدام مناسب توست، از جلسه آشنایی شروع کن.</p></div></div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section id="therapists" aria-labelledby="thH">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="thH">روان‌درمانگران و روان‌پزشکان</h2><p>رویکرد، حوزه تخصص و نزدیک‌ترین وقت خالی هر درمانگر را ببین و پروفایل کامل را باز کن.</p></div></div>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="فیلتر بر اساس موضوع" id="thChips"></div>
+      <div class="seg" role="group" aria-label="نوع متخصص" id="modeSeg">
+        <button aria-pressed="true" data-mode="all">همه</button>
+        <button aria-pressed="false" data-mode="روان‌درمانگر">روان‌درمانگر</button>
+        <button aria-pressed="false" data-mode="روان‌پزشک">روان‌پزشک</button>
+      </div>
+    </div>
+    <div class="th-grid" id="thGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="howH">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="howH">مسیر شروع مشاوره</h2><p>سه قدم ساده از اولین کلیک تا جلسات منظم.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="n">۱</div><h3>انتخاب درمانگر یا نوع جلسه</h3><p>اگر متخصص خاصی در نظر نداری، فقط نوع خدمت را انتخاب کن؛ اولین وقت مناسب پیشنهاد می‌شود.</p></div>
+      <div class="step"><div class="n">۲</div><h3>جلسه آشنایی</h3><p>در یک گفت‌وگوی کوتاه، دغدغه‌ات را می‌گویی و درمانگر مسیر پیشنهادی را توضیح می‌دهد.</p></div>
+      <div class="step"><div class="n">۳</div><h3>جلسات منظم آنلاین</h3><p>لینک هر جلسه پیش از شروع پیامک می‌شود. با برنامه‌ای که با هم تنظیم می‌کنید ادامه می‌دهی و هر زمان بخواهی می‌توانی درمانگرت را تغییر دهی.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="articles" aria-labelledby="artH">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="artH">مقالات و محتوای آموزشی</h2><p>نوشته‌های کوتاه و کاربردی درمانگران، دسته‌بندی‌شده بر اساس موضوع.</p></div></div>
+    <div class="chips" role="group" aria-label="دسته‌بندی مقالات" id="artChips" style="margin-bottom:26px"></div>
+    <div class="art-grid" id="artGrid"></div>
+    <div class="request">
+      <p>دنبال موضوعی بودی که اینجا پیدا نکردی؟ بگو تا درمانگران درباره‌اش بنویسند.</p>
+      <button class="btn btn-ghost" id="reqBtn">پیشنهاد موضوع</button>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt" aria-labelledby="abH">
+  <div class="wrap about">
+    <div>
+      <h2 id="abH">درباره هم‌نفس</h2>
+      <p class="lead-p">هم‌نفس جایی است که در آن، پیدا کردن درمانگر مناسب نباید خودش اضطراب‌آور باشد. اطلاعات هر درمانگر شفاف کنار هم قرار گرفته تا با آگاهی انتخاب کنی، و اگر انتخابت مناسب نبود، تغییرش ساده باشد.</p>
+      <figure class="about-fig"><img src="img/about.webp" alt="درمانگری با روسری در حال گفت‌وگو با مراجع در اتاقی روشن" loading="lazy"><figcaption>تصویر نمونه</figcaption></figure>
+      <div class="crisis" role="note" style="margin-top:28px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+        <p>این سایت برای شرایط اضطراری نیست. اگر در بحران هستی یا فکر آسیب‌زدن به خودت یا دیگری را داری، منتظر نوبت نمان و با <a href="tel:123">اورژانس اجتماعی ۱۲۳</a> یا <a href="tel:1480">صدای مشاور ۱۴۸۰</a> تماس بگیر.</p>
+      </div>
+    </div>
+    <div class="values">
+      <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>حریم خصوصی، پیش‌فرض است</b><span>برای رزرو فقط یک نام (حتی مستعار) و شماره تماس لازم است. هیچ اطلاعاتی فروخته یا با کسی به اشتراک گذاشته نمی‌شود.</span></p></div>
+      <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-3.6 2.5-4.3"/></svg><p><b>تناسب، نه فقط نوبت</b><span>پروفایل‌ها رویکرد درمانی، حوزه کار و زبان هر درمانگر را نشان می‌دهند تا انتخاب آگاهانه باشد.</span></p></div>
+      <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><p><b>دسترسی منصفانه</b><span>جلسه آشنایی کوتاه بدون هزینه و مقالات رایگان؛ سایت روی گوشی‌های ساده و اینترنت کند هم سبک می‌ماند.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="ctH">
+  <div class="wrap contact">
+    <div>
+      <h2 id="ctH">تماس با ما</h2>
+      <p style="color:var(--muted);margin-top:10px">سؤالی درباره خدمات یا انتخاب درمانگر داری؟ پیام بگذار؛ در ساعات کاری پاسخ می‌دهیم.</p>
+      <div class="info">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p>تهران، خیابان نمونه، پلاک ۰ <small style="color:var(--muted)">(نشانی نمایشی)</small></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><p dir="ltr" style="text-align:right">۰۲۱-۰۰۰۰ ۰۰۰۰</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>شنبه تا پنجشنبه، ۹ تا ۲۱</p></div>
+      </div>
+    </div>
+    <form class="form" id="cForm" novalidate>
+      <div class="field"><label for="cName">نام <small>(می‌تواند مستعار باشد)</small></label><input class="input" id="cName" name="name" autocomplete="given-name" aria-describedby="eName"><div class="err" id="eName"></div></div>
+      <div class="field"><label for="cPhone">شماره موبایل یا ایمیل</label><input class="input" id="cPhone" name="contact" inputmode="email" aria-describedby="ePhone" placeholder="۰۹۱۲۰۰۰۰۰۰۰"><div class="err" id="ePhone"></div></div>
+      <div class="field full"><label for="cTopic">موضوع پیام</label><select class="input" id="cTopic"><option>سؤال درباره خدمات</option><option>راهنمایی برای انتخاب درمانگر</option><option>همکاری درمانگران</option><option>سایر موارد</option></select></div>
+      <div class="field full"><label for="cMsg">پیام</label><textarea class="input" id="cMsg" aria-describedby="eMsg"></textarea><div class="err" id="eMsg"></div></div>
+      <p class="note full" style="grid-column:1/-1">لطفاً جزئیات بالینی یا اطلاعات حساس را اینجا ننویس؛ آن‌ها را در جلسه با درمانگرت مطرح کن.</p>
+      <div style="grid-column:1/-1"><button class="btn btn-primary" type="submit">ارسال پیام</button></div>
+      <div class="ok" id="cOk" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-logo">
+        <a class="logo" href="#" aria-label="هم‌نفس"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 36V18a14 14 0 0 1 28 0v18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="6" fill="#B7A9D6"/></svg><div><span>هم‌نفس</span></div></a>
+        <p style="margin-top:14px;max-width:26em">روان‌درمانی و روان‌پزشکی آنلاین (نام و اطلاعات نمونه برای نسخه نمایشی).</p><p style="margin-top:8px;font-size:.8rem;opacity:.8">عکس‌ها از Pexels، فقط برای نمایش.</p>
+      </div>
+      <div><h4>دسترسی سریع</h4><a href="#therapists">درمانگران</a><a href="#services">خدمات</a><a href="#articles">مقالات</a><a href="#about">درباره ما</a></div>
+      <div><h4>کمک فوری</h4><a href="tel:123">اورژانس اجتماعی ۱۲۳</a><a href="tel:1480">صدای مشاور ۱۴۸۰</a><a href="#contact">تماس با ما</a></div>
+    </div>
+    <div class="sign">
+      <span>طراحی رابط کاربری، تجربه کاربری و پیاده‌سازی:</span>
+      <div class="sign-col">
+        <a class="sign-mark" href="../" target="_blank" rel="noopener"><span class="am">AE</span><b>AhmadEngArt</b></a>
+        <a class="sign-tg" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener" aria-label="تلگرام طراح: ohokidscartoon"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><span>@ohokidscartoon</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="badge" href="../" target="_blank" rel="noopener" aria-label="طراحی‌شده توسط AhmadEngArt"><span class="am">AE</span><span>Demo by <b>AhmadEngArt</b></span></a>
+<a class="badge-tg" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener" aria-label="تلگرام AhmadEngArt"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg></a>
+
+<!-- Therapist profile -->
+<dialog id="dProf" aria-labelledby="pName"><div class="sheet" id="profSheet"></div></dialog>
+<!-- Booking -->
+<dialog id="dBook" aria-labelledby="bkTitle"><div class="sheet" id="bkSheet"></div></dialog>
+<!-- Article reader -->
+<dialog id="dArt" aria-labelledby="aTitle"><div class="sheet" id="artSheet"></div></dialog>
+
+<script>
+/* AhmadEngArt — demo build */
+const fa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const en = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- data (sample) ---------- */
+const TOPICS = ['اضطراب و استرس','مشکلات رابطه','افسردگی و بی‌انگیزگی','کودک و نوجوان','سوگ و فقدان','خودشناسی'];
+const SERVICES = [
+  {id:'intro', t:'جلسه آشنایی', d:'گفت‌وگویی ۱۵ دقیقه‌ای و بدون هزینه برای اینکه دغدغه‌ات را بگویی و درباره مسیر مناسب و درمانگر پیشنهادی راهنمایی بگیری.', tags:['۱۵ دقیقه','آنلاین یا تلفنی','بدون هزینه'], feature:true, ic:'leaf'},
+  {id:'ind', t:'مشاوره فردی بزرگسال', d:'برای اضطراب، خلق پایین، استرس کاری، تصمیم‌های دشوار یا هر دغدغه‌ای که می‌خواهی درباره‌اش حرف بزنی.', tags:['تصویری','صوتی'], ic:'person'},
+  {id:'couple', t:'زوج‌درمانی و خانواده', d:'برای بهبود ارتباط، حل تعارض‌های تکرارشونده و مراحل مهم زندگی مشترک، با حضور هر دو نفر.', tags:['تصویری'], ic:'two'},
+  {id:'child', t:'کودک و نوجوان', d:'جلسه با کودک یا نوجوان همراه با راهنمایی والدین، با روش‌های متناسب با سن مثل بازی‌درمانی.', tags:['تصویری','همراه والدین'], ic:'child'},
+  {id:'grief', t:'سوگ و بحران‌های زندگی', d:'همراهی در فقدان، جدایی، مهاجرت یا تغییرهای بزرگی که تعادل زندگی را به هم زده‌اند.', tags:['تصویری','صوتی'], ic:'leaf2'},
+  {id:'psy', t:'ویزیت آنلاین روان‌پزشکی', d:'ارزیابی تشخیصی، شروع یا تنظیم دارو و پیگیری منظم با روان‌پزشک؛ در کنار روان‌درمانی یا به‌تنهایی.', tags:['تصویری','پیگیری دارویی'], ic:'pulse'},
+  {id:'group', t:'کارگاه‌ها و گروه‌درمانی آنلاین', d:'جلسه‌های گروهی کوچک با موضوعاتی مثل مدیریت استرس و مهارت‌های ارتباطی؛ کنار دیگران یاد بگیر.', tags:['آنلاین','گروه کوچک'], ic:'group'},
+];
+const ICONS = {
+  leaf:'<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l7-7"/>',
+  person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
+  two:'<circle cx="8.5" cy="8" r="3"/><circle cx="15.5" cy="8" r="3"/><path d="M3 20c0-3 2.5-5.5 5.5-5.5S14 17 14 20M10 20c0-3 2.5-5.5 5.5-5.5S21 17 21 20"/>',
+  child:'<circle cx="12" cy="6.5" r="2.8"/><path d="M8 21v-5l-2-3 6-2 6 2-2 3v5"/>',
+  leaf2:'<path d="M12 21V9M12 9c0-3 2-6 6-6 0 4-2.5 6-6 6zM12 13c0-3-2-5-6-5 0 4 2.5 5 6 5z"/>',
+  pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  group:'<circle cx="12" cy="7" r="2.6"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M7 20c0-2.8 2.2-5 5-5s5 2.2 5 5M2 19c0-2 1.6-3.6 3.5-3.6M22 19c0-2-1.6-3.6-3.5-3.6"/>'
+};
+const svgIc = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+
+const THERAPISTS = [
+  {id:1, img:'img/p-maryam.webp', pos:'center 25%', n:'دکتر مریم صدری', ini:'م', role:'روانشناس بالینی، دکترای تخصصی', c:['#3F6E62','#7FA597'], topics:['اضطراب و استرس','افسردگی و بی‌انگیزگی'], ap:['درمان شناختی‌رفتاری (CBT)','درمان پذیرش و تعهد (ACT)'], mode:['تصویری','صوتی'], svc:['ind','intro'], next:'شنبه، ساعت ۱۶', lang:'فارسی، انگلیسی', exp:'۱۲', bio:'تمرکز کارم روی اضطراب، حملات پانیک و فرسودگی شغلی است. در جلسه‌ها با هم الگوهای فکری و رفتاری را می‌شناسیم و مهارت‌هایی تمرین می‌کنیم که بیرون از جلسه هم به کار بیایند.', edu:['دکترای روانشناسی بالینی (نمونه)','دوره تخصصی درمان اختلالات اضطرابی (نمونه)']},
+  {id:2, img:'img/p-sina.webp', pos:'center 20%', n:'سینا رهنما', ini:'س', role:'مشاور خانواده و زوج‌درمانگر', c:['#5B4A86','#9C8CC4'], topics:['مشکلات رابطه','خودشناسی'], ap:['زوج‌درمانی هیجان‌محور (EFT)','رویکرد گاتمن'], mode:['تصویری','صوتی'], svc:['couple','intro'], next:'یکشنبه، ساعت ۱۸', lang:'فارسی', exp:'۹', bio:'با زوج‌هایی کار می‌کنم که احساس می‌کنند در یک دعوای تکراری گیر افتاده‌اند. هدف ما فهمیدن چرخه‌ای است که هر دو نفر را خسته کرده و ساختن راه تازه‌ای برای ارتباط.', edu:['کارشناسی ارشد مشاوره خانواده (نمونه)','دوره تخصصی EFT (نمونه)']},
+  {id:3, img:'img/p-negar.webp', pos:'center 30%', n:'دکتر نگار امینی', ini:'ن', role:'روانشناس کودک و نوجوان', c:['#B9876B','#E0BBA4'], topics:['کودک و نوجوان','اضطراب و استرس'], ap:['بازی‌درمانی','آموزش فرزندپروری'], mode:['تصویری'], svc:['child','intro'], next:'دوشنبه، ساعت ۱۰', lang:'فارسی', exp:'۱۱', bio:'با کودکان از راه بازی و با نوجوانان از راه گفت‌وگوی بی‌قضاوت ارتباط می‌گیرم. والدین هم بخشی از مسیرند و در جلسه‌های جداگانه همراهی می‌شوند.', edu:['دکترای روانشناسی کودک (نمونه)','دوره بازی‌درمانی (نمونه)']},
+  {id:4, img:'img/p-arash.webp', pos:'center 18%', n:'آرش کاویانی', ini:'آ', role:'روان‌درمانگر تحلیلی', c:['#2E4A5C','#6F8FA3'], topics:['سوگ و فقدان','خودشناسی','افسردگی و بی‌انگیزگی'], ap:['روان‌درمانی پویشی کوتاه‌مدت','رویکرد انسان‌گرا'], mode:['تصویری','صوتی'], svc:['ind','grief','intro'], next:'سه‌شنبه، ساعت ۱۹', lang:'فارسی، انگلیسی', exp:'۱۴', bio:'گاهی ریشه رنج امروز در تجربه‌هایی است که هنوز فرصت دیده‌شدن نداشته‌اند. در فضایی امن و آرام، با هم آن‌ها را مرور می‌کنیم تا معنای تازه‌ای پیدا کنند.', edu:['کارشناسی ارشد روانشناسی بالینی (نمونه)','دوره روان‌درمانی پویشی (نمونه)']},
+  {id:5, img:'img/p-leila.webp', pos:'center 30%', n:'لیلا فرهمند', ini:'ل', role:'روانشناس سلامت', c:['#4E7A4A','#9DBF8F'], topics:['اضطراب و استرس','خودشناسی'], ap:['ذهن‌آگاهی (MBSR)','درمان شناختی‌رفتاری'], mode:['تصویری','صوتی'], svc:['ind','group','intro'], next:'امروز، ساعت ۲۰', lang:'فارسی، ترکی', exp:'۷', bio:'به آدم‌ها کمک می‌کنم رابطه‌ای مهربان‌تر با بدن و ذهنشان بسازند. کارگاه‌های گروهی مدیریت استرس را هم برگزار می‌کنم.', edu:['کارشناسی ارشد روانشناسی سلامت (نمونه)','مربی دوره ذهن‌آگاهی (نمونه)']},
+  {id:6, img:'img/p-bahram.webp', pos:'center 15%', n:'دکتر بهرام نیک‌نام', ini:'ب', role:'روان‌پزشک، متخصص اعصاب و روان', c:['#6B4A5E','#B48DA3'], topics:['افسردگی و بی‌انگیزگی','اضطراب و استرس'], ap:['ارزیابی تشخیصی','درمان و پیگیری دارویی','همکاری با روان‌درمانگر مراجع'], mode:['تصویری'], kind:'روان‌پزشک', svc:['psy','intro'], next:'چهارشنبه، ساعت ۱۷', lang:'فارسی', exp:'۱۶', bio:'در ویزیت آنلاین، شرایط را با دقت ارزیابی می‌کنم و اگر دارو لازم باشد، با توضیح کامل و پیگیری منظم شروع می‌کنیم. در صورت نیاز با روان‌درمانگر شما هماهنگ می‌شوم.', edu:['دکترای حرفه‌ای پزشکی و تخصص روان‌پزشکی (نمونه)','عضو انجمن علمی روان‌پزشکان (نمونه)']},
+  {id:7, img:'img/p-shirin.webp', pos:'center 35%', n:'دکتر شیرین مهرآیین', ini:'ش', role:'روان‌پزشک کودک و نوجوان', c:['#3D6B7A','#86B3BF'], topics:['کودک و نوجوان','اضطراب و استرس'], ap:['ارزیابی تشخیصی کودک','درمان دارویی با مشارکت والدین'], mode:['تصویری'], kind:'روان‌پزشک', svc:['psy','child','intro'], next:'پنجشنبه، ساعت ۱۰', lang:'فارسی', exp:'۱۰', bio:'در ویزیت کودک و نوجوان، والدین کنار ما هستند. تصمیم درباره دارو همیشه بعد از ارزیابی کامل و با توضیح روشن گرفته می‌شود.', edu:['تخصص روان‌پزشکی و فوق‌تخصص کودک و نوجوان (نمونه)']},
+  {id:8, img:'img/p-nima.webp', pos:'center 20%', n:'نیما سپهری', ini:'ن', role:'روانشناس بالینی، درمانگر اعتیاد و عادت‌ها', c:['#5A6B3A','#A9B97E'], topics:['خودشناسی','افسردگی و بی‌انگیزگی'], ap:['مصاحبه انگیزشی','درمان شناختی‌رفتاری'], mode:['تصویری','صوتی'], svc:['ind','intro'], next:'یکشنبه، ساعت ۲۱', lang:'فارسی، کردی', exp:'۸', bio:'با کسانی کار می‌کنم که می‌خواهند عادتی را تغییر دهند اما هر بار به نقطه اول برمی‌گردند. با هم انگیزه و مهارت تغییر را می‌سازیم.', edu:['کارشناسی ارشد روانشناسی بالینی (نمونه)']},
+];
+
+const ARTICLES = [
+  {id:1, img:'img/a1.webp', cat:'اضطراب', t:'وقتی ذهن آرام نمی‌گیرد: شناختن نشانه‌های اضطراب', ex:'اضطراب همیشه به شکل نگرانی آشکار نیست؛ گاهی بی‌خوابی، تنش عضلانی یا بی‌حوصلگی است.', min:6, by:'دکتر مریم صدری', body:[
+    'اضطراب واکنشی طبیعی است که بدن را برای مواجهه با خطر آماده می‌کند. مشکل از جایی شروع می‌شود که این زنگ خطر بدون خطر واقعی و برای مدت طولانی به صدا درمی‌آید.',
+    '##نشانه‌هایی که شاید نادیده بگیری',
+    'نگرانی مداوم فقط یکی از چهره‌های اضطراب است. بی‌قراری، خستگی زودهنگام، تمرکز کم، تحریک‌پذیری و مشکل در خواب هم می‌توانند نشانه‌های آن باشند.',
+    '##از کجا شروع کنیم؟',
+    'نوشتن موقعیت‌هایی که اضطراب را بیشتر می‌کنند، اولین قدم برای شناختن الگوی آن است. اگر این حالت‌ها بیش از چند هفته ادامه داشت یا روی کار و رابطه‌هایت اثر گذاشت، گفت‌وگو با یک متخصص می‌تواند کمک کند.']},
+  {id:2, img:'img/a2.webp', cat:'رابطه', t:'چرا یک دعوا مدام تکرار می‌شود؟', ex:'بیشتر زوج‌ها نه سر موضوع، که سر چرخه‌ای که در آن گیر افتاده‌اند دعوا می‌کنند.', min:5, by:'سینا رهنما', body:[
+    'وقتی یک بحث بارها و بارها با همان جمله‌ها تکرار می‌شود، معمولاً موضوع اصلی چیزی زیر سطح است: نیاز به دیده‌شدن، احساس امنیت یا ترس از دور شدن.',
+    '##چرخه را ببین، نه مقصر را',
+    'در بسیاری از رابطه‌ها یک نفر دنبال می‌کند و دیگری عقب می‌کشد. هرچه یکی بیشتر پیگیری کند، دیگری بیشتر فاصله می‌گیرد. شناختن این چرخه، اولین قدم برای خارج شدن از آن است.',
+    'به جای «تو همیشه...» گفتن از احساس خودت، مثل «وقتی این اتفاق می‌افتد، احساس تنهایی می‌کنم»، فضای گفت‌وگو را تغییر می‌دهد.']},
+  {id:3, img:'img/a3.webp', cat:'والدگری', t:'با نوجوانی که حرف نمی‌زند چطور ارتباط بگیریم؟', ex:'سکوت نوجوان همیشه به معنای دوری نیست؛ گاهی راهی برای ساختن استقلال است.', min:7, by:'دکتر نگار امینی', body:[
+    'نوجوانی دوره‌ای است که فرد هویت مستقل خودش را می‌سازد. فاصله گرفتن تا حدی طبیعی است، اما حس دیده‌شدن از سوی والدین هنوز اهمیت زیادی دارد.',
+    '##فرصت‌های کوچک گفت‌وگو',
+    'گفت‌وگوهای مهم اغلب در موقعیت‌های غیررسمی شکل می‌گیرند: در ماشین، هنگام آشپزی یا قدم زدن. گوش دادن بدون عجله برای نصیحت، اعتماد می‌سازد.',
+    'اگر تغییرهای ناگهانی در خواب، غذا خوردن، دوستی‌ها یا افت شدید تحصیلی دیدی، مشورت با یک متخصص کودک و نوجوان را جدی بگیر.']},
+  {id:4, img:'img/a4.webp', cat:'خودمراقبتی', t:'پنج دقیقه ذهن‌آگاهی در روزهای شلوغ', ex:'لازم نیست ساعت‌ها مدیتیشن کنی؛ چند دقیقه توجه آگاهانه هم تفاوت ایجاد می‌کند.', min:4, by:'لیلا فرهمند', body:[
+    'ذهن‌آگاهی یعنی توجه به لحظه حال، بدون قضاوت. این مهارت را می‌شود در کارهای روزمره هم تمرین کرد.',
+    '##یک تمرین ساده',
+    'چند لحظه بنشین و به نفس‌هایت توجه کن. وقتی ذهنت سراغ فکرهای دیگر رفت، که حتماً می‌رود، بدون سرزنش دوباره توجهت را به نفس برگردان.',
+    'تمرین منظم و کوتاه بهتر از تمرین طولانی و پراکنده است. همان تمرین تنفس بالای همین صفحه هم یک شروع خوب است.']},
+  {id:5, img:'img/a5.webp', cat:'اضطراب', t:'اولین جلسه مشاوره چطور است؟', ex:'اگر نگران اولین جلسه هستی، دانستن اینکه چه انتظاری داشته باشی کمک می‌کند.', min:4, by:'آرش کاویانی', body:[
+    'بسیاری از آدم‌ها پیش از اولین جلسه نگران‌اند که چه بگویند یا قضاوت شوند. طبیعی است؛ لازم نیست از قبل همه‌چیز را مرتب کرده باشی.',
+    '##در جلسه اول چه می‌گذرد؟',
+    'درمانگر درباره دلیل آمدنت، شرایط فعلی زندگی‌ات و انتظاراتت می‌پرسد. تو هم می‌توانی درباره رویکرد، تعداد جلسات و قوانین محرمانگی سؤال کنی.',
+    'مهم‌ترین معیار در انتخاب درمانگر، احساس امنیت و راحتی توست. اگر این احساس شکل نگرفت، تغییر درمانگر کاملاً پذیرفتنی است.']},
+  {id:6, img:'img/a6.webp', cat:'رابطه', t:'مرز گذاشتن بدون احساس گناه', ex:'مرزها دیوار نیستند؛ راهی‌اند برای اینکه رابطه‌ها سالم‌تر بمانند.', min:5, by:'دکتر بهرام نیک‌نام', body:[
+    'خیلی از ما یاد گرفته‌ایم که «نه» گفتن یعنی خودخواهی. اما نبودِ مرز، به مرور خستگی و دلخوری می‌سازد.',
+    '##از کوچک شروع کن',
+    'مرزگذاری مهارتی است که با تمرین قوی‌تر می‌شود. می‌توانی از موقعیت‌های کم‌خطرتر شروع کنی و جمله‌هایت را ساده و محترمانه بگویی.',
+    'احساس گناه بعد از مرز گذاشتن معمولاً نشانه اشتباه بودن آن نیست؛ نشانه تازه بودن این رفتار است.']},
+];
+
+/* ---------- state ---------- */
+const st = {topic:null, mode:'all', artCat:'همه'};
+
+/* ---------- hero chips ---------- */
+const heroChips = $('#heroChips');
+heroChips.innerHTML = TOPICS.map(t => `<button class="chip" data-t="${t}">${t}</button>`).join('');
+heroChips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  st.topic = b.dataset.t; renderTh(); syncThChips();
+  $('#therapists').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth'});
+});
+
+/* ---------- services ---------- */
+$('#svcGrid').innerHTML = SERVICES.map(s => `
+  <article class="svc${s.feature?' feature':''}">
+    <div class="ic">${svgIc(s.ic)}</div>
+    <div style="display:flex;flex-direction:column;gap:10px;flex:1">
+      <h3>${s.t}</h3><p>${s.d}</p>
+      <div class="tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <button class="btn ${s.feature?'':'btn-ghost'}" data-book data-svc="${s.id}">${s.feature?'رزرو جلسه آشنایی':'رزرو این جلسه'}</button>
+  </article>`).join('');
+
+/* ---------- therapists ---------- */
+const thChips = $('#thChips');
+thChips.innerHTML = ['همه موضوع‌ها',...TOPICS].map((t,i)=>`<button class="chip" data-t="${i?t:''}" aria-pressed="${i?'false':'true'}">${t}</button>`).join('');
+function syncThChips(){ thChips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', String((c.dataset.t||null)===st.topic))); heroChips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.t===st.topic))); }
+thChips.addEventListener('click', e=>{const b=e.target.closest('.chip'); if(!b) return; st.topic=b.dataset.t||null; syncThChips(); renderTh();});
+$('#modeSeg').addEventListener('click', e=>{const b=e.target.closest('button'); if(!b) return; st.mode=b.dataset.mode; $('#modeSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); renderTh();});
+
+const portrait = (t, big) => `<div class="portrait" style="background:linear-gradient(165deg,${t.c[1]} 0%,${t.c[0]} 100%)"><img src="${t.img}" alt="تصویر نمونه برای پروفایل ${t.n}" loading="${big?'eager':'lazy'}" decoding="async" style="object-position:${t.pos}"><span class="sample">تصویر نمونه</span></div>`;
+
+function renderTh(){
+  const list = THERAPISTS.filter(t => (!st.topic || t.topics.includes(st.topic)) && (st.mode==='all' || (t.kind||'روان‌درمانگر')===st.mode));
+  $('#thGrid').innerHTML = list.length ? list.map(t=>`
+    <article class="th"><button class="th-btn" data-prof="${t.id}" aria-label="مشاهده پروفایل ${t.n}">
+      ${portrait(t)}
+      <div class="th-body">
+        <h3>${t.n}</h3><p class="th-role">${t.role}</p>
+        <div class="tags">${t.topics.slice(0,2).map(x=>`<span class="tag">${x}</span>`).join('')}${t.mode.map(m=>`<span class="tag" style="background:var(--lilac);color:var(--plum)">${m}</span>`).join('')}</div>
+        <div class="th-next"><span>اولین وقت خالی: <b>${t.next}</b></span><span class="more">پروفایل</span></div>
+      </div></button></article>`).join('')
+  : `<div class="empty"><h3>درمانگری با این فیلترها پیدا نشد</h3><p>فیلترها را تغییر بده، یا جلسه آشنایی رزرو کن تا مناسب‌ترین درمانگر به تو معرفی شود.</p><button class="btn btn-primary" data-book data-svc="intro">رزرو جلسه آشنایی</button></div>`;
+}
+renderTh();
+
+$('#thGrid').addEventListener('click', e=>{const b=e.target.closest('[data-prof]'); if(b) openProf(+b.dataset.prof);});
+
+/* ---------- profile dialog ---------- */
+const dProf = $('#dProf');
+function openProf(id){
+  const t = THERAPISTS.find(x=>x.id===id);
+  const slots = [t.next, 'یکشنبه، ساعت ۱۱', 'دوشنبه، ساعت ۱۷', 'چهارشنبه، ساعت ۱۰'].filter((v,i,a)=>a.indexOf(v)===i);
+  $('#profSheet').innerHTML = `
+    <button class="close" data-close aria-label="بستن">×</button>
+    <div class="prof-top">${portrait(t,true)}
+      <div><h2 id="pName">${t.n}</h2><p class="th-role">${t.role}</p>
+        <p style="margin-top:10px;font-size:.92rem;color:var(--muted)">${fa(t.exp)} سال سابقه کار بالینی، زبان جلسه: ${t.lang}</p>
+        <div class="tags" style="margin-top:12px">${t.mode.map(m=>`<span class="tag" style="background:var(--lilac);color:var(--plum)">${m}</span>`).join('')}</div>
+        <p style="margin-top:12px;font-size:.8rem;color:var(--muted)">${t.kind==='روان‌پزشک'?'شماره نظام پزشکی':'شماره پروانه نظام روانشناسی'}: نمونه</p>
+      </div></div>
+    <div class="prof-body">
+      <div><h4>درباره من</h4><p>${t.bio}</p></div>
+      <div><h4>حوزه‌های تخصص</h4><div class="tags">${t.topics.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>
+      <div><h4>رویکردهای درمانی</h4><ul>${t.ap.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div><h4>تحصیلات و دوره‌ها</h4><ul>${t.edu.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div><h4>وقت‌های خالی این هفته</h4><div class="slots" id="pSlots">${slots.map((s,i)=>`<button class="slot" aria-pressed="${i===0}">${s}</button>`).join('')}</div></div>
+    </div>
+    <div class="sticky-cta"><span style="font-size:.9rem;color:var(--muted)">جلسه ۵۰ دقیقه‌ای</span><button class="btn btn-primary" id="pBook">رزرو با ${t.n.replace('دکتر ','')}</button></div>`;
+  $('#pSlots').addEventListener('click', e=>{const b=e.target.closest('.slot'); if(!b) return; $('#pSlots').querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));});
+  $('#pBook').onclick = ()=>{ const s=$('#pSlots [aria-pressed="true"]').textContent; dProf.close(); openBook({therapist:t.id, svc:t.svc[0], slotText:s}); };
+  dProf.showModal();
+}
+
+/* ---------- booking ---------- */
+const dBook = $('#dBook');
+const BK_SVC = [
+  {id:'intro', t:'جلسه آشنایی', s:'۱۵ دقیقه، بدون هزینه'},
+  {id:'ind', t:'مشاوره فردی بزرگسال', s:'۵۰ دقیقه'},
+  {id:'couple', t:'زوج‌درمانی و خانواده', s:'۵۰ دقیقه، با حضور هر دو نفر'},
+  {id:'child', t:'کودک و نوجوان', s:'۵۰ دقیقه، همراه با والدین'},
+  {id:'grief', t:'سوگ و بحران‌های زندگی', s:'۵۰ دقیقه'},
+  {id:'psy', t:'ویزیت روان‌پزشکی', s:'ارزیابی و پیگیری دارویی'},
+  {id:'group', t:'کارگاه و گروه‌درمانی', s:'گروه کوچک'},
+];
+const DAYS = ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه'];
+const TIMES = ['۱۰:۰۰','۱۱:۰۰','۱۴:۰۰','۱۶:۰۰','۱۷:۳۰','۱۹:۰۰','۲۰:۰۰'];
+let bk;
+function openBook(pre={}){
+  bk = {step:1, svc:pre.svc||null, mode:null, therapist:pre.therapist||0, day:null, time:null, slotText:pre.slotText||null, name:'', phone:''};
+  if(pre.therapist && pre.slotText){ bk.mode = THERAPISTS.find(t=>t.id===pre.therapist).mode[0]; }
+  renderBk(); dBook.showModal();
+}
+const STEP_L = ['نوع مشاوره','شیوه جلسه و درمانگر','زمان جلسه','اطلاعات تماس'];
+function renderBk(){
+  const s = bk.step, sh = $('#bkSheet');
+  if(s===5){
+    const code = 'HN-' + fa(Math.floor(1000+Math.random()*9000));
+    sh.innerHTML = `<button class="close" data-close aria-label="بستن">×</button><div class="bk-body done">
+      <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4.5 4.5L19 7"/></svg></div>
+      <h2 id="bkTitle" style="font-size:1.7rem">درخواست رزرو ثبت شد</h2>
+      <p style="color:var(--muted);margin:10px auto 0;max-width:26em">در نسخه واقعی، پیامک تأیید و لینک امن ورود به جلسه آنلاین برایت ارسال می‌شود. اینجا یک نمایش است و هیچ اطلاعاتی ذخیره نشد.</p>
+      <span class="code">${code}</span>
+      <div style="margin-top:24px"><button class="btn btn-primary" data-close>باشه</button></div></div>`;
+    return;
+  }
+  const th = THERAPISTS.find(t=>t.id===bk.therapist);
+  let body='';
+  if(s===1){
+    body = `<h3>چه نوع مشاوره‌ای می‌خواهی؟</h3><div class="opts">${BK_SVC.map(o=>`<div class="opt"><input type="radio" name="svc" id="o-${o.id}" value="${o.id}" ${bk.svc===o.id?'checked':''}><label for="o-${o.id}"><b>${o.t}</b><span>${o.s}</span></label></div>`).join('')}</div>`;
+  } else if(s===2){
+    const avail = THERAPISTS.filter(t=>t.svc.includes(bk.svc) || bk.svc==='intro');
+    const modes = ['تماس تصویری','تماس صوتی'];
+    body = `<h3>جلسه چطور برگزار شود؟</h3><div class="opts">${modes.map(m=>`<div class="opt"><input type="radio" name="mode" id="m-${m}" value="${m}" ${bk.mode===m||(bk.mode==='تصویری'&&m==='تماس تصویری')||(bk.mode==='صوتی'&&m==='تماس صوتی')?'checked':''}><label for="m-${m}"><b>${m}</b></label></div>`).join('')}</div>
+      <h3 style="margin-top:24px">درمانگر</h3>
+      <select class="input" id="bkTh" style="width:100%"><option value="0">فرقی نمی‌کند؛ اولین وقت خالی</option>${avail.map(t=>`<option value="${t.id}" ${bk.therapist===t.id?'selected':''}>${t.n}، ${t.role}</option>`).join('')}</select>
+      <p class="note" style="margin-top:8px">اگر مطمئن نیستی، «فرقی نمی‌کند» را انتخاب کن؛ در جلسه اول هم می‌شود درمانگر را تغییر داد.</p>`;
+  } else if(s===3){
+    body = `<h3>کدام روز و ساعت؟</h3>
+      ${bk.slotText?`<p class="summary" style="margin-bottom:14px">وقت انتخاب‌شده از پروفایل: <b>${bk.slotText}</b> <button class="btn btn-ghost" style="min-height:36px;padding:0 12px;font-size:.85rem;justify-self:start" id="chg">انتخاب وقت دیگر</button></p>`:''}
+      <div ${bk.slotText?'hidden':''} id="pick"><div class="days" role="group" aria-label="روز">${DAYS.map((d,i)=>`<button class="day" data-d="${d}" aria-pressed="${bk.day===d}"><span>${d}</span><b>${fa(14+i)} آذر</b></button>`).join('')}</div>
+      <div class="slots" role="group" aria-label="ساعت">${TIMES.map((t,i)=>`<button class="slot" data-t="${t}" aria-pressed="${bk.time===t}" ${i%3===1?'disabled style="opacity:.4;text-decoration:line-through;cursor:not-allowed"':''}>${t}</button>`).join('')}</div></div>`;
+  } else if(s===4){
+    const svcT = BK_SVC.find(o=>o.id===bk.svc).t;
+    body = `<h3>برای هماهنگی، فقط این دو مورد لازم است</h3>
+      <div style="display:grid;gap:14px">
+        <div class="field"><label for="bName">نام <small>(می‌تواند مستعار باشد)</small></label><input class="input" id="bName" value="${esc(bk.name)}" autocomplete="given-name" aria-describedby="ebName"><div class="err" id="ebName"></div></div>
+        <div class="field"><label for="bPhone">شماره موبایل</label><input class="input" id="bPhone" value="${esc(bk.phone)}" inputmode="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" aria-describedby="ebPhone" autocomplete="tel"><div class="err" id="ebPhone"></div></div>
+      </div>
+      <div class="summary" style="margin-top:18px">
+        <div><span>نوع مشاوره</span><b>${svcT}</b></div>
+        <div><span>شیوه</span><b>${bk.mode}</b></div>
+        <div><span>درمانگر</span><b>${th?th.n:'اولین وقت خالی'}</b></div>
+        <div><span>زمان</span><b>${bk.slotText || (bk.day+'، ساعت '+bk.time)}</b></div>
+      </div>
+      <p class="note" style="margin-top:12px">شماره‌ات فقط برای یادآوری جلسه استفاده می‌شود و پس از پایان دوره درمان، طبق سیاست حریم خصوصی حذف می‌شود.</p>`;
+  }
+  sh.innerHTML = `<button class="close" data-close aria-label="بستن">×</button>
+    <div class="bk-head"><h2 id="bkTitle" style="font-size:1.6rem">رزرو جلسه</h2>
+      <div class="progress" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>
+      <p class="bk-step-l">مرحله ${fa(s)} از ${fa(4)}: ${STEP_L[s-1]}</p></div>
+    <div class="bk-body">${body}<p class="err" id="bkErr" role="alert"></p></div>
+    <div class="bk-foot">${s>1?'<button class="btn btn-ghost" id="bkBack">مرحله قبل</button>':'<span></span>'}<button class="btn btn-primary" id="bkNext">${s===4?'ثبت رزرو':'ادامه'}</button></div>`;
+
+  if(s===3){
+    $('#chg')?.addEventListener('click',()=>{bk.slotText=null; renderBk();});
+    sh.querySelector('.days')?.addEventListener('click',e=>{const b=e.target.closest('.day'); if(!b) return; bk.day=b.dataset.d; sh.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+    sh.querySelector('#pick .slots')?.addEventListener('click',e=>{const b=e.target.closest('.slot'); if(!b||b.disabled) return; bk.time=b.dataset.t; sh.querySelectorAll('#pick .slot').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  }
+  $('#bkBack')?.addEventListener('click',()=>{bk.step--; renderBk();});
+  $('#bkNext').addEventListener('click', nextBk);
+}
+function nextBk(){
+  const err = $('#bkErr'); err.textContent='';
+  const s = bk.step;
+  if(s===1){ const v=$('input[name=svc]:checked',dBook); if(!v){err.textContent='یکی از انواع مشاوره را انتخاب کن.';return;} bk.svc=v.value; }
+  if(s===2){ const v=$('input[name=mode]:checked',dBook); if(!v){err.textContent='شیوه برگزاری جلسه را انتخاب کن.';return;} bk.mode=v.value; bk.therapist=+$('#bkTh').value; }
+  if(s===3 && !bk.slotText && (!bk.day||!bk.time)){ err.textContent='یک روز و یک ساعت خالی انتخاب کن.'; return; }
+  if(s===4){
+    bk.name=$('#bName').value.trim(); bk.phone=$('#bPhone').value.trim();
+    const okN = setErr('bName','ebName', bk.name.length<2 ? 'یک نام یا نام مستعار بنویس.' : '');
+    const okP = setErr('bPhone','ebPhone', /^09\d{9}$/.test(en(bk.phone).replace(/[\s-]/g,'')) ? '' : 'شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود.');
+    if(!okN||!okP) return;
+  }
+  bk.step++; renderBk();
+}
+function setErr(inp, box, msg){ $('#'+box).textContent=msg; $('#'+inp).setAttribute('aria-invalid', msg?'true':'false'); return !msg; }
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-book]');
+  if(b){ e.preventDefault(); openBook({svc:b.dataset.svc}); $('#nav').classList.remove('open'); return; }
+  if(e.target.closest('[data-close]')) e.target.closest('dialog').close();
+});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
+
+/* ---------- articles ---------- */
+const CATS = ['همه', ...new Set(ARTICLES.map(a=>a.cat))];
+$('#artChips').innerHTML = CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==='همه'}">${c}</button>`).join('');
+$('#artChips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; st.artCat=b.dataset.c; $('#artChips').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderArts();});
+function renderArts(){
+  const list = ARTICLES.filter(a=>st.artCat==='همه'||a.cat===st.artCat);
+  const [lead,...rest] = list;
+  $('#artGrid').innerHTML = `
+    <button class="art lead" data-art="${lead.id}"><div class="art-fig"><img src="${lead.img}" alt="" loading="lazy"></div><span class="cat">${lead.cat}</span><h3>${lead.t}</h3><p>${lead.ex}</p><span class="meta">${lead.by}، ${fa(lead.min)} دقیقه مطالعه</span></button>
+    <div class="art-list">${rest.length?rest.map(a=>`<button class="art row" data-art="${a.id}"><div><span class="cat">${a.cat}</span><h3>${a.t}</h3><p>${a.ex}</p><div class="meta">${a.by}، ${fa(a.min)} دقیقه مطالعه</div></div><div class="art-th"><img src="${a.img}" alt="" loading="lazy"></div></button>`).join(''):'<p style="color:var(--muted)">در این دسته فعلاً همین یک مقاله منتشر شده است.</p>'}</div>`;
+}
+renderArts();
+$('#artGrid').addEventListener('click',e=>{const b=e.target.closest('[data-art]'); if(b) openArt(+b.dataset.art);});
+const dArt = $('#dArt');
+function openArt(id){
+  const a = ARTICLES.find(x=>x.id===id);
+  const html = a.body.map(p=>p.startsWith('##')?`<h3>${p.slice(2)}</h3>`:`<p>${p}</p>`).join('');
+  $('#artSheet').innerHTML = `<button class="close" data-close aria-label="بستن">×</button>
+    <div class="reader"><span class="cat">${a.cat}</span><h2 id="aTitle">${a.t}</h2><p class="meta">نوشته ${a.by}، ${fa(a.min)} دقیقه مطالعه</p>
+    <div class="r-fig"><img src="${a.img}" alt="" ></div>
+    <article>${html}</article>
+    <p class="disclaimer">این مطلب جنبه آموزشی دارد و جایگزین ارزیابی و مشاوره تخصصی نیست. (متن نمونه)</p>
+    <div class="helpful" id="helpful"><span>این مطلب برایت مفید بود؟</span><button class="slot" data-h>بله</button><button class="slot" data-h>نه چندان</button></div>
+    <div style="margin-top:18px"><button class="btn btn-primary" data-book data-svc="intro">رزرو جلسه آشنایی</button></div></div>`;
+  $('#helpful').addEventListener('click',e=>{ if(e.target.closest('[data-h]')) $('#helpful').innerHTML='<span style="color:var(--pine)">ممنون از بازخوردت؛ به بهتر شدن مقاله‌ها کمک می‌کند.</span>'; });
+  dArt.showModal();
+}
+$('#reqBtn').addEventListener('click',()=>{
+  $('#artSheet').innerHTML = `<button class="close" data-close aria-label="بستن">×</button><div class="reader"><h2 id="aTitle">پیشنهاد موضوع مقاله</h2><p class="meta">بدون نیاز به ثبت‌نام. فقط موضوع را بنویس.</p>
+    <div class="field"><label for="rq">دوست داری درباره چه چیزی بخوانی؟</label><input class="input" id="rq" placeholder="مثلاً: کنار آمدن با اضطراب امتحان"></div>
+    <div style="margin-top:16px"><button class="btn btn-primary" id="rqSend">ارسال پیشنهاد</button></div><p id="rqOk" role="status" style="margin-top:12px;color:var(--pine)"></p></div>`;
+  $('#rqSend').onclick=()=>{ const v=$('#rq').value.trim(); $('#rqOk').textContent = v ? 'پیشنهادت ثبت شد (نمایشی). موضوع‌های پرتکرار در اولویت نوشتن قرار می‌گیرند.' : 'اول موضوع را بنویس.'; };
+  dArt.showModal();
+});
+
+/* ---------- contact form ---------- */
+$('#cForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n=$('#cName').value.trim(), c=en($('#cPhone').value.trim()).replace(/[\s-]/g,''), m=$('#cMsg').value.trim();
+  const a=setErr('cName','eName', n.length<2?'یک نام یا نام مستعار بنویس.':'');
+  const b=setErr('cPhone','ePhone', (/^09\d{9}$/.test(c)||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c))?'':'یک شماره موبایل ۱۱ رقمی (۰۹...) یا ایمیل معتبر وارد کن.');
+  const d=setErr('cMsg','eMsg', m.length<10?'پیام کمی کوتاه است؛ حداقل ۱۰ حرف بنویس.':'');
+  const ok=$('#cOk');
+  if(a&&b&&d){ ok.textContent=`${n} عزیز، پیامت دریافت شد. معمولاً ظرف یک روز کاری پاسخ می‌دهیم. (پیام نمایشی، چیزی ارسال نشد)`; ok.classList.add('show'); e.target.reset(); }
+  else { ok.classList.remove('show'); (a?(b?$('#cMsg'):$('#cPhone')):$('#cName')).focus(); }
+});
+
+/* ---------- header & menu ---------- */
+const hdr = $('#top');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled', scrollY>8),{passive:true});
+$('#menuBtn').addEventListener('click',function(){const o=$('#nav').classList.toggle('open'); this.setAttribute('aria-expanded',String(o));});
+$('#nav').addEventListener('click',e=>{ if(e.target.tagName==='A'){ $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded','false'); }});
+
+/* ---------- breathing orb (the one ambient motion) ---------- */
+(function(){
+  const orb=$('#orb'), word=$('#bWord'), btn=$('#bToggle');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IN=4000, HOLD=1500, OUT=5500, CYC=IN+HOLD+OUT;
+  let run=!reduce, t0=performance.now(), last='';
+  if(reduce){ orb.style.transform='scale(.85)'; word.textContent='آرام نفس بکش'; btn.textContent='شروع تمرین'; }
+  const ease = x => .5-.5*Math.cos(Math.PI*x);
+  function frame(now){
+    if(!run) return;
+    const t=(now-t0)%CYC; let s, w;
+    if(t<IN){ s=.62+.38*ease(t/IN); w='دم'; }
+    else if(t<IN+HOLD){ s=1; w='نگه دار'; }
+    else { s=1-.38*ease((t-IN-HOLD)/OUT); w='بازدم'; }
+    orb.style.transform=`scale(${s})`;
+    if(w!==last){ word.textContent=w; last=w; }
+    requestAnimationFrame(frame);
+  }
+  if(run) requestAnimationFrame(frame);
+  btn.addEventListener('click',()=>{ run=!run; btn.textContent=run?'توقف تمرین':'شروع تمرین'; if(run){ t0=performance.now(); last=''; requestAnimationFrame(frame);} else word.textContent='مکث'; });
+})();
+
+console.log('%c Designed & built by AhmadEngArt ', 'background:#5B4A86;color:#fff;padding:4px 10px;border-radius:6px;font-weight:700');
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="f461b3cf-4004-40f4-a5f5-5e8879c304a1" data-app-host="app.netlify.com" data-account-tier="free"></script>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OHO! Personal Cartoons for Kids</title>
+<meta name="description" content="A personalized cartoon starring your child's name: birthday videos, their very own OHO! character, and calm bedtime lullabies. Original characters, no words, made for kids everywhere.">
+<meta property="og:title" content="OHO! Personal Cartoons for Kids">
+<meta property="og:description" content="Birthday videos, a character of their own, and bedtime lullabies, made with your child's name.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ohokidscartoon.netlify.app/">
+<meta property="og:image" content="https://ohokidscartoon.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ohokidscartoon.netlify.app/og-image.png">
+<link rel="canonical" href="https://ohokidscartoon.netlify.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFF4B8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "OHO! Cartoons",
+  "url": "https://ohokidscartoon.netlify.app/",
+  "logo": "https://ohokidscartoon.netlify.app/og-image.png",
+  "sameAs": ["https://www.youtube.com/@ohokidscartoon", "https://www.instagram.com/ohokidscartoon", "https://t.me/ohokidscartoon"],
+  "description": "Personalized, wordless cartoon videos for children: birthday videos, custom characters and bedtime lullabies.",
+  "makesOffer": [
+    {"@type": "Offer", "name": "Birthday Surprise video", "price": "24", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Your Own OHO! Friend", "price": "39", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Goodnight Lullaby video", "price": "29", "priceCurrency": "USD"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* one bright world: the OHO! logo card. Ink outlines, candy accents, a live "stage" as the hero */
+  --paper: #FFF4B8;
+  --card: #FFFDF2;
+  --ink: #1F2A44;
+  --ink-soft: #4A5571;
+  --pink: #FF4F9A;
+  --sky: #2BB3F3;
+  --sun: #FFB703;
+  --grape: #8E5CF7;
+  --mint: #6FD3A6;
+  --display: "Fredoka", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --line: 4px;
+  --r: 22px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.55; }
+a { color: var(--ink); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 4px solid var(--sky); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(42px, 7vw, 76px); font-weight: 700; letter-spacing: -0.5px; }
+h2 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 700; }
+h3 { font-size: 26px; font-weight: 600; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0; }
+
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+.logo { font-family: var(--display); font-weight: 700; font-size: 34px; letter-spacing: 1px; text-decoration: none;
+  -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.logo span:nth-child(1) { color: var(--pink); } .logo span:nth-child(2) { color: var(--sky); }
+.logo span:nth-child(3) { color: var(--sun); } .logo span:nth-child(4) { color: var(--grape); }
+.nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; font-weight: 800; }
+.nav-links a { text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 26px;
+  border: var(--line) solid var(--ink); border-radius: 999px; background: var(--pink); color: #fff; font-family: var(--display);
+  font-size: 20px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 6px 0 var(--ink);
+  transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+.btn.alt { background: var(--card); color: var(--ink); }
+.btn.sky { background: var(--sky); }
+.btn.sm { min-height: 44px; font-size: 17px; padding: 8px 18px; box-shadow: 0 4px 0 var(--ink); }
+
+/* hero: the live stage */
+.hero { padding: 24px 0 64px; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 40px; align-items: center; }
+.hero-copy { display: flex; flex-direction: column; gap: 22px; }
+.hero-copy .lead { font-size: 21px; color: var(--ink-soft); max-width: 30em; }
+.name-mark { color: var(--pink); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.try { display: grid; grid-template-columns: 1fr 110px; gap: 12px; background: var(--card); border: var(--line) solid var(--ink);
+  border-radius: var(--r); padding: 16px; }
+.try label, .field label { font-weight: 800; font-size: 15px; display: block; margin-bottom: 6px; }
+input, select, textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 3px solid var(--ink);
+  border-radius: 14px; padding: 10px 14px; min-height: 48px; }
+.swatches { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.swatches .lab { font-weight: 800; font-size: 15px; margin-right: 4px; }
+.sw { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--ink); cursor: pointer; position: relative; }
+.sw[aria-pressed="true"]::after { content: ""; position: absolute; inset: -8px; border: 3px dashed var(--ink); border-radius: 50%; }
+.stage { background: var(--card); border: var(--line) solid var(--ink); border-radius: 34px; overflow: hidden; position: relative;
+  box-shadow: 0 10px 0 var(--ink); }
+.stage svg { display: block; width: 100%; height: auto; }
+.stage .tag { position: absolute; left: 16px; bottom: 14px; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px;
+  border-radius: 999px; padding: 6px 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .bounce { animation: bounce 1.6s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  .sway { animation: sway 3s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  .sway.b { animation-delay: -1.4s; }
+  .flame { animation: flick .5s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+  .peek { animation: peek 4s ease-in-out infinite; }
+}
+@keyframes bounce { 0%,100% { transform: translateY(0) scale(1,1); } 45% { transform: translateY(-14px) scale(.98,1.03); } 55% { transform: translateY(-14px); } 90% { transform: translateY(0) scale(1.04,.96); } }
+@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes flick { from { transform: scale(1,1); } to { transform: scale(.85,1.15); } }
+@keyframes peek { 0%,60%,100% { transform: translateY(0); } 70%,90% { transform: translateY(-16px); } }
+
+/* sections */
+.kicker { font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; color: var(--grape); }
+.head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin-bottom: 36px; }
+.head p { color: var(--ink-soft); font-size: 20px; }
+.stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.story { background: var(--card); border: var(--line) solid var(--ink); border-radius: var(--r); padding: 22px;
+  display: flex; flex-direction: column; gap: 14px; }
+.story .art { border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; }
+.story .art svg { display: block; width: 100%; height: auto; }
+.story ul { margin: 0; padding-left: 20px; color: var(--ink-soft); }
+.story .price { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: auto; }
+.story .price b { font-family: var(--display); font-size: 40px; font-weight: 700; }
+.story .price small { color: var(--ink-soft); font-weight: 600; }
+.story.pop { background: #fff; box-shadow: 0 10px 0 var(--pink); }
+.ribbon { align-self: flex-start; background: var(--sun); border: 3px solid var(--ink); border-radius: 999px; padding: 2px 12px;
+  font-weight: 800; font-size: 14px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; }
+.step { display: flex; gap: 16px; align-items: flex-start; }
+.step .num { flex: none; width: 56px; height: 56px; border-radius: 50%; border: var(--line) solid var(--ink); display: grid;
+  place-items: center; font-family: var(--display); font-size: 28px; font-weight: 700; background: var(--sky); color: #fff; }
+.step:nth-child(2) .num { background: var(--sun); color: var(--ink); } .step:nth-child(3) .num { background: var(--mint); color: var(--ink); }
+.step p { color: var(--ink-soft); }
+
+.band { background: var(--ink); color: #fff; }
+.band .head p { color: #cfd6ea; }
+.band .kicker { color: var(--sun); }
+.why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.why div { border: 3px solid #4b5778; border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.why h3 { font-size: 22px; } .why p { color: #cfd6ea; font-size: 17px; }
+.shorts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+.short { background: #fff; border: var(--line) solid var(--ink); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 0 var(--pink); }
+.short video { width: 100%; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; display: block; }
+.short h3 { font-size: 21px; text-align: center; }
+.new-tag { display: inline-block; background: var(--pink); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 14px; font-weight: 800; }
+.yt-row { text-align: center; margin-top: 32px; }
+@media (max-width: 760px) { .shorts { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; } }
+.sample { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: center; margin-top: 48px; }
+.sample video { width: 100%; border-radius: 24px; border: var(--line) solid #fff; background: #000; display: block; }
+.sample p { color: #cfd6ea; }
+
+.order-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: start; }
+form { background: var(--card); border: var(--line) solid var(--ink); border-radius: var(--r); padding: 24px; display: grid;
+  grid-template-columns: 1fr 1fr; gap: 16px; }
+.field.full { grid-column: 1 / -1; }
+.hint { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+.radios { display: flex; gap: 10px; flex-wrap: wrap; }
+.radios label { display: inline-flex; align-items: center; gap: 8px; border: 3px solid var(--ink); border-radius: 999px;
+  padding: 8px 14px; font-weight: 800; cursor: pointer; background: #fff; min-height: 44px; }
+.radios input { width: auto; min-height: 0; accent-color: var(--pink); }
+.err { color: #B4234F; font-weight: 800; font-size: 15px; min-height: 1.2em; grid-column: 1 / -1; }
+.summary { background: #fff; border: var(--line) solid var(--ink); border-radius: var(--r); padding: 22px; display: flex;
+  flex-direction: column; gap: 14px; position: sticky; top: 16px; }
+.summary pre { white-space: pre-wrap; font-family: var(--body); background: var(--paper); border-radius: 14px; padding: 14px;
+  margin: 0; font-size: 16px; border: 2px dashed var(--ink); }
+.send { display: flex; gap: 10px; flex-wrap: wrap; }
+.note { font-size: 15px; color: var(--ink-soft); }
+.copied { font-weight: 800; color: #1E7A4E; min-height: 1.2em; }
+
+.faq { display: grid; gap: 12px; max-width: 820px; }
+details { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; padding: 4px 18px; }
+summary { cursor: pointer; font-family: var(--display); font-size: 21px; font-weight: 600; padding: 12px 0; list-style: none; }
+summary::after { content: "+"; float: right; font-size: 26px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { padding-bottom: 14px; color: var(--ink-soft); }
+
+footer { padding: 40px 0 56px; border-top: var(--line) solid var(--ink); }
+.foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.foot nav { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 800; }
+
+@media (max-width: 900px) {
+  .hero-grid, .order-grid, .sample { grid-template-columns: 1fr; }
+  .stories, .steps { grid-template-columns: 1fr; }
+  .why { grid-template-columns: 1fr 1fr; }
+  .summary { position: static; }
+  .sample video { max-width: 320px; }
+}
+@media (max-width: 520px) {
+  form { grid-template-columns: 1fr; }
+  .why { grid-template-columns: 1fr; }
+  .nav-links a:not(.btn) { display: none; }
+  .try { grid-template-columns: 1fr 90px; }
+  section { padding: 56px 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="logo" href="#top" aria-label="OHO! home"><span>O</span><span>H</span><span>O</span><span>!</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#new">New</a>
+    <a href="#stories">Videos</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">Questions</a>
+    <a class="btn sm" href="#order">Order a video</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker">Personal cartoons for kids</span>
+      <h1>A cartoon where Pink throws a party for <span class="name-mark" id="h1name">Mia</span>.</h1>
+      <p class="lead">Your child's name on the banner, their age in candles, their favorite color everywhere. Pink and friends do the rest. No words, so it works in every language.</p>
+      <div class="try" role="group" aria-labelledby="try-title">
+        <div>
+          <label for="try-name" id="try-title">Try your child's name</label>
+          <input id="try-name" maxlength="12" value="Mia" autocomplete="off">
+        </div>
+        <div>
+          <label for="try-age">Age</label>
+          <select id="try-age"></select>
+        </div>
+        <div class="swatches" role="group" aria-label="Favorite color">
+          <span class="lab">Favorite color</span>
+        </div>
+      </div>
+      <div class="send">
+        <a class="btn" href="#order" id="hero-cta">Make this video</a>
+        <a class="btn alt" href="#sample">Watch an episode</a>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="Live preview of the birthday video">
+      <svg id="stage" viewBox="0 0 640 520" role="img" aria-labelledby="stage-title">
+        <title id="stage-title">Pink smiling under a birthday banner, with a cake and balloons</title>
+        <rect width="640" height="520" fill="#BFE6FA"/>
+        <circle cx="560" cy="70" r="40" fill="#FFD84F"/>
+        <path d="M0 420 Q160 380 320 410 T640 400 V520 H0Z" fill="#8EDB8E"/>
+        <path d="M0 450 Q200 425 400 448 T640 440 V520 H0Z" fill="#76C96E"/>
+        <!-- balloons -->
+        <g class="sway"><path d="M92 300 Q100 230 88 170" stroke="#1F2A44" stroke-width="3" fill="none"/>
+          <ellipse class="bal" cx="88" cy="140" rx="34" ry="42" fill="#FF4F9A" stroke="#1F2A44" stroke-width="4"/></g>
+        <g class="sway b"><path d="M150 300 Q140 230 150 190" stroke="#1F2A44" stroke-width="3" fill="none"/>
+          <ellipse class="bal" cx="150" cy="160" rx="30" ry="38" fill="#FF4F9A" stroke="#1F2A44" stroke-width="4"/></g>
+        <g class="sway b"><path d="M548 300 Q556 230 546 180" stroke="#1F2A44" stroke-width="3" fill="none"/>
+          <ellipse class="bal" cx="546" cy="150" rx="34" ry="42" fill="#FF4F9A" stroke="#1F2A44" stroke-width="4"/></g>
+        <!-- banner -->
+        <path d="M60 46 Q320 110 580 46" stroke="#1F2A44" stroke-width="4" fill="none"/>
+        <g id="flags"></g>
+        <text id="banner" x="320" y="122" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="40"
+          fill="#FFFFFF" stroke="#1F2A44" stroke-width="7" paint-order="stroke">HAPPY BIRTHDAY, MIA!</text>
+        <!-- friends peeking -->
+        <g class="peek">
+          <circle cx="520" cy="430" r="52" fill="#FFC83C" stroke="#1F2A44" stroke-width="5"/>
+          <circle cx="504" cy="418" r="12" fill="#fff" stroke="#1F2A44" stroke-width="3"/><circle cx="536" cy="418" r="12" fill="#fff" stroke="#1F2A44" stroke-width="3"/>
+          <circle cx="500" cy="418" r="5" fill="#1F2A44"/><circle cx="532" cy="418" r="5" fill="#1F2A44"/>
+          <path d="M506 442 Q520 456 534 442" stroke="#1F2A44" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="peek" style="animation-delay:-2s">
+          <circle cx="110" cy="436" r="48" fill="#6FD3A6" stroke="#1F2A44" stroke-width="5"/>
+          <circle cx="96" cy="424" r="11" fill="#fff" stroke="#1F2A44" stroke-width="3"/><circle cx="126" cy="424" r="11" fill="#fff" stroke="#1F2A44" stroke-width="3"/>
+          <circle cx="100" cy="424" r="5" fill="#1F2A44"/><circle cx="130" cy="424" r="5" fill="#1F2A44"/>
+          <path d="M98 448 Q112 460 126 448" stroke="#1F2A44" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- Pink -->
+        <g class="bounce">
+          <path d="M320 196 C312 172 336 160 346 176" stroke="#1F2A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="320" cy="290" r="100" fill="#FF7EB6" stroke="#1F2A44" stroke-width="7"/>
+          <path d="M268 230 Q290 216 312 228" stroke="#1F2A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M328 228 Q350 216 372 230" stroke="#1F2A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M268 272 Q290 248 312 272" stroke="#1F2A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M328 272 Q350 248 372 272" stroke="#1F2A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="258" cy="312" r="14" fill="#E8357F"/><circle cx="382" cy="312" r="14" fill="#E8357F"/>
+          <path d="M290 318 L350 318 Q320 370 290 318Z" fill="#1F2A44"/>
+          <ellipse cx="320" cy="342" rx="13" ry="7" fill="#FF6B57"/>
+        </g>
+        <!-- cake -->
+        <g>
+          <rect x="250" y="408" width="140" height="62" rx="12" fill="#FFF3E6" stroke="#1F2A44" stroke-width="5"/>
+          <path id="icing" d="M250 422 Q268 440 285 422 T320 422 T355 422 T390 422" stroke="#FF4F9A" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <ellipse cx="320" cy="472" rx="96" ry="10" fill="#1F2A44" opacity=".18"/>
+          <g id="candles"></g>
+        </g>
+      </svg>
+      <span class="tag" aria-hidden="true">Live preview</span>
+    </div>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Pick a story</span>
+      <h2>Three ways to put your child in the cartoon</h2>
+      <p>Every video uses our own characters, Pink, Green, Yellow, Blue, Purple and Duckling, so it looks like a real episode from the OHO! channel.</p>
+    </div>
+    <div class="stories">
+      <article class="story pop">
+        <span class="ribbon">Most loved</span>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#FFE3EC"/><circle cx="150" cy="96" r="44" fill="#FF7EB6" stroke="#1F2A44" stroke-width="4"/><path d="M128 84 Q138 74 148 84M152 84 Q162 74 172 84" stroke="#1F2A44" stroke-width="4" fill="none"/><path d="M134 104 L166 104 Q150 128 134 104Z" fill="#1F2A44"/><path d="M30 26 Q150 64 270 26" stroke="#1F2A44" stroke-width="3" fill="none"/><path d="M60 34l10 22 10-18M110 46l10 22 10-20M170 46l10 22 10-22M220 36l10 20 10-22" fill="#FFB703" stroke="#1F2A44" stroke-width="3"/><ellipse cx="50" cy="90" rx="18" ry="22" fill="#2BB3F3" stroke="#1F2A44" stroke-width="3"/><ellipse cx="250" cy="86" rx="18" ry="22" fill="#8E5CF7" stroke="#1F2A44" stroke-width="3"/></svg></div>
+        <h3>Birthday Surprise</h3>
+        <ul>
+          <li>Your child's name on the party banner</li>
+          <li>The right number of candles</li>
+          <li>Balloons in their favorite color</li>
+          <li>About 40 seconds, phone or TV format</li>
+        </ul>
+        <div class="price"><b>$24</b><small>ready in 3 days</small></div>
+        <a class="btn sm" href="#order" data-pick="birthday">Choose Birthday</a>
+      </article>
+      <article class="story">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#DDF5EA"/><circle cx="105" cy="96" r="40" fill="#FF7EB6" stroke="#1F2A44" stroke-width="4"/><circle cx="92" cy="90" r="9" fill="#fff" stroke="#1F2A44" stroke-width="3"/><circle cx="118" cy="90" r="9" fill="#fff" stroke="#1F2A44" stroke-width="3"/><circle cx="95" cy="91" r="4" fill="#1F2A44"/><circle cx="121" cy="91" r="4" fill="#1F2A44"/><path d="M95 110 Q105 120 115 110" stroke="#1F2A44" stroke-width="4" fill="none"/><circle id="art-new" cx="200" cy="104" r="32" fill="#2BB3F3" stroke="#1F2A44" stroke-width="4"/><circle cx="190" cy="98" r="7" fill="#fff" stroke="#1F2A44" stroke-width="3"/><circle cx="210" cy="98" r="7" fill="#fff" stroke="#1F2A44" stroke-width="3"/><circle cx="187" cy="98" r="3" fill="#1F2A44"/><circle cx="207" cy="98" r="3" fill="#1F2A44"/><path d="M190 114 Q200 122 210 114" stroke="#1F2A44" stroke-width="3" fill="none"/><path d="M200 50l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z" fill="#FFB703" stroke="#1F2A44" stroke-width="3"/></svg></div>
+        <h3>Your Own OHO! Friend</h3>
+        <ul>
+          <li>A brand-new character in your child's color</li>
+          <li>Named after your child</li>
+          <li>Joins Pink in a short adventure</li>
+          <li>Plus a print-ready character picture</li>
+        </ul>
+        <div class="price"><b>$39</b><small>ready in 5 days</small></div>
+        <a class="btn sm sky" href="#order" data-pick="friend">Choose Friend</a>
+      </article>
+      <article class="story">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#1E2A5E"/><circle cx="240" cy="40" r="22" fill="#FFEEAA"/><circle cx="252" cy="32" r="20" fill="#1E2A5E"/><g fill="#FFF6D0"><circle cx="40" cy="30" r="2.5"/><circle cx="90" cy="20" r="2"/><circle cx="150" cy="36" r="2.5"/><circle cx="190" cy="16" r="2"/><circle cx="120" cy="60" r="1.8"/></g><circle cx="120" cy="112" r="34" fill="#C95E96" stroke="#1F2A44" stroke-width="4"/><path d="M104 108h12M124 108h12" stroke="#1F2A44" stroke-width="4"/><circle cx="185" cy="120" r="24" fill="#8F7BD8" stroke="#1F2A44" stroke-width="4"/><path d="M174 118h8M188 118h8" stroke="#1F2A44" stroke-width="3"/><text x="150" y="70" fill="#E6ECFF" font-family="Fredoka, sans-serif" font-size="18" font-weight="600">z</text><text x="160" y="56" fill="#E6ECFF" font-family="Fredoka, sans-serif" font-size="14" font-weight="600">z</text></svg></div>
+        <h3>Goodnight Lullaby</h3>
+        <ul>
+          <li>A calm 3 minute bedtime cartoon</li>
+          <li>Your child's name written in the stars</li>
+          <li>Slow music box lullaby, no sudden sounds</li>
+          <li>Made to play every night</li>
+        </ul>
+        <div class="price"><b>$29</b><small>ready in 4 days</small></div>
+        <a class="btn sm alt" href="#order" data-pick="lullaby">Choose Lullaby</a>
+      </article>
+    </div>
+    <p class="note" style="margin-top:20px">Need it sooner? Add express delivery in 24 hours for $10.</p>
+  </div>
+</section>
+
+<section id="how" style="padding-top:24px">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">How it works</span>
+      <h2>Three steps, no photos needed</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><h3>Tell us about them</h3><p>First name, age and favorite color. That's all we need.</p></div></div>
+      <div class="step"><span class="num">2</span><div><h3>We animate it</h3><p>Our studio makes the episode by hand, with gentle music and happy sounds.</p></div></div>
+      <div class="step"><span class="num">3</span><div><h3>Press play</h3><p>You get an MP4 on Telegram or Instagram, ready for phone or TV.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sample">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Why parents choose OHO!</span>
+      <h2>Made the way little ones watch</h2>
+    </div>
+    <div class="why">
+      <div><h3>No words</h3><p>Feelings, music and funny sounds. Every child understands it, in any language.</p></div>
+      <div><h3>Gentle sounds</h3><p>No harsh noises or flashing. Soft music that's easy on small ears.</p></div>
+      <div><h3>Original characters</h3><p>Our own friends, not copies of TV shows, so your video is truly one of a kind.</p></div>
+      <div><h3>Safe by design</h3><p>We never ask for your child's photo. A first name is enough.</p></div>
+    </div>
+    <div class="sample">
+      <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Sample OHO! episode: Hide and Seek">
+        <source src="sample.mp4" type="video/mp4">
+      </video>
+      <div class="head" style="margin:0">
+        <span class="kicker">Watch an episode</span>
+        <h3 style="font-size:32px">Hide and Seek</h3>
+        <p>This is the style your personal video is made in. Pink is looking for Duckling, and Duckling is sitting right on her head.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">New this week <span class="new-tag">NEW</span></span>
+      <h2>Pink's Rainbow Surprise Eggs</h2>
+      <p>Little cartoon moments from our newest episode. Tap to play: learn colors, find the kitty and open a giant rainbow egg.</p>
+    </div>
+    <div class="shorts">
+      <figure class="short">
+        <video controls playsinline preload="none" poster="egg-surprise.jpg" aria-label="What's inside the egg? A kitten pops out of an orange surprise egg">
+          <source src="egg-surprise.mp4" type="video/mp4"></video>
+        <h3>What's inside the egg? 🥚</h3>
+      </figure>
+      <figure class="short">
+        <video controls playsinline preload="none" poster="find-the-kitty.jpg" aria-label="Find the kitty: a kitten hides in one of three colored eggs">
+          <source src="find-the-kitty.mp4" type="video/mp4"></video>
+        <h3>Find the kitty! 🐱</h3>
+      </figure>
+      <figure class="short">
+        <video controls playsinline preload="none" poster="rainbow-egg.jpg" aria-label="A giant rainbow egg opens and colorful balls pour out">
+          <source src="rainbow-egg.mp4" type="video/mp4"></video>
+        <h3>Giant rainbow egg! 🌈</h3>
+      </figure>
+    </div>
+    <div class="yt-row"><a class="btn" href="https://www.youtube.com/@ohokidscartoon">Watch the full 21-minute episode on YouTube</a></div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Order</span>
+      <h2>Start your child's video</h2>
+      <p>Fill this in, then send it to us with one tap. We reply within a day with payment details.</p>
+    </div>
+    <div class="order-grid">
+      <form id="order-form" novalidate>
+        <div class="field full">
+          <span id="type-lab" style="font-weight:800;font-size:15px;display:block;margin-bottom:6px">Video</span>
+          <div class="radios" role="radiogroup" aria-labelledby="type-lab">
+            <label><input type="radio" name="type" id="t-birthday" value="birthday" checked> Birthday · $24</label>
+            <label><input type="radio" name="type" id="t-friend" value="friend"> Own Friend · $39</label>
+            <label><input type="radio" name="type" id="t-lullaby" value="lullaby"> Lullaby · $29</label>
+          </div>
+        </div>
+        <div class="field"><label for="f-name">Child's first name</label><input id="f-name" maxlength="12" required></div>
+        <div class="field"><label for="f-age">Age</label><select id="f-age"></select></div>
+        <div class="field"><label for="f-color">Favorite color</label>
+          <select id="f-color"></select></div>
+        <div class="field"><label for="f-date">Date you need it</label><input id="f-date" type="date"></div>
+        <div class="field"><label for="f-format">Format</label>
+          <select id="f-format"><option>Phone (vertical)</option><option>TV (horizontal)</option><option>Both</option></select></div>
+        <div class="field"><label for="f-express">Express delivery</label>
+          <select id="f-express"><option value="no">No</option><option value="yes">Yes, in 24 hours (+$10)</option></select></div>
+        <div class="field full"><label for="f-note">Anything we should know?</label>
+          <textarea id="f-note" rows="3" placeholder="Favorite animal, a pet's name, how to pronounce the name..."></textarea></div>
+        <div class="field full">
+          <span id="via-lab" style="font-weight:800;font-size:15px;display:block;margin-bottom:6px">Send my order by</span>
+          <div class="radios" role="radiogroup" aria-labelledby="via-lab">
+            <label><input type="radio" name="via" id="v-tg" value="telegram" checked> Telegram</label>
+            <label><input type="radio" name="via" id="v-ig" value="instagram"> Instagram</label>
+          </div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="field full"><button class="btn" type="submit" style="width:100%">Prepare my order</button></div>
+      </form>
+
+      <aside class="summary" aria-live="polite">
+        <h3>Your order</h3>
+        <pre id="sum">Fill in the form and press "Prepare my order".</pre>
+        <div class="send" id="send-row" hidden>
+          <button class="btn sm" type="button" id="copy-go">Copy and open Telegram</button>
+          <button class="btn sm alt" type="button" id="copy-only">Copy text</button>
+        </div>
+        <p class="copied" id="copied"></p>
+        <p class="note" id="send-note">We'll message you back with payment details and a delivery date.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:24px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Questions</span><h2>Good to know</h2></div>
+    <div class="faq">
+      <details><summary>What do you need from me?</summary><p>Your child's first name, age and favorite color. You can add a pet's name or a favorite animal in the notes. We never need a photo.</p></details>
+      <details><summary>How will I get the video?</summary><p>As an MP4 file on Telegram or Instagram. It plays on phones, tablets and TVs.</p></details>
+      <details><summary>Is there any talking?</summary><p>No. OHO! cartoons tell the story with expressions, music and playful sounds. The only words are your child's name on the screen, so the video works in any language.</p></details>
+      <details><summary>Can I ask for changes?</summary><p>Yes. Each order includes one round of small changes, such as spelling or colors.</p></details>
+      <details><summary>Which names can you write?</summary><p>Any first name up to 12 letters in the English alphabet. Tell us how to say it in the notes.</p></details>
+      <details><summary>How do I pay?</summary><p>After you send your order, we reply with the price, payment options and your delivery date.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top" aria-label="OHO! home"><span>O</span><span>H</span><span>O</span><span>!</span></a>
+    <nav aria-label="Social">
+      <a href="https://www.youtube.com/@ohokidscartoon">YouTube</a>
+      <a id="ig-link" href="#">Instagram</a>
+      <a id="tg-link" href="#">Telegram</a>
+    </nav>
+    <p class="note">No words, just feelings.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---- contact details: replace with the real accounts ----
+  var CONTACT = { telegram: "ohokidscartoon", instagram: "ohokidscartoon", email: "" };
+
+  var COLORS = [
+    { name: "Pink", hex: "#FF4F9A" }, { name: "Blue", hex: "#2BB3F3" }, { name: "Yellow", hex: "#FFB703" },
+    { name: "Purple", hex: "#8E5CF7" }, { name: "Green", hex: "#3CC48A" }, { name: "Orange", hex: "#FF8A3D" },
+    { name: "Red", hex: "#EF4444" }, { name: "Teal", hex: "#14B8A6" }
+  ];
+  var PRICES = { birthday: 24, friend: 39, lullaby: 29 };
+  var LABELS = { birthday: "Birthday Surprise", friend: "Your Own OHO! Friend", lullaby: "Goodnight Lullaby" };
+  var state = { name: "Mia", age: 4, color: 0 };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var tryName = $("try-name"), tryAge = $("try-age"), fName = $("f-name"), fAge = $("f-age"), fColor = $("f-color");
+  for (var a = 1; a <= 12; a++) {
+    [tryAge, fAge].forEach(function (sel) { var o = document.createElement("option"); o.value = a; o.textContent = a; sel.appendChild(o); });
+  }
+  tryAge.value = 4; fAge.value = 4;
+  COLORS.forEach(function (c, i) { var o = document.createElement("option"); o.value = i; o.textContent = c.name; fColor.appendChild(o); });
+
+  var sws = document.querySelector(".swatches");
+  COLORS.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sw"; b.style.background = c.hex; b.id = "sw-" + i;
+    b.setAttribute("aria-label", c.name); b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function () { state.color = i; fColor.value = i; render(); });
+    sws.appendChild(b);
+  });
+
+  function clean(s) { return (s || "").replace(/[^A-Za-zÀ-ɏ' -]/g, "").slice(0, 12); }
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+  function render() {
+    var nm = clean(state.name).trim() || "Mia";
+    var display = nm.charAt(0).toUpperCase() + nm.slice(1);
+    $("h1name").textContent = display;
+    var banner = $("banner");
+    banner.textContent = ("Happy birthday, " + display + "!").toUpperCase();
+    banner.setAttribute("font-size", display.length > 8 ? 32 : 40);
+    var hex = COLORS[state.color].hex;
+    document.querySelectorAll("#stage .bal").forEach(function (b) { b.setAttribute("fill", hex); });
+    $("icing").setAttribute("stroke", hex);
+    var artNew = $("art-new"); if (artNew) artNew.setAttribute("fill", hex);
+    sws.querySelectorAll(".sw").forEach(function (b, i) { b.setAttribute("aria-pressed", i === state.color ? "true" : "false"); });
+    // flags
+    var flags = $("flags"); flags.innerHTML = "";
+    var fc = ["#FF4F9A", "#2BB3F3", "#FFB703", "#8E5CF7", "#6FD3A6"];
+    for (var i = 0; i < 9; i++) {
+      var x = 90 + i * 57, y = 46 + 64 * Math.sin(Math.PI * (x - 60) / 520) * 0.5;
+      flags.appendChild(el("path", { d: "M" + (x - 14) + " " + y + " L" + x + " " + (y + 30) + " L" + (x + 14) + " " + y + "Z",
+        fill: fc[i % 5], stroke: "#1F2A44", "stroke-width": 3 }));
+    }
+    // candles
+    var cg = $("candles"); cg.innerHTML = "";
+    var n = Math.max(1, Math.min(12, state.age)), w = Math.min(14, 110 / n);
+    for (var j = 0; j < n; j++) {
+      var cx = 320 - (n - 1) * w / 2 + j * w;
+      cg.appendChild(el("rect", { x: cx - 3.5, y: 378, width: 7, height: 30, rx: 3, fill: j % 2 ? "#2BB3F3" : "#FFB703", stroke: "#1F2A44", "stroke-width": 2 }));
+      var f = el("ellipse", { cx: cx, cy: 370, rx: 4.5, ry: 8, fill: "#FF8A3D", class: "flame" });
+      cg.appendChild(f);
+    }
+  }
+
+  tryName.addEventListener("input", function () { state.name = tryName.value; fName.value = clean(tryName.value); render(); });
+  tryAge.addEventListener("change", function () { state.age = +tryAge.value; fAge.value = tryAge.value; render(); });
+  fName.addEventListener("input", function () { state.name = fName.value; tryName.value = fName.value; render(); });
+  fAge.addEventListener("change", function () { state.age = +fAge.value; tryAge.value = fAge.value; render(); });
+  fColor.addEventListener("change", function () { state.color = +fColor.value; render(); });
+  fName.value = "Mia";
+  document.querySelectorAll("[data-pick]").forEach(function (b) {
+    b.addEventListener("click", function () { $("t-" + b.getAttribute("data-pick")).checked = true; });
+  });
+
+  // ---- order ----
+  var orderText = "";
+  function viaVal() { return document.querySelector('input[name="via"]:checked').value; }
+  function updateSendLabel() {
+    var v = viaVal(), go = $("copy-go");
+    go.textContent = v === "telegram" ? "Copy and open Telegram" : v === "instagram" ? "Copy and open Instagram" : "Copy and open email";
+    $("send-note").textContent = v === "email"
+      ? "If your email app doesn't open, paste the order into an email to " + CONTACT.email + "."
+      : "Paste the order into the chat and send it. We'll reply with payment details and a delivery date.";
+  }
+  document.querySelectorAll('input[name="via"]').forEach(function (r) { r.addEventListener("change", updateSendLabel); });
+
+  $("order-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = clean(fName.value).trim();
+    if (!name) { $("err").textContent = "Please add your child's first name."; fName.focus(); return; }
+    $("err").textContent = "";
+    var type = document.querySelector('input[name="type"]:checked').value;
+    var exp = $("f-express").value === "yes";
+    var total = PRICES[type] + (exp ? 10 : 0);
+    orderText = [
+      "Hello OHO! I'd like to order:",
+      "Video: " + LABELS[type],
+      "Child's name: " + name,
+      "Age: " + fAge.value,
+      "Favorite color: " + COLORS[+fColor.value].name,
+      "Needed by: " + ($("f-date").value || "no rush"),
+      "Format: " + $("f-format").value,
+      "Express: " + (exp ? "yes (+$10)" : "no"),
+      "Notes: " + ($("f-note").value.trim() || "none"),
+      "Total: $" + total
+    ].join("\n");
+    $("sum").textContent = orderText;
+    $("send-row").hidden = false;
+    $("copied").textContent = "";
+    updateSendLabel();
+  });
+
+  function copy() {
+    try {
+      return navigator.clipboard.writeText(orderText).then(function () { $("copied").textContent = "Order copied. Paste it into the chat."; },
+        function () { $("copied").textContent = "Copying is blocked here. Select the text above and copy it."; });
+    } catch (err) { $("copied").textContent = "Copying is blocked here. Select the text above and copy it."; return Promise.resolve(); }
+  }
+  $("copy-only").addEventListener("click", copy);
+  $("copy-go").addEventListener("click", function () {
+    copy();
+    var v = viaVal(), url;
+    if (v === "telegram") url = "https://t.me/" + CONTACT.telegram;
+    else if (v === "instagram") url = "https://ig.me/m/" + CONTACT.instagram;
+    else url = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("OHO! video order") + "&body=" + encodeURIComponent(orderText);
+    var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("ig-link").href = "https://instagram.com/" + CONTACT.instagram;
+  $("tg-link").href = "https://t.me/" + CONTACT.telegram;
+
+  render();
+})();
+</script>
+<script>
+document.querySelectorAll('video').forEach(function (v) {
+  v.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); });
+});
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="263385cf-3ef2-451c-9786-4503d96c48fe" data-app-host="app.netlify.com" data-account-tier="free"></script>

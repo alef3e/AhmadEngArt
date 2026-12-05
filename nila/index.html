@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نیلا | آتلیه‌ی پوشاک زنانه</title>
+<meta name="description" content="نیلا، آتلیه و فروشگاه آنلاین پوشاک زنانه: پیراهن، پالتو، بافت، شلوار و اکسسوری با دوخت دقیق و پارچه‌ی مرغوب.">
+<meta name="theme-color" content="#F4EFE8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231B1714'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23F4EFE8'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Naskh;src:url(fonts/noto-naskh-arabic-arabic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Naskh;src:url(fonts/noto-naskh-arabic-arabic-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#F4EFE8;--bg2:#EBE4DA;--paper:#FBF8F3;--ink:#1B1714;--mut:#6F665E;--dim:#9C9389;--line:rgba(27,23,20,.12);--acc:#7A2E2A;--gold:#B08A5A;--max:1360px;--ease:cubic-bezier(.22,.7,.15,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:15px;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1.5px solid var(--acc);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.serif{font-family:Naskh,serif;font-weight:500}
+.lat{font-family:Corm,serif;font-style:italic;font-weight:500;letter-spacing:.01em}
+.cap{font-size:11px;letter-spacing:.28em;font-family:Corm,serif;font-weight:600;text-transform:uppercase;color:var(--mut);direction:ltr;display:inline-block}
+
+.top{background:var(--ink);color:#E9E2D8;font-size:12.5px;text-align:center;padding:9px 16px;letter-spacing:.02em}
+.top b{color:#fff;font-weight:600}
+
+header{position:sticky;top:0;z-index:40;background:rgba(244,239,232,.86);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line);transition:.3s}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+.hd nav{display:flex;gap:26px;font-size:14px}
+.hd nav a{position:relative;padding:4px 0}
+.hd nav a::after{content:"";position:absolute;bottom:0;right:0;width:0;height:1px;background:var(--ink);transition:width .35s var(--ease)}
+.hd nav a:hover::after{width:100%}
+.logo{text-align:center;line-height:1}
+.logo b{font-family:Corm,serif;font-weight:600;font-size:34px;letter-spacing:.34em;margin-left:-.34em;display:block;direction:ltr}
+.logo small{font-size:10.5px;letter-spacing:.2em;color:var(--mut)}
+.icons{display:flex;gap:4px;justify-content:flex-end}
+.ib{position:relative;height:42px;min-width:42px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;transition:.2s;font-size:14px}
+.ib:hover{background:var(--bg2)}
+.ib svg{width:20px;height:20px}
+.cnt{min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:11px;display:inline-grid;place-items:center;padding:0 5px;transition:.3s var(--ease)}
+.cnt.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.4)}}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;padding:28px 0 0}
+.hg{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch}
+.hmain{position:relative;height:min(82vh,780px);min-height:560px;overflow:hidden;border-radius:4px}
+.hmain img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.08);animation:kb 14s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hmain .lbl{position:absolute;bottom:26px;right:26px;left:26px;display:flex;justify-content:space-between;align-items:end;color:#fff}
+.hmain .lbl .lat{font-size:22px}
+.hmain .lbl small{display:block;font-size:12px;opacity:.8}
+.htxt{display:flex;flex-direction:column;justify-content:space-between;padding:12px 8px 0}
+.htxt h1{font-family:Naskh,serif;font-weight:500;font-size:clamp(44px,5.4vw,84px);line-height:1.25;letter-spacing:-.01em;margin:18px 0 10px}
+.htxt h1 .lat{display:block;font-size:.62em;color:var(--acc);line-height:1.1;margin-top:6px}
+.htxt p{color:var(--mut);max-width:420px;font-size:16px}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{height:54px;padding:0 30px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:999px;font-size:14.5px;font-weight:600;transition:.35s var(--ease);white-space:nowrap}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-ink:hover{background:var(--acc)}
+.btn-line{border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.btn svg{width:18px;transition:transform .3s}
+.btn:hover svg{transform:translateX(-4px)}
+.hsub{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:end;margin-top:36px}
+.hsub .ph{aspect-ratio:3/4;overflow:hidden;border-radius:4px}
+.hsub .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.hsub .ph:hover img{transform:scale(1.05)}
+.hsub p{font-size:13.5px;color:var(--mut)}
+.hsub b{display:block;font-family:Naskh,serif;font-size:21px;color:var(--ink);font-weight:500;margin-bottom:6px}
+
+.mq{border-block:1px solid var(--line);margin-top:56px;overflow:hidden;white-space:nowrap;direction:ltr}
+.mq .t{display:inline-flex;gap:46px;padding:18px 0;animation:mq 40s linear infinite}
+.mq span{font-family:Corm,serif;font-style:italic;font-size:30px;color:var(--ink);display:inline-flex;align-items:center;gap:46px}
+.mq span::after{content:"✦";font-style:normal;font-size:14px;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{scroll-margin-top:72px;padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.sh h2{font-family:Naskh,serif;font-weight:500;font-size:clamp(32px,3.6vw,52px);line-height:1.3;margin-top:8px}
+.sh p{color:var(--mut);max-width:420px}
+.ul{font-size:14px;border-bottom:1px solid var(--ink);padding-bottom:2px;transition:.2s}
+.ul:hover{color:var(--acc);border-color:var(--acc)}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.ct{cursor:pointer;text-align:center}
+.ct .ar{aspect-ratio:3/4.2;border-radius:999px 999px 4px 4px;overflow:hidden;margin-bottom:14px;background:var(--bg2)}
+.ct img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.ct:hover img{transform:scale(1.07)}
+.ct h3{font-family:Naskh,serif;font-weight:500;font-size:20px}
+.ct small{color:var(--dim);font-size:12px}
+
+/* product card */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 22px}
+.pc{position:relative}
+.pc.hide{display:none}
+.pi{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bg2);border-radius:3px;cursor:pointer}
+.pi img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pc:hover .pi img{transform:scale(1.06)}
+.tg{position:absolute;top:12px;right:12px;background:var(--paper);font-size:11.5px;padding:3px 10px;border-radius:999px}
+.tg.sale{background:var(--acc);color:#fff}
+.fav{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;background:rgba(251,248,243,.85);backdrop-filter:blur(6px);display:grid;place-items:center;transition:.25s}
+.fav svg{width:17px}
+.fav.on svg{fill:var(--acc);stroke:var(--acc)}
+.qa{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-radius:3px;padding:12px;transform:translateY(calc(100% + 14px));transition:transform .45s var(--ease)}
+.pc:hover .qa{transform:none}
+.qa small{display:block;font-size:11.5px;color:var(--mut);margin-bottom:8px;text-align:center}
+.qa .sz{display:flex;justify-content:center;gap:6px;direction:ltr}
+.qa .sz button{min-width:38px;height:34px;border:1px solid var(--line);border-radius:3px;font-size:12.5px;font-family:Corm,serif;font-weight:600;transition:.2s}
+.qa .sz button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pb{padding-top:14px}
+.pb .r1{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.pc h3{font-size:15px;font-weight:500;cursor:pointer}
+.pc .col{font-size:12.5px;color:var(--dim)}
+.pr{font-size:14.5px;white-space:nowrap;text-align:left}
+.pr s{display:block;color:var(--dim);font-size:12px}
+.pr.sale{color:var(--acc)}
+.sw{display:flex;gap:6px;margin-top:8px}
+.sw i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--ink);color:var(--bg);border-radius:4px;overflow:hidden}
+.story .im{min-height:640px;position:relative;overflow:hidden}
+.story .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story .tx{padding:72px 64px;display:flex;flex-direction:column;justify-content:center}
+.story .cap{color:#BDB3A7}
+.story h2{font-family:Naskh,serif;font-weight:500;font-size:clamp(32px,3.4vw,50px);line-height:1.35;margin:14px 0 18px}
+.story p{color:#CFC6BB;max-width:460px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0;border-top:1px solid rgba(244,239,232,.16);padding-top:28px}
+.facts b{display:block;font-family:Corm,serif;font-size:40px;font-weight:500;line-height:1;color:#fff}
+.facts span{font-size:13px;color:#BDB3A7}
+.story .btn-line{border-color:var(--bg);color:var(--bg);width:max-content}
+.story .btn-line:hover{background:var(--bg);color:var(--ink)}
+
+/* shop toolbar */
+.tb{display:flex;justify-content:space-between;align-items:center;gap:20px;border-block:1px solid var(--line);padding:14px 0;margin-bottom:36px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:38px;padding:0 16px;border-radius:999px;font-size:13.5px;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.chip:hover{border-color:var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tb .r{display:flex;gap:14px;align-items:center;font-size:13.5px;color:var(--mut)}
+.szf{display:flex;gap:4px;direction:ltr}
+.szf button{width:36px;height:34px;border:1px solid var(--line);border-radius:3px;font-family:Corm,serif;font-weight:600;font-size:13px}
+.szf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{height:38px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 14px;outline:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:60px 0}
+
+/* look */
+.look{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.look .ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.look .ph img{width:100%;height:100%;object-fit:cover}
+.hot{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(251,248,243,.92);display:grid;place-items:center;font-size:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.hot::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(251,248,243,.9);animation:ping 2.2s infinite}
+@keyframes ping{70%,100%{transform:scale(1.6);opacity:0}}
+.ll{display:grid;gap:14px;margin:28px 0}
+.li{display:grid;grid-template-columns:28px 76px 1fr auto;gap:16px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);transition:.25s}
+.li:hover{border-color:var(--ink)}
+.li .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px}
+.li img{width:76px;height:96px;object-fit:cover;border-radius:3px}
+.li h4{font-weight:500;font-size:15px}
+.li small{color:var(--mut)}
+.li .add{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+.li .add:hover{background:var(--ink);color:var(--bg)}
+.li .add svg{width:16px}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.tot .p{font-size:14px;color:var(--mut)}
+.tot .p b{display:block;color:var(--ink);font-size:20px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.sv{padding:34px 26px 0;border-left:1px solid var(--line)}
+.sv:last-child{border-left:0}
+.sv svg{width:28px;height:28px;stroke:var(--acc);margin-bottom:16px}
+.sv h3{font-family:Naskh,serif;font-weight:500;font-size:20px;margin-bottom:6px}
+.sv p{color:var(--mut);font-size:14px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.gal a{aspect-ratio:1;overflow:hidden;position:relative;border-radius:3px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:1s var(--ease)}
+.gal a:hover img{transform:scale(1.08);filter:brightness(.8)}
+
+/* newsletter */
+.nl{text-align:center;max-width:720px;margin:0 auto}
+.nl h2{font-family:Naskh,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.35;margin:10px 0}
+.nl p{color:var(--mut)}
+.nl form{display:flex;border-bottom:1px solid var(--ink);margin:30px auto 0;max-width:520px}
+.nl input{flex:1;min-width:0;background:none;border:0;outline:none;height:54px;padding:0 4px}
+.nl button{font-weight:600;padding:0 8px}
+
+footer{background:var(--ink);color:#BDB3A7;padding:72px 0 30px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+.fg h4{color:#fff;font-weight:500;margin-bottom:14px;font-size:15px}
+.fg ul{list-style:none;display:grid;gap:8px}
+.fg a:hover{color:#fff}
+.flogo b{font-family:Corm,serif;font-size:44px;letter-spacing:.3em;color:#F4EFE8;font-weight:500;direction:ltr;display:block;line-height:1;margin-bottom:14px}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(244,239,232,.14);margin-top:56px;padding-top:26px}
+.sig{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#E9E2D8}
+.sig b{font-family:Corm,serif;font-size:18px;font-weight:600;letter-spacing:.04em}
+.tgl{display:inline-flex;align-items:center;gap:8px;direction:ltr;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid rgba(244,239,232,.24);color:#fff;transition:.2s}
+.tgl:hover{border-color:#29A9EB}
+.tgl svg{width:22px;height:22px}
+.pill{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;background:rgba(27,23,20,.88);backdrop-filter:blur(10px);color:#D9D0C5;border-radius:999px;padding:6px 14px 6px 6px;font-size:12px;direction:ltr}
+.pill i{width:24px;height:24px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-style:normal;font-family:Corm,serif;font-weight:600;font-size:14px}
+.pill b{color:#fff;font-family:Corm,serif;font-size:14px;font-weight:600}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(27,23,20,.45);z-index:60;opacity:0;pointer-events:none;transition:.4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(460px,100%);background:var(--paper);z-index:70;transform:translateX(-100%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--line)}
+.dh h3{font-family:Naskh,serif;font-weight:500;font-size:24px}
+.x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;transition:.2s}
+.x:hover{background:var(--bg2)}
+.fs{padding:14px 28px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}
+.bar{height:3px;background:var(--bg2);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .6s var(--ease)}
+.items{flex:1;overflow-y:auto;padding:8px 28px}
+.it{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+.it img{width:84px;height:108px;object-fit:cover;border-radius:3px}
+.it h4{font-weight:500;font-size:14.5px}
+.it small{color:var(--mut);display:block;font-size:12.5px}
+.it .rw{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:34px}
+.qty button{width:32px;height:32px}
+.qty span{min-width:20px;text-align:center;font-size:14px}
+.rm{font-size:12px;color:var(--dim);text-decoration:underline;margin-top:6px}
+.rm:hover{color:var(--acc)}
+.df{padding:22px 28px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:8px}
+.row.t{color:var(--ink);font-size:18px;font-weight:600;margin:12px 0 18px}
+.df .btn{width:100%}
+.dempty{text-align:center;color:var(--mut);padding:90px 20px}
+.dempty .serif{font-size:24px;color:var(--ink);display:block;margin-bottom:6px}
+
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;pointer-events:none}
+.mbox{width:min(1040px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);display:grid;grid-template-columns:1fr 1fr;border-radius:4px;opacity:0;transform:translateY(24px);transition:.45s var(--ease);position:relative}
+.modal.on .mbox{opacity:1;transform:none;pointer-events:auto}
+.mbox .x{position:absolute;top:14px;left:14px;background:var(--paper);z-index:2}
+.mim{background:var(--bg2);min-height:560px}
+.mim img{width:100%;height:100%;object-fit:cover}
+.mb{padding:44px 40px}
+.mb h2{font-family:Naskh,serif;font-weight:500;font-size:30px;line-height:1.4;margin:6px 0}
+.mb .pr{text-align:right;font-size:18px}
+.mb .desc{color:var(--mut);margin:16px 0 22px}
+.opt{margin-bottom:20px}
+.opt .lb{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:10px}
+.opt .lb a{text-decoration:underline}
+.cs{display:flex;gap:10px}
+.cs button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper);border:1px solid var(--line);transition:.2s}
+.cs button[aria-pressed=true]{border-color:var(--ink)}
+.ss{display:flex;gap:6px;direction:ltr;justify-content:flex-end}
+.ss button{min-width:52px;height:44px;border:1px solid var(--line);border-radius:3px;font-family:Corm,serif;font-weight:600;font-size:15px;transition:.2s}
+.ss button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ss button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.ss.err button{border-color:var(--acc)}
+.hint{font-size:12.5px;color:var(--acc);min-height:20px;margin-top:6px}
+.acc{border-top:1px solid var(--line);margin-top:26px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{padding:14px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-size:14px}
+.acc summary::after{content:"+";font-size:18px;transition:.3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc p{padding-bottom:14px;color:var(--mut);font-size:13.5px}
+.sg{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;text-align:center}
+.sg td,.sg th{border:1px solid var(--line);padding:6px}
+.sg th{background:var(--bg2);font-weight:500}
+
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font-size:14px;z-index:90;transition:.45s var(--ease)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.mnav{position:fixed;inset:0;z-index:75;background:var(--bg);padding:24px 28px;transform:translateX(100%);transition:.5s var(--ease);display:flex;flex-direction:column}
+.mnav.on{transform:none}
+.mnav a{font-family:Naskh,serif;font-size:30px;padding:12px 0;border-bottom:1px solid var(--line)}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.vis{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .hd nav{display:none}.burger{display:inline-flex}
+  .hd{grid-template-columns:auto 1fr auto}.logo{text-align:right}.logo b{margin:0}
+  .hg{grid-template-columns:1fr}.hmain{height:auto;aspect-ratio:4/5;min-height:0}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .story{grid-template-columns:1fr}.story .im{min-height:420px}
+  .look{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr 1fr}.sv{border-left:0;padding-bottom:28px}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .hd{height:64px}.logo b{font-size:26px}.logo small{display:none}
+  .ib .t{display:none}
+  .htxt h1{font-size:44px}
+  .hsub{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+  .sh{flex-direction:column;align-items:start}
+  .cats{grid-template-columns:repeat(5,42%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+  .cats>*{scroll-snap-align:start}
+  .grid{grid-template-columns:1fr 1fr;gap:26px 12px}
+  .qa{display:none}
+  .pb .r1{flex-direction:column;gap:2px}.pr{text-align:right}
+  .story .tx{padding:44px 26px}.facts b{font-size:32px}
+  .tb{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tb .r{justify-content:space-between;flex-wrap:wrap;min-width:0}
+  .li{grid-template-columns:24px 60px 1fr auto;gap:10px}.li img{width:60px;height:76px}
+  .svc{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .mbox{grid-template-columns:1fr}.mim{min-height:0}.mim img{height:auto;aspect-ratio:4/5}.mb{padding:26px 22px}
+  .pill{bottom:12px;left:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">ارسال رایگان برای سفارش‌های بالای <b>۴ میلیون تومان</b> · تعویض سایز تا ۱۴ روز</div>
+
+<header id="hdr">
+  <div class="wrap hd">
+    <nav aria-label="منوی اصلی">
+      <a href="#shop" data-go="new">تازه‌ها</a><a href="#shop" data-go="dress">پیراهن</a><a href="#shop" data-go="coat">کت و پالتو</a><a href="#shop" data-go="knit">بافت</a><a href="#look">لوک‌بوک</a>
+    </nav>
+    <button class="ib burger" id="burger" aria-label="منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h16M4 16h11"/></svg></button>
+    <a href="#" class="logo" aria-label="نیلا، صفحه‌ی اصلی"><b>NILA</b><small>آتلیه‌ی پوشاک زنانه</small></a>
+    <div class="icons">
+      <button class="ib" id="srchBtn" aria-label="جست‌وجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></button>
+      <button class="ib" id="favBtn" aria-label="علاقه‌مندی‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-9-9.2C1.7 7.4 4 4 7.4 4c2 0 3.4 1.1 4.6 2.6C13.2 5.1 14.6 4 16.6 4 20 4 22.3 7.4 21 10.8 19 15.6 12 20 12 20z"/></svg></button>
+      <button class="ib" id="bagBtn" aria-label="سبد خرید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="t">سبد</span><span class="cnt" id="bagCount">۰</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap hg">
+    <div class="hmain">
+      <img src="img/hero.webp" alt="زنی با پالتوی بلند شتری در خیابان" fetchpriority="high">
+      <div class="lbl"><div><small>در تصویر</small><span class="lat">The Camel Coat</span></div><button class="btn btn-line" style="border-color:#fff;color:#fff;height:46px" data-quick="6">مشاهده‌ی پالتو</button></div>
+    </div>
+    <div class="htxt rv">
+      <div>
+        <span class="cap">Autumn · Winter 1405</span>
+        <h1>زیبایی،<br>در جزئیات آرام.<span class="lat">The Quiet Collection</span></h1>
+        <p>مجموعه‌ی پاییز نیلا از پارچه‌های پشمی و کتان طبیعی، با دوخت دقیق در آتلیه‌ی تهران. لباس‌هایی برای سال‌ها، نه برای یک فصل.</p>
+        <div class="cta">
+          <a href="#shop" class="btn btn-ink">خرید مجموعه<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+          <a href="#look" class="btn btn-line">لوک‌بوک</a>
+        </div>
+      </div>
+      <div class="hsub">
+        <div class="ph"><img src="img/hero2.webp" alt="پالتوی مشکی کلاسیک با کلاه لبه‌پهن" loading="lazy"></div>
+        <div><b>پالتوی مشکی، بازطراحی شد</b><p>یقه‌ی چین‌دار، دکمه‌های صدفی و آستر ابریشمی. تعداد محدود.</p><a class="ul" href="#" data-quick="15" style="display:inline-block;margin-top:12px">مشاهده</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+</section>
+
+<section id="cats">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="cap">Shop by category</span><h2>دسته‌بندی‌ها</h2></div><p>از پیراهن‌های مجلسی تا بافت‌های روزمره؛ هر تکه با پارچه و الگوی اختصاصی نیلا.</p></div>
+    <div class="cats">
+      <div class="ct rv" data-go="dress"><div class="ar"><img src="img/dress-plum.webp" alt="" loading="lazy"></div><h3>پیراهن</h3><small class="lat">Dresses</small></div>
+      <div class="ct rv" data-go="coat"><div class="ar"><img src="img/coat-plaid.webp" alt="" loading="lazy"></div><h3>کت و پالتو</h3><small class="lat">Outerwear</small></div>
+      <div class="ct rv" data-go="knit"><div class="ar"><img src="img/knits.webp" alt="" loading="lazy"></div><h3>بافت</h3><small class="lat">Knitwear</small></div>
+      <div class="ct rv" data-go="pants"><div class="ar"><img src="img/trousers.webp" alt="" loading="lazy"></div><h3>شلوار و تاپ</h3><small class="lat">Trousers & Tops</small></div>
+      <div class="ct rv" data-go="acc"><div class="ar"><img src="img/bag-orange.webp" alt="" loading="lazy"></div><h3>کیف و کفش</h3><small class="lat">Accessories</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="new" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="cap">New in</span><h2>تازه‌های این هفته</h2></div><a class="ul" href="#shop">مشاهده‌ی همه</a></div>
+    <div class="grid" id="newGrid"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="story rv">
+      <div class="im"><img src="img/knits.webp" alt="بافت‌های کرم و قهوه‌ای روی رگال کنار شاخه‌های خشک" loading="lazy"></div>
+      <div class="tx">
+        <span class="cap">The Atelier</span>
+        <h2>هر دوخت،<br>یک امضاست.</h2>
+        <p>در آتلیه‌ی نیلا هر لباس از الگو تا دوخت نهایی زیر دست یک خیاط باقی می‌ماند. پارچه‌ها را خودمان انتخاب می‌کنیم و تولید را محدود نگه می‌داریم، تا هر تکه سال‌ها همراهتان بماند.</p>
+        <div class="facts"><div><b>۱۲</b><span>خیاط و الگوساز</span></div><div><b>۱۰۰٪</b><span>الیاف طبیعی</span></div><div><b>۸۰</b><span>تکه از هر طرح</span></div></div>
+        <a href="#shop" class="btn btn-line">داستان نیلا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="cap">The Collection</span><h2>همه‌ی مجموعه</h2></div><p id="res"></p></div>
+    <div class="tb">
+      <div class="chips" id="chips" role="group" aria-label="دسته">
+        <button class="chip" data-c="all" aria-pressed="true">همه</button>
+        <button class="chip" data-c="new" aria-pressed="false">تازه‌ها</button>
+        <button class="chip" data-c="dress" aria-pressed="false">پیراهن</button>
+        <button class="chip" data-c="coat" aria-pressed="false">کت و پالتو</button>
+        <button class="chip" data-c="knit" aria-pressed="false">بافت</button>
+        <button class="chip" data-c="pants" aria-pressed="false">شلوار و تاپ</button>
+        <button class="chip" data-c="acc" aria-pressed="false">کیف و کفش</button>
+        <button class="chip" data-c="sale" aria-pressed="false">حراج</button>
+      </div>
+      <div class="r">
+        <span>سایز</span><div class="szf" id="szf"><button data-s="XS">XS</button><button data-s="S">S</button><button data-s="M">M</button><button data-s="L">L</button><button data-s="XL">XL</button></div>
+        <select id="sort" aria-label="مرتب‌سازی"><option value="new">جدیدترین</option><option value="low">قیمت: کم به زیاد</option><option value="high">قیمت: زیاد به کم</option></select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="look" style="background:var(--paper)">
+  <div class="wrap look">
+    <div class="ph rv">
+      <img src="img/coat-plaid.webp" alt="زنی با پالتوی چهارخانه و کیف دستی زرشکی" loading="lazy">
+      <span class="hot" style="top:42%;right:46%">۱</span>
+      <span class="hot" style="top:86%;right:40%">۲</span>
+    </div>
+    <div class="rv">
+      <span class="cap">Shop the look</span>
+      <div class="sh" style="margin:6px 0 0"><h2 style="margin:0">یک عصر پاییزی<br>در خیابان ولیعصر</h2></div>
+      <div class="ll" id="ll"></div>
+      <div class="tot"><div class="p">قیمت کل این استایل<b id="lookSum"></b></div><button class="btn btn-ink" id="addLook">افزودن کل استایل به سبد</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap"><div class="svc">
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>ارسال در جعبه‌ی هدیه</h3><p>هر سفارش در جعبه‌ی پارچه‌ای نیلا و با کارت دست‌نویس می‌رسد.</p></div>
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3>تعویض سایز رایگان</h3><p>تا ۱۴ روز بعد از تحویل، بدون هزینه‌ی ارسال.</p></div>
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-2 5H8zM8 8l-3 13h14L16 8"/><path d="M10 13h4"/></svg><h3>دوخت سفارشی</h3><p>اندازه‌هایتان را بفرستید؛ لباس را برای خودتان می‌دوزیم.</p></div>
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-4-7.5"/><path d="M21 4v5h-5"/><path d="M8 12h8M12 8v8"/></svg><h3>مشاوره‌ی استایل</h3><p>استایلیست نیلا در انتخاب سایز و ست کردن کنارتان است.</p></div>
+  </div></div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="cap">@nila.atelier</span><h2>نیلا در اینستاگرام</h2></div></div>
+    <div class="gal rv">
+      <a href="#" aria-label="پست اینستاگرام"><img src="img/dress-red.webp" alt="" loading="lazy"></a>
+      <a href="#" aria-label="پست اینستاگرام"><img src="img/rack.webp" alt="" loading="lazy"></a>
+      <a href="#" aria-label="پست اینستاگرام"><img src="img/ruffle.webp" alt="" loading="lazy"></a>
+      <a href="#" aria-label="پست اینستاگرام"><img src="img/heels.webp" alt="" loading="lazy"></a>
+      <a href="#" aria-label="پست اینستاگرام"><img src="img/coat-blue.webp" alt="" loading="lazy"></a>
+      <a href="#" aria-label="پست اینستاگرام"><img src="img/poncho.webp" alt="" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap nl rv">
+    <span class="cap">Newsletter</span>
+    <h2>اولین نفری باشید که<br>مجموعه‌ی تازه را می‌بیند.</h2>
+    <p>عضو باشگاه نیلا شوید و ۱۰٪ تخفیف اولین خرید را هدیه بگیرید.</p>
+    <form id="nl"><input type="email" required placeholder="ایمیل شما" aria-label="ایمیل"><button>عضویت ←</button></form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="flogo"><b>NILA</b><p>آتلیه‌ی پوشاک زنانه، تهران.<br>طراحی و دوخت با الیاف طبیعی، در تیراژ محدود.</p></div>
+      <div><h4>فروشگاه</h4><ul><li><a href="#shop" data-go="new">تازه‌ها</a></li><li><a href="#shop" data-go="dress">پیراهن</a></li><li><a href="#shop" data-go="coat">کت و پالتو</a></li><li><a href="#shop" data-go="sale">حراج</a></li></ul></div>
+      <div><h4>راهنما</h4><ul><li><a href="#">راهنمای سایز</a></li><li><a href="#">شرایط تعویض و بازگشت</a></li><li><a href="#">نگهداری از لباس</a></li><li><a href="#">پیگیری سفارش</a></li></ul></div>
+      <div><h4>آتلیه</h4><ul><li>تهران، الهیه، خیابان فرشته</li><li>شنبه تا پنجشنبه، ۱۱ تا ۲۰</li><li style="direction:ltr;text-align:right">021 - 2200 0000</li></ul></div>
+    </div>
+    <div class="fb">
+      <span>© ۱۴۰۵ نیلا · این سایت یک نمونه‌ی نمایشی است.</span>
+      <div class="sig"><span>طراحی و توسعه: <b>AhmadEngArt</b></span>
+        <a class="tgl" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg>@ohokidscartoon</a></div>
+    </div>
+  </div>
+</footer>
+
+<a class="pill" href="../" aria-label="AhmadEngArt portfolio"><i>A</i>Design by <b>AhmadEngArt</b></a>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="سبد خرید" aria-hidden="true">
+  <div class="dh"><h3>سبد خرید</h3><button class="x" data-close aria-label="بستن">×</button></div>
+  <div class="fs" id="fs"></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mbox" id="mbox"></div></div>
+<nav class="mnav" id="mnav" aria-label="منوی موبایل">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><b class="lat" style="font-size:28px;letter-spacing:.3em;font-style:normal">NILA</b><button class="x" data-close aria-label="بستن">×</button></div>
+  <a href="#shop" data-go="new">تازه‌ها</a><a href="#shop" data-go="dress">پیراهن</a><a href="#shop" data-go="coat">کت و پالتو</a><a href="#shop" data-go="knit">بافت</a><a href="#shop" data-go="acc">کیف و کفش</a><a href="#look" data-close>لوک‌بوک</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SZ=['XS','S','M','L','XL'];
+const P=[
+ {id:1,c:'dress',n:'پیراهن مجلسی دکلته',col:[['آلویی','#5a1f3d'],['مشکی','#1b1714']],p:8900000,img:'dress-plum.webp',sz:['XS','S','M','L'],nw:1,d:'پیراهن مجلسی از کرپ ابریشمی با یقه‌ی دکلته و برش کلوش. آستر کامل و زیپ مخفی پشت.',fab:'۹۵٪ ابریشم مصنوعی، ۵٪ الاستین'},
+ {id:2,c:'dress',n:'پیراهن ماکسی چین‌دار',col:[['قرمز','#b3202a']],p:7600000,o:9200000,img:'dress-red.webp',sz:['S','M','L'],d:'پیراهن بلند با دامن چین‌دار و حرکت روان، مناسب مهمانی‌های عصر.',fab:'۱۰۰٪ ویسکوز'},
+ {id:3,c:'dress',n:'پیراهن شومیزی کتان',col:[['کرم','#efe6d6'],['آبی روشن','#c6d3df']],p:3450000,img:'shirt-dress.webp',sz:SZ,nw:1,d:'پیراهن شومیزی گشاد از کتان سبک با کمربند هم‌جنس. ساده و همیشگی.',fab:'۱۰۰٪ کتان'},
+ {id:4,c:'coat',n:'پالتو چهارخانه‌ی پشمی',col:[['سرمه‌ای','#24324a']],p:12800000,img:'coat-plaid.webp',sz:['S','M','L','XL'],d:'پالتو پشمی با طرح چهارخانه‌ی کلاسیک و سرشانه‌ی نرم. آستر ساتن.',fab:'۷۰٪ پشم، ۳۰٪ پلی‌آمید'},
+ {id:5,c:'coat',n:'پالتو آبی آسمانی',col:[['آبی','#9fb6d1']],p:11900000,img:'coat-blue.webp',sz:['XS','S','M'],nw:1,d:'پالتو بلند با یقه‌ی انگلیسی و جیب‌های مورب، در رنگی که روزهای ابری را روشن می‌کند.',fab:'۸۰٪ پشم، ۲۰٪ کشمیر'},
+ {id:6,c:'coat',n:'پالتو بلند شتری',col:[['شتری','#b98a5a'],['مشکی','#1b1714']],p:14500000,img:'hero.webp',sz:SZ,nw:1,d:'امضای مجموعه‌ی پاییز نیلا: پالتو بلند دوبل با پشم مرینو و برش آزاد.',fab:'۱۰۰٪ پشم مرینو'},
+ {id:7,c:'knit',n:'پانچوی بافت دست‌دوز',col:[['شیری','#ece4d4']],p:4200000,img:'poncho.webp',sz:['S','M','L'],d:'پانچوی بافت با دست، با ریشه‌های بلند و بافت توری سبک.',fab:'۱۰۰٪ پنبه‌ی ارگانیک'},
+ {id:8,c:'pants',n:'شلوار کمرکش کرپ',col:[['صورتی خاکی','#d9b0a2']],p:3900000,img:'trousers.webp',sz:SZ,d:'شلوار گشاد با کمر کش‌دار و مچ جمع، راحت برای تمام روز.',fab:'۱۰۰٪ کرپ ویسکوز'},
+ {id:9,c:'coat',n:'بامبر جکت ساتن',col:[['مسی','#b4684c']],p:6400000,o:7800000,img:'bomber.webp',sz:['S','M','L'],d:'بامبر سبک از ساتن مات با زیپ فلزی و آستر نرم.',fab:'۱۰۰٪ پلی‌استر بازیافتی'},
+ {id:10,c:'acc',n:'کیف دستی چرم',col:[['نارنجی','#d9512e'],['مشکی','#1b1714']],p:5800000,img:'bag-orange.webp',sz:['ONE'],d:'کیف دستی ساختاریافته از چرم طبیعی با قفل فلزی و بند قابل جدا شدن.',fab:'چرم طبیعی گاوی'},
+ {id:11,c:'acc',n:'کفش پاشنه‌بلند گل‌دار',col:[['آبی گل‌دار','#3a6db0']],p:4600000,o:5400000,img:'heels.webp',sz:['37','38','39','40'],d:'کفش پاشنه ۹ سانتی با رویه‌ی ساتن گل‌دار و کفی طبی.',fab:'رویه ساتن، کفی چرم'},
+ {id:12,c:'dress',n:'پیراهن پفی خال‌دار',col:[['صورتی','#e9c4cf']],p:6900000,img:'ruffle.webp',sz:['XS','S','M'],nw:1,d:'پیراهن با آستین‌های پفی و یقه‌ی افتاده از ارگانزای خال‌دار.',fab:'۱۰۰٪ پلی‌استر ارگانزا'},
+ {id:13,c:'dress',n:'پیراهن کمربنددار',col:[['قرمز طرح‌دار','#c8343c']],p:5300000,img:'red-dress-belt.webp',sz:['S','M','L','XL'],d:'پیراهن کوتاه با کمربند پهن و دامن کلوش، طرح‌دار و شاد.',fab:'۱۰۰٪ کتان'},
+ {id:14,c:'pants',n:'تی‌شرت نخی بیسیک',col:[['مشکی','#1b1714'],['سفید','#f7f5f0']],p:1450000,img:'tee.webp',sz:SZ,d:'تی‌شرت نخی ضخیم با دوخت دوبل و فرم کمی گشاد.',fab:'۱۰۰٪ پنبه‌ی شانه‌شده'},
+ {id:15,c:'coat',n:'پالتو مشکی یقه‌چین',col:[['مشکی','#1b1714']],p:13200000,img:'hero2.webp',sz:['S','M','L'],nw:1,d:'پالتو کلاسیک با یقه‌ی چین‌دار، دکمه‌های صدفی و آستر ابریشمی. تعداد محدود.',fab:'۹۰٪ پشم، ۱۰٪ کشمیر'},
+];
+const LOOK=[4,10];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const T=n=>`${fa(n)} تومان`;
+const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-9-9.2C1.7 7.4 4 4 7.4 4c2 0 3.4 1.1 4.6 2.6C13.2 5.1 14.6 4 16.6 4 20 4 22.3 7.4 21 10.8 19 15.6 12 20 12 20z"/></svg>';
+let st={bag:[],fav:[]};
+try{const s=JSON.parse(localStorage.getItem('nila')||'null');if(s&&Array.isArray(s.bag))st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem('nila',JSON.stringify(st))}catch(e){}};
+
+$('#mq').innerHTML=Array(2).fill(['Handmade in Tehran','Natural fibres','Limited editions','The Quiet Collection','Atelier Nila'].map(t=>`<span>${t}</span>`).join('')).join('');
+
+const card=x=>`<article class="pc" data-id="${x.id}">
+ <div class="pi" data-quick="${x.id}"><img src="img/${x.img}" alt="${x.n}" loading="lazy">
+  ${x.o?`<span class="tg sale">حراج ${fa(Math.round((1-x.p/x.o)*100))}٪</span>`:x.nw?'<span class="tg">تازه</span>':''}
+  <button class="fav ${st.fav.includes(x.id)?'on':''}" data-fav="${x.id}" aria-label="افزودن به علاقه‌مندی‌ها">${heart}</button>
+  <div class="qa"><small>افزودن سریع · سایز</small><div class="sz">${x.sz.map(s=>`<button data-qadd="${x.id}" data-s="${s}">${s==='ONE'?'One':s}</button>`).join('')}</div></div>
+ </div>
+ <div class="pb"><div class="r1"><div><h3 data-quick="${x.id}">${x.n}</h3><span class="col">${x.col.length>1?fa(x.col.length)+' رنگ':x.col[0][0]}</span></div><div class="pr ${x.o?'sale':''}">${x.o?`<s>${fa(x.o)}</s>`:''}${T(x.p)}</div></div>
+ <div class="sw">${x.col.map(c=>`<i style="background:${c[1]}" title="${c[0]}"></i>`).join('')}</div></div>
+</article>`;
+
+$('#newGrid').innerHTML=P.filter(x=>x.nw).slice(0,4).map(card).join('');
+
+let cat='all',size=null;
+function render(){
+  let L=P.filter(x=>cat==='all'||(cat==='new'?x.nw:cat==='sale'?x.o:x.c===cat));
+  if(size)L=L.filter(x=>x.sz.includes(size));
+  const so=$('#sort').value;
+  if(so==='low')L.sort((a,b)=>a.p-b.p);else if(so==='high')L.sort((a,b)=>b.p-a.p);else L.sort((a,b)=>(b.nw||0)-(a.nw||0)||b.id-a.id);
+  $('#grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty serif" style="font-size:22px">در این سایز چیزی موجود نیست؛ سایز دیگری را امتحان کنید.</div>';
+  $('#res').textContent=`${fa(L.length)} تکه`;
+}
+render();
+function setCat(c){cat=c;$$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));render();}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.c)});
+$('#szf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=size===b.dataset.s?null:b.dataset.s;$$('#szf button').forEach(z=>z.setAttribute('aria-pressed',z.dataset.s===size));render();});
+$('#sort').addEventListener('change',render);
+
+/* look */
+$('#ll').innerHTML=LOOK.map((id,i)=>{const x=P.find(p=>p.id===id);return `<div class="li"><span class="n">${fa(i+1)}</span><img src="img/${x.img}" alt=""><div><h4>${x.n}</h4><small>${T(x.p)}</small></div><button class="add" data-quick="${x.id}" aria-label="انتخاب سایز ${x.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>`}).join('');
+$('#lookSum').textContent=T(LOOK.reduce((a,id)=>a+P.find(p=>p.id===id).p,0));
+$('#addLook').onclick=()=>{LOOK.forEach(id=>{const x=P.find(p=>p.id===id);add(id,x.sz.includes('M')?'M':x.sz[0],x.col[0][0],true)});toast('کل استایل به سبد اضافه شد (سایز M)');open($('#drawer'));};
+
+/* bag */
+const FREE=4000000;
+function add(id,s,c,silent){const k=`${id}|${s}|${c}`;const it=st.bag.find(i=>i.k===k);if(it)it.q++;else st.bag.push({k,id,s,c,q:1});save();renderBag();const b=$('#bagCount');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');if(!silent)toast(`${P.find(x=>x.id==id).n} · سایز ${s==='ONE'?'فری‌سایز':s} به سبد اضافه شد`);}
+function renderBag(){
+  const n=st.bag.reduce((a,i)=>a+i.q,0),sum=st.bag.reduce((a,i)=>a+i.q*P.find(x=>x.id==i.id).p,0);
+  $('#bagCount').textContent=fa(n);
+  $('#fs').innerHTML=(sum>=FREE?'ارسال این سفارش رایگان است ✦':`${T(FREE-sum)} تا ارسال رایگان`)+`<div class="bar"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div>`;
+  if(!st.bag.length){$('#items').innerHTML='<div class="dempty"><span class="serif">سبد شما خالی است</span>نگاهی به تازه‌های این هفته بیندازید.</div>';$('#df').innerHTML='';return;}
+  $('#items').innerHTML=st.bag.map(i=>{const x=P.find(p=>p.id==i.id);return `<div class="it"><img src="img/${x.img}" alt=""><div><h4>${x.n}</h4><small>رنگ: ${i.c} · سایز: ${i.s==='ONE'?'فری‌سایز':i.s}</small><small style="color:var(--ink);margin-top:4px">${T(x.p*i.q)}</small><div class="rw"><div class="qty"><button data-q="${i.k}" data-d="1" aria-label="افزایش">+</button><span>${fa(i.q)}</span><button data-q="${i.k}" data-d="-1" aria-label="کاهش">−</button></div><button class="rm" data-rm="${i.k}">حذف</button></div></div></div>`}).join('');
+  const ship=sum>=FREE?0:120000;
+  $('#df').innerHTML=`<div class="row"><span>جمع سبد</span><span>${T(sum)}</span></div><div class="row"><span>ارسال</span><span>${ship?T(ship):'رایگان'}</span></div><div class="row t"><span>مبلغ نهایی</span><span>${T(sum+ship)}</span></div><button class="btn btn-ink" id="co">تکمیل خرید</button><p style="text-align:center;font-size:12px;color:var(--dim);margin-top:10px">بسته‌بندی هدیه برای همه‌ی سفارش‌ها رایگان است.</p>`;
+}
+renderBag();
+$('#items').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+ if(q){const it=st.bag.find(i=>i.k===q.dataset.q);it.q+=+q.dataset.d;if(it.q<1)st.bag=st.bag.filter(i=>i!==it);}
+ if(r)st.bag=st.bag.filter(i=>i.k!==r.dataset.rm);
+ if(q||r){save();renderBag();}});
+$('#df').addEventListener('click',e=>{if(e.target.id==='co')toast('این یک نسخه‌ی نمایشی است؛ درگاه پرداخت در نسخه‌ی نهایی وصل می‌شود.')});
+
+/* overlays */
+const open=el=>{el.classList.add('on');el.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';};
+const closeAll=()=>{$$('.drawer,.modal,.mnav').forEach(el=>{el.classList.remove('on');el.setAttribute('aria-hidden','true')});$('#scrim').classList.remove('on');document.body.style.overflow='';};
+$('#bagBtn').onclick=()=>open($('#drawer'));
+$('#burger').onclick=()=>open($('#mnav'));
+$('#scrim').onclick=closeAll;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeAll()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#srchBtn').onclick=()=>{setCat('all');$('#shop').scrollIntoView({behavior:'smooth'});};
+$('#favBtn').onclick=()=>{if(!st.fav.length){toast('هنوز چیزی را نشان نکرده‌اید ♡');return;}setCat('all');size=null;$$('#szf button').forEach(z=>z.setAttribute('aria-pressed',false));$$('#grid .pc').forEach(c=>c.classList.toggle('hide',!st.fav.includes(+c.dataset.id)));$('#res').textContent=`${fa(st.fav.length)} تکه‌ی نشان‌شده`;$('#shop').scrollIntoView({behavior:'smooth'});};
+
+function quick(id){
+  const x=P.find(p=>p.id==id);const out=x.id%3===0?x.sz[0]:null;
+  $('#mbox').innerHTML=`<button class="x" data-close aria-label="بستن">×</button>
+  <div class="mim"><img src="img/${x.img}" alt="${x.n}"></div>
+  <div class="mb"><span class="cap">NILA · ${x.c==='acc'?'Accessories':'Autumn 1405'}</span><h2 id="mT">${x.n}</h2>
+   <div class="pr ${x.o?'sale':''}">${x.o?`<s style="display:inline;margin-left:8px">${fa(x.o)}</s>`:''}${T(x.p)}</div>
+   <p class="desc">${x.d}</p>
+   <div class="opt"><div class="lb"><span>رنگ: <b id="cn" style="color:var(--ink);font-weight:500">${x.col[0][0]}</b></span></div><div class="cs" id="cs">${x.col.map((c,i)=>`<button style="background:${c[1]}" data-cn="${c[0]}" aria-label="${c[0]}" aria-pressed="${!i}"></button>`).join('')}</div></div>
+   ${x.sz[0]==='ONE'?'':`<div class="opt"><div class="lb"><span>سایز</span><a href="#" id="sgT">راهنمای سایز</a></div><div class="ss" id="ss">${x.sz.map(s=>`<button ${s===out?'disabled title="ناموجود"':''} aria-pressed="false">${s}</button>`).join('')}</div><div class="hint" id="hint">${out?'سایز '+out+' فعلاً تمام شده است.':''}</div></div>`}
+   <button class="btn btn-ink" id="madd" style="width:100%">افزودن به سبد</button>
+   <div class="acc">
+    <details><summary>جنس و نگهداری</summary><p>${x.fab}. شست‌وشوی خشک یا دستی با آب سرد؛ دور از نور مستقیم خورشید خشک شود.</p></details>
+    <details id="sgD"><summary>راهنمای سایز</summary><div><table class="sg"><tr><th>سایز</th><th>دور سینه</th><th>دور کمر</th><th>دور باسن</th></tr><tr><td>XS</td><td>۸۲</td><td>۶۴</td><td>۸۸</td></tr><tr><td>S</td><td>۸۶</td><td>۶۸</td><td>۹۲</td></tr><tr><td>M</td><td>۹۰</td><td>۷۲</td><td>۹۶</td></tr><tr><td>L</td><td>۹۶</td><td>۷۸</td><td>۱۰۲</td></tr><tr><td>XL</td><td>۱۰۲</td><td>۸۴</td><td>۱۰۸</td></tr></table><p>اندازه‌ها به سانتی‌متر است. بین دو سایز بودید، سایز بزرگ‌تر را انتخاب کنید.</p></div></details>
+    <details><summary>ارسال و تعویض</summary><p>ارسال ۲ تا ۴ روز کاری در جعبه‌ی هدیه. تعویض سایز تا ۱۴ روز رایگان است.</p></details>
+   </div>
+  </div>`;
+  $('#cs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#cs button').forEach(z=>z.setAttribute('aria-pressed',z===b));$('#cn').textContent=b.dataset.cn;});
+  if($('#ss'))$('#ss').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$$('#ss button').forEach(z=>z.setAttribute('aria-pressed',z===b));$('#ss').classList.remove('err');$('#hint').textContent='';});
+  if($('#sgT'))$('#sgT').onclick=e=>{e.preventDefault();$('#sgD').open=true;$('#sgD').scrollIntoView({behavior:'smooth',block:'nearest'});};
+  $('#madd').onclick=()=>{let s='ONE';if($('#ss')){const b=$('#ss [aria-pressed=true]');if(!b){$('#ss').classList.add('err');$('#hint').textContent='لطفاً سایز را انتخاب کنید.';return;}s=b.textContent;}add(x.id,s,$('#cs [aria-pressed=true]').dataset.cn,true);closeAll();setTimeout(()=>open($('#drawer')),300);};
+  open($('#modal'));
+}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]'),f=e.target.closest('[data-fav]'),qa=e.target.closest('[data-qadd]'),q=e.target.closest('[data-quick]'),g=e.target.closest('[data-go]');
+  if(c){closeAll();if(c.tagName!=='A')return;}
+  if(f){e.stopPropagation();const id=+f.dataset.fav;st.fav=st.fav.includes(id)?st.fav.filter(i=>i!==id):[...st.fav,id];save();$$(`[data-fav="${id}"]`).forEach(b=>b.classList.toggle('on',st.fav.includes(id)));toast(st.fav.includes(id)?'به علاقه‌مندی‌ها اضافه شد ♡':'از علاقه‌مندی‌ها حذف شد');return;}
+  if(qa){e.stopPropagation();const x=P.find(p=>p.id==qa.dataset.qadd);add(x.id,qa.dataset.s,x.col[0][0]);return;}
+  if(q){e.preventDefault();quick(q.dataset.quick);return;}
+  if(g){e.preventDefault();closeAll();setCat(g.dataset.go);$('#shop').scrollIntoView({behavior:'smooth'});}
+});
+$('#nl').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('به باشگاه نیلا خوش آمدید. کد تخفیف به ایمیلتان ارسال شد.')});
+let tt;function toast(m){$('#toast').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2800);}
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('vis');io.unobserve(en.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
