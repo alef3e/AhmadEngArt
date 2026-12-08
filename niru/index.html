@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نیرو | باشگاه ورزشی بانوان</title>
+<meta name="description" content="نیرو، باشگاه ورزشی بانوان: بدنسازی، HIIT، طناب و کاردیو، پیلاتس و یوگا با مربی‌های زن و برنامه‌ی تمرینی بر پایه‌ی روانشناسی ورزش.">
+<meta name="theme-color" content="#0D0B10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF4F7B'/%3E%3Cpath d='M18 46V18l28 28V18' stroke='%230D0B10' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#0D0B10;--bg2:#141118;--card:#1A161F;--line:rgba(255,255,255,.09);--tx:#F6F1F7;--mut:#A79FAD;--dim:#6F6875;--pk:#FF4F7B;--pk2:#FF7A9A;--lm:#C6FF4A;--vi:#8B7CFF;--max:1320px;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.8;font-size:15.5px;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lm);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.en{font-family:SG,Vazirmatn,sans-serif;letter-spacing:-.01em;direction:ltr;unicode-bidi:isolate}
+section{padding:110px 0;scroll-margin-top:72px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--lm);letter-spacing:.02em}
+.kick::before{content:"";width:26px;height:2px;background:currentColor}
+.h2{font-size:clamp(34px,4.6vw,68px);font-weight:900;line-height:1.15;letter-spacing:-.02em;margin-top:14px}
+.h2 em{font-style:normal;color:var(--pk)}
+.lead{color:var(--mut);font-size:17px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;font-weight:800;font-size:15.5px;transition:.3s var(--ease);white-space:nowrap}
+.b-pk{background:var(--pk);color:#fff}.b-pk:hover{background:var(--pk2);transform:translateY(-3px);box-shadow:0 18px 40px -14px rgba(255,79,123,.8)}
+.b-lm{background:var(--lm);color:#0D0B10}.b-lm:hover{transform:translateY(-3px);box-shadow:0 18px 40px -14px rgba(198,255,74,.6)}
+.b-gh{border:1.5px solid rgba(255,255,255,.25)}.b-gh:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:20px}
+
+/* header */
+header{position:fixed;top:0;right:0;left:0;z-index:40;transition:.35s}
+header.solid{background:rgba(13,11,16,.8);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;gap:34px;height:78px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px}
+.logo svg{width:40px;height:40px}
+.logo small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;letter-spacing:.06em;line-height:1}
+nav.m{display:flex;gap:26px;font-size:15px;color:rgba(246,241,247,.72)}
+nav.m a:hover{color:#fff}
+.hr{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.hr .btn{height:46px;padding:0 22px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);place-items:center}
+.burger svg{width:20px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 70px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.06);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,16,.55) 0%,rgba(13,11,16,.1) 35%,rgba(13,11,16,.65) 70%,var(--bg) 100%),linear-gradient(90deg,rgba(13,11,16,.6),transparent 60%);z-index:1}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.giant{font-size:clamp(70px,15vw,230px);font-weight:900;line-height:.95;letter-spacing:-.04em;margin-bottom:10px}
+.giant span{display:inline-block;opacity:0;transform:translateY(60px);animation:rise 1s var(--ease) forwards}
+.giant .o{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9)}
+.giant .p{color:var(--pk)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hrow{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.hrow .lead{color:#D8D0DC;opacity:0;animation:rise 1s .7s var(--ease) forwards}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:rise 1s .85s var(--ease) forwards}
+.chipz{position:absolute;top:120px;left:28px;z-index:2;display:grid;gap:10px}
+.chipz>div{background:rgba(26,22,31,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:13.5px;opacity:0;animation:rise .9s var(--ease) forwards}
+.chipz b{font-size:20px;display:block;line-height:1.2}
+.chipz i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(255,255,255,.4);border-radius:14px}
+.scroll::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:sc 1.8s infinite}
+@keyframes sc{60%{transform:translate(-50%,12px);opacity:0}100%{opacity:0}}
+
+/* marquee */
+.mq{background:var(--lm);color:#0D0B10;transform:rotate(-1.6deg);margin:0 -20px;position:relative;z-index:3;overflow:hidden;white-space:nowrap}
+.mq .t{display:inline-flex;gap:38px;padding:16px 0;animation:mq 28s linear infinite;font-weight:900;font-size:24px}
+.mq span{display:inline-flex;align-items:center;gap:38px}
+.mq span::after{content:"✦";font-size:16px}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* why (psychology) */
+.why{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.vbox{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5}
+.vbox video{width:100%;height:100%;object-fit:cover}
+.vbox .tag{position:absolute;top:18px;right:18px;background:rgba(13,11,16,.6);backdrop-filter:blur(10px);border-radius:999px;padding:6px 14px;font-size:13px;display:flex;gap:8px;align-items:center}
+.vbox .tag i{width:8px;height:8px;border-radius:50%;background:var(--pk);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.3}}
+.mood{position:absolute;bottom:18px;right:18px;left:18px;background:rgba(26,22,31,.78);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.mood small{color:var(--mut);font-size:12.5px}
+.mbar{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:22px}
+.mbar .tr{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.mbar .tr i{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(270deg,var(--lm),var(--pk));border-radius:4px;transition:width 1.6s var(--ease)}
+.pillars{display:grid;gap:14px;margin-top:34px}
+.pl{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);transition:.3s}
+.pl:hover{border-color:rgba(255,79,123,.5);transform:translateX(-6px)}
+.pl .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:24px}
+.pl h3{font-size:18px;margin-bottom:2px}
+.pl p{color:var(--mut);font-size:14.5px}
+
+/* quiz */
+.quiz{background:linear-gradient(135deg,#1E1426,#131019);border:1px solid var(--line);border-radius:34px;padding:56px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;position:relative;overflow:hidden;overflow:clip}
+.quiz::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,123,.25),transparent 65%);left:-160px;top:-200px}
+.quiz>*{position:relative}
+.qprog{display:flex;gap:6px;margin:26px 0 10px}
+.qprog span{height:4px;flex:1;border-radius:2px;background:rgba(255,255,255,.1);transition:.4s}
+.qprog span.on{background:var(--pk)}
+.qbox{min-height:360px}
+.qq{animation:qin .5s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateX(-24px)}}
+.qq h3{font-size:24px;margin-bottom:18px;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op{display:flex;gap:12px;align-items:center;padding:16px;border-radius:18px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);text-align:right;transition:.2s}
+.op:hover{border-color:var(--pk);background:rgba(255,79,123,.08)}
+.op .e{font-size:26px}
+.op b{display:block;font-size:15px}
+.op small{color:var(--mut);font-size:12.5px}
+.res{animation:qin .6s var(--ease)}
+.res .big{font-size:30px;font-weight:900;line-height:1.35}
+.res .big em{font-style:normal;color:var(--lm)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:20px 0}
+.wk div{border-radius:12px;padding:10px 4px;text-align:center;font-size:11.5px;background:rgba(255,255,255,.04);border:1px solid var(--line);min-height:86px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+.wk div.on{background:rgba(255,79,123,.14);border-color:rgba(255,79,123,.5)}
+.wk div b{font-size:12px;color:var(--mut)}
+.wk div span{font-weight:800;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.wk div b{white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+.tip{background:rgba(198,255,74,.08);border:1px solid rgba(198,255,74,.25);border-radius:18px;padding:16px 18px;font-size:14.5px}
+.tip b{color:var(--lm)}
+
+/* classes */
+.cls{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:16px}
+.cl{position:relative;border-radius:26px;overflow:hidden;background:var(--card);isolation:isolate;cursor:pointer}
+.cl video,.cl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
+.cl:hover video,.cl:hover img{transform:scale(1.06)}
+.cl::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,11,16,.9),transparent 60%);z-index:-1}
+.cl .ct{position:absolute;bottom:20px;right:22px;left:22px}
+.cl h3{font-size:24px;font-weight:900;line-height:1.3}
+.cl small{color:#CFC6D3;font-size:13px}
+.cl .lv{position:absolute;top:16px;right:16px;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--lm);color:#0D0B10}
+.cl.w2{grid-column:span 2}.cl.h2r{grid-row:span 2}
+.cl.solid{background:linear-gradient(150deg,var(--c1),var(--c2))}
+.cl.solid::after{display:none}
+.cl.solid .big{position:absolute;top:50%;left:50%;width:46%;max-width:150px;transform:translate(-50%,-62%);opacity:.32;transition:transform .8s var(--ease)}.cl.solid:hover .big{transform:translate(-50%,-62%) scale(1.1) rotate(-6deg)}
+.cl .kc{position:absolute;top:16px;left:16px;font-size:12px;color:#fff;background:rgba(13,11,16,.45);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+
+/* schedule */
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:22px}
+.day{flex:0 0 auto;min-width:86px;border-radius:18px;border:1px solid var(--line);padding:10px 14px;text-align:center;transition:.2s}
+.day b{display:block;font-size:22px;font-weight:900;line-height:1.2}
+.day small{color:var(--mut);font-size:12px}
+.day[aria-pressed=true]{background:var(--pk);border-color:var(--pk)}
+.day[aria-pressed=true] small{color:#fff}
+.slots{display:grid;gap:10px}
+.sl{display:grid;grid-template-columns:90px 1fr 180px auto;gap:20px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:16px 20px;animation:qin .4s var(--ease) both}
+.sl .tm{font-weight:900;font-size:20px}
+.sl h4{font-size:16.5px}
+.sl p{color:var(--mut);font-size:13.5px}
+.cap{font-size:12.5px;color:var(--mut)}
+.cap .tr{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.cap .tr i{display:block;height:100%;border-radius:3px;background:var(--lm)}
+.cap.hot .tr i{background:var(--pk)}
+.bk{height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#0D0B10;font-weight:800;font-size:14px;transition:.2s;white-space:nowrap}
+.bk:hover{background:var(--lm)}
+.bk.done{background:rgba(198,255,74,.15);color:var(--lm)}
+.bk:disabled{background:rgba(255,255,255,.08);color:var(--dim);cursor:not-allowed}
+
+/* stats band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.band div{padding:40px 26px}
+.band div+div{border-inline-start:1px solid var(--line)}
+.band b{font-size:clamp(40px,4.4vw,64px);font-weight:900;line-height:1;display:block}
+.band b em{font-style:normal;color:var(--pk)}
+.band span{color:var(--mut);font-size:14px}
+
+/* challenge */
+.chal{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:26px}
+.heat i{aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--dim);transition:.3s;cursor:pointer;border:0}
+.heat i.l1{background:rgba(255,79,123,.25);color:#fff}.heat i.l2{background:rgba(255,79,123,.55);color:#fff}.heat i.l3{background:var(--pk);color:#fff}
+.heat .hh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.heat .hh b{font-size:28px;font-weight:900}
+.heat .hh small{color:var(--mut)}
+.streak{display:inline-flex;align-items:center;gap:8px;background:rgba(198,255,74,.1);color:var(--lm);padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px}
+
+/* coaches */
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.co{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:26px;transition:.3s var(--ease)}
+.co:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2)}
+.co .av{width:74px;height:74px;border-radius:24px;display:grid;place-items:center;font-size:28px;font-weight:900;color:#0D0B10;margin-bottom:18px}
+.co h3{font-size:19px}
+.co small{color:var(--mut)}
+.co .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.co .tg span{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06)}
+
+/* plans */
+.tog{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px;margin-top:20px}
+.tog button{height:42px;padding:0 20px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut)}
+.tog button[aria-pressed=true]{background:#fff;color:#0D0B10}
+.tog em{font-style:normal;color:var(--pk);font-size:12px;margin-inline-start:6px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.pn{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:32px;display:flex;flex-direction:column;position:relative}
+.pn.hot{background:linear-gradient(160deg,#2A1420,#1A1220);border-color:rgba(255,79,123,.6)}
+.pn .bd{position:absolute;top:-13px;right:28px;background:var(--pk);color:#fff;font-size:12.5px;font-weight:800;padding:4px 14px;border-radius:999px}
+.pn h3{font-size:22px}
+.pn .pr{font-size:42px;font-weight:900;margin:14px 0 2px;line-height:1.1}
+.pn .pr small{font-size:15px;color:var(--mut);font-weight:500}
+.pn ul{list-style:none;display:grid;gap:10px;margin:22px 0 28px;color:#D8D0DC;font-size:14.5px}
+.pn li{display:flex;gap:10px}
+.pn li::before{content:"✓";color:var(--lm);font-weight:900}
+.pn .btn{margin-top:auto}
+
+/* safe */
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sf{border-radius:24px;padding:26px;background:var(--bg2);border:1px solid var(--line)}
+.sf .e{font-size:30px;margin-bottom:10px}
+.sf h3{font-size:17px;margin-bottom:4px}
+.sf p{color:var(--mut);font-size:14px}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv2{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.rv2 p{font-size:16.5px;line-height:1.9}
+.rv2 .who{margin-top:auto;display:flex;align-items:center;gap:12px}
+.rv2 .who i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#0D0B10}
+.rv2 .who small{display:block;color:var(--mut);font-size:12.5px}
+.rv2 .chg{display:inline-flex;gap:8px;font-size:13px;font-weight:700;color:var(--lm)}
+
+/* cta */
+.cta{position:relative;border-radius:36px;overflow:hidden;min-height:520px;display:flex;align-items:center;isolation:isolate}
+.cta video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(13,11,16,.95) 30%,rgba(13,11,16,.55) 60%,rgba(255,79,123,.2));z-index:-1}
+.cta .ct{padding:60px;max-width:620px}
+.cta h2{font-size:clamp(36px,4.6vw,66px);font-weight:900;line-height:1.15}
+.cta p{color:#D8D0DC;margin:14px 0 28px;font-size:17px}
+
+footer{padding:70px 0 28px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
+.fg h4{color:#fff;margin-bottom:12px}
+.fg ul{list-style:none;display:grid;gap:8px}.fg a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:44px;padding-top:24px}
+.sig{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#E8E0EC}
+.sig b{font-family:SG}
+.tgl{display:inline-flex;align-items:center;gap:8px;direction:ltr;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line);color:#fff}
+.tgl svg{width:22px;height:22px}
+.pill{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;background:rgba(26,22,31,.85);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 14px 6px 6px;font-size:12px;direction:ltr}
+.pill i{width:24px;height:24px;border-radius:50%;background:var(--pk);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:SG}
+.pill b{color:#fff;font-family:SG}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:60;opacity:0;pointer-events:none;transition:.35s}.scrim.on{opacity:1;pointer-events:auto}
+.mdl{position:fixed;top:50%;left:50%;width:min(520px,calc(100% - 32px));max-height:calc(100vh - 40px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:30px;z-index:70;padding:32px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:.4s var(--ease)}
+.mdl.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.mdl h3{font-size:26px;font-weight:900}
+.mdl p{color:var(--mut)}
+.x{position:absolute;top:18px;left:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:22px;line-height:1}
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.gl button{padding:14px;border-radius:16px;border:1.5px solid var(--line);text-align:right;transition:.2s}
+.gl button[aria-pressed=true]{border-color:var(--pk);background:rgba(255,79,123,.1)}
+.gl b{display:block}.gl small{color:var(--mut);font-size:12.5px}
+.ok{text-align:center;padding:20px 0}
+.ok .ring{width:96px;height:96px;margin:0 auto 18px}
+.ok circle{stroke-dasharray:280;stroke-dashoffset:280;animation:dr 1s var(--ease) forwards}
+.ok path{stroke-dasharray:70;stroke-dashoffset:70;animation:dr .6s .7s var(--ease) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.mnav{position:fixed;inset:0;background:var(--bg);z-index:75;padding:24px 28px;transform:translateX(100%);transition:.45s var(--ease);display:flex;flex-direction:column}
+.mnav.on{transform:none}.mnav a{font-size:30px;font-weight:900;padding:12px 0;border-bottom:1px solid var(--line)}
+.mnav .x{position:static}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);opacity:0;visibility:hidden;background:#fff;color:#0D0B10;font-weight:700;padding:12px 22px;border-radius:999px;font-size:14px;z-index:90;transition:.4s var(--ease)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.fab{display:none;position:fixed;bottom:14px;right:14px;left:14px;z-index:35}
+.fab .btn{width:100%}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.rv.vis{opacity:1;transform:none}
+
+@media (max-width:1100px){
+ nav.m,.hr .btn{display:none}.burger{display:grid}
+ .why,.quiz,.chal{grid-template-columns:1fr}.vbox{max-width:520px;aspect-ratio:4/4.4}
+ .cls{grid-template-columns:1fr 1fr}.coaches,.safe{grid-template-columns:1fr 1fr}.plans,.revs{grid-template-columns:1fr}
+ .band{grid-template-columns:1fr 1fr}.band div:nth-child(3){border-inline-start:0}.band div{border-bottom:1px solid var(--line)}
+ .fg{grid-template-columns:1fr 1fr}.chipz{display:none}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}section{padding:72px 0}
+ .hd{height:66px}.hero{padding-bottom:84px}
+ .giant{font-size:76px}.giant .o{-webkit-text-stroke:1.5px rgba(255,255,255,.9)}
+ .hcta .btn{flex:1}
+ .mq .t{font-size:18px;padding:12px 0}
+ .quiz{padding:26px 18px;border-radius:26px}.opts{grid-template-columns:1fr}.wk{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.wk div{min-height:64px;padding:8px 4px}.wk div span{overflow-wrap:normal}
+ .cls{grid-template-columns:1fr;grid-auto-rows:220px}.cl.w2{grid-column:auto}.cl.h2r{grid-row:span 1}
+ .sl{grid-template-columns:64px 1fr;gap:10px 14px}.sl .cap{grid-column:1/-1}.sl .bk{grid-column:1/-1}
+ .band div{padding:26px 16px}.coaches,.safe{grid-template-columns:1fr}
+ .cta .ct{padding:30px 22px}.cta{min-height:460px;align-items:flex-end}
+ .fg{grid-template-columns:1fr}
+ .fab{display:block;transform:translateY(120px);transition:.4s var(--ease)}.pill{bottom:14px;left:12px;transition:.4s var(--ease)}body.fabon .fab{transform:none}body.fabon .pill{bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.giant span,.hrow .lead,.hcta{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+ <div class="wrap hd">
+  <a href="#" class="logo" aria-label="نیرو، صفحه‌ی اصلی"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#FF4F7B"/><path d="M18 46V18l28 28V18" stroke="#0D0B10" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>نیرو<small>باشگاه بانوان</small></span></a>
+  <nav class="m" aria-label="منوی اصلی"><a href="#method">روش ما</a><a href="#quiz">برنامه‌ی من</a><a href="#classes">کلاس‌ها</a><a href="#schedule">برنامه‌ی هفتگی</a><a href="#plans">عضویت</a></nav>
+  <div class="hr"><a class="btn b-gh" href="#schedule">رزرو کلاس</a><button class="btn b-pk" data-trial>جلسه‌ی رایگان</button><button class="burger" id="burger" aria-label="منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h11"/></svg></button></div>
+ </div>
+</header>
+
+<main>
+<section class="hero" aria-label="معرفی">
+ <video src="vid/hero.mp4" poster="img/hero.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+ <div class="chipz">
+  <div style="animation-delay:1.1s"><i style="background:rgba(255,79,123,.2)">🔥</i><div><b class="cnt" data-n="412">۰</b>کالری در کلاس طناب امروز</div></div>
+  <div style="animation-delay:1.3s"><i style="background:rgba(198,255,74,.18)">⚡</i><div><b>۸۷٪</b>حال بهتر بعد از تمرین</div></div>
+ </div>
+ <div class="wrap">
+  <h1 class="giant"><span style="animation-delay:.15s">قوی‌تر</span><br><span class="o" style="animation-delay:.3s">از دیروزِ</span> <span class="p" style="animation-delay:.45s">خودت.</span></h1>
+  <div class="hrow">
+   <p class="lead">باشگاهی فقط برای بانوان، با مربی‌های زن و برنامه‌ای که بر پایه‌ی روانشناسی ورزش ساخته شده؛ تا ورزش این بار عادت شود، نه یک تصمیم سال نو.</p>
+   <div class="hcta"><button class="btn b-pk" data-trial>جلسه‌ی آزمایشی رایگان<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><a class="btn b-gh" href="#quiz">برنامه‌ی شخصی من</a></div>
+  </div>
+ </div>
+ <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<div style="overflow:hidden;padding:24px 0;margin-top:-54px;position:relative;z-index:3"><div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div></div>
+
+<section id="method">
+ <div class="wrap why">
+  <div class="vbox rv">
+   <video data-lv src="vid/floor.mp4" poster="img/floor.webp" muted loop playsinline preload="none" aria-label="بانوی ورزشکار در حال تمرین روی زمین در پارک"></video>
+   <span class="tag"><i></i>کلاس فانکشنال · الان</span>
+   <div class="mood"><small>حال اعضا، قبل و بعد از تمرین (میانگین این ماه)</small>
+    <div class="mbar"><span>😮‍💨</span><div class="tr"><i id="moodBar"></i></div><span>😄</span></div>
+   </div>
+  </div>
+  <div class="rv">
+   <span class="kick">روانشناسی ورزش</span>
+   <h2 class="h2">انگیزه تمام می‌شود.<br><em>عادت</em> می‌ماند.</h2>
+   <p class="lead" style="margin-top:16px">بیشتر برنامه‌های ورزشی در هفته‌ی سوم رها می‌شوند؛ نه به‌خاطر تنبلی، بلکه چون فقط روی بدن تمرکز دارند. در نیرو، برنامه‌ها بر سه نیاز روانی‌ای ساخته شده‌اند که ماندگاری را می‌سازند.</p>
+   <div class="pillars">
+    <div class="pl"><span class="ic" style="background:rgba(255,79,123,.15)">🎯</span><div><h3>اختیار: هدف را خودت انتخاب می‌کنی</h3><p>به جای «باید لاغر شوم»، می‌پرسیم چه چیزی برایت مهم است: انرژی، قدرت، خواب بهتر یا آرامش ذهن.</p></div></div>
+    <div class="pl"><span class="ic" style="background:rgba(198,255,74,.13)">📈</span><div><h3>شایستگی: پیروزی‌های کوچک و قابل‌دیدن</h3><p>هر هفته یک هدف کوچک و قابل‌اندازه‌گیری؛ ثبت پیشرفت، بیشتر از هر جمله‌ی انگیزشی، ادامه دادن را ممکن می‌کند.</p></div></div>
+    <div class="pl"><span class="ic" style="background:rgba(139,124,255,.16)">🤝</span><div><h3>تعلق: هم‌تیمی‌هایی که منتظرت هستند</h3><p>گروه‌های کوچک ثابت و یک «هم‌تمرین» برای هر عضو؛ وقتی کسی منتظرت باشد، جلسه را جا نمی‌اندازی.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="quiz" style="padding-top:0">
+ <div class="wrap">
+  <div class="quiz rv">
+   <div>
+    <span class="kick">۶۰ ثانیه</span>
+    <h2 class="h2" style="font-size:clamp(30px,3.4vw,50px)">برنامه‌ای که با <em>تو</em> جور است.</h2>
+    <p class="lead" style="margin-top:12px">به چهار سؤال جواب بده. برنامه‌ی هفتگی، کلاس‌های مناسب و یک راهکار روانشناسی برای ادامه دادن را همین‌جا می‌بینی.</p>
+    <div class="qprog" id="qprog"><span></span><span></span><span></span><span></span></div>
+    <small style="color:var(--mut)" id="qstep"></small>
+   </div>
+   <div class="qbox" id="qbox" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section id="classes" style="padding-top:0">
+ <div class="wrap">
+  <div class="rv" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px"><div><span class="kick">کلاس‌ها</span><h2 class="h2">هر روز، یک حس تازه.</h2></div><p class="lead">بیش از ۴۰ کلاس در هفته؛ از تمرین پرانرژی طناب تا پیلاتس آرام.</p></div>
+  <div class="cls">
+   <div class="cl w2 h2r rv" data-go="hiit"><video data-lv src="vid/rope.mp4" poster="img/rope.webp" muted loop playsinline preload="none"></video><span class="lv">پرطرفدار</span><span class="kc">۴۵ دقیقه</span><div class="ct"><h3>طناب و کاردیو HIIT</h3><small>ضربان بالا، موسیقی بلند، بیشترین کالری در کمترین زمان</small></div></div>
+   <div class="cl rv" data-go="func"><video data-lv src="vid/floor.mp4" poster="img/floor.webp" muted loop playsinline preload="none"></video><span class="kc">۵۰ دقیقه</span><div class="ct"><h3>فانکشنال</h3><small>قدرت برای زندگی روزمره</small></div></div>
+   <div class="cl solid rv" style="--c1:#8B7CFF;--c2:#4B3FBF" data-go="pil"><svg class="big" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 50c-8-6-12-14-12-22 5 2 9 5 12 9 3-4 7-7 12-9 0 8-4 16-12 22z"/><path d="M32 50c-10 0-20-4-26-12 6-2 12-1 17 2M32 50c10 0 20-4 26-12-6-2-12-1-17 2M32 37c0-8 0-16 0-22"/></svg><span class="kc">۵۵ دقیقه</span><div class="ct"><h3>پیلاتس و یوگا</h3><small>انعطاف، تنفس، آرامش ذهن</small></div></div>
+   <div class="cl solid rv" style="--c1:#FF4F7B;--c2:#B5204A" data-go="str"><svg class="big" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 32h24M8 24v16M14 18v28M56 24v16M50 18v28"/></svg><span class="kc">۶۰ دقیقه</span><div class="ct"><h3>بدنسازی و قدرتی</h3><small>با مربی و برنامه‌ی پیشرونده</small></div></div>
+   <div class="cl rv" data-go="run"><video data-lv src="vid/stand.mp4" poster="img/stand.webp" muted loop playsinline preload="none"></video><span class="kc">صبح‌های زود</span><div class="ct"><h3>باشگاه دویدن</h3><small>دویدن گروهی در فضای باز</small></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="schedule" style="padding-top:0">
+ <div class="wrap">
+  <div class="rv" style="margin-bottom:30px"><span class="kick">برنامه‌ی هفتگی</span><h2 class="h2">جایت را رزرو کن.</h2></div>
+  <div class="days rv" id="days"></div>
+  <div class="slots" id="slots"></div>
+ </div>
+</section>
+
+<div class="wrap"><div class="band rv">
+ <div><b><span class="cnt" data-n="3200">۰</span><em>+</em></b><span>عضو فعال</span></div>
+ <div><b><span class="cnt" data-n="82">۰</span><em>٪</em></b><span>اعضا بعد از ۶ ماه هنوز ادامه می‌دهند</span></div>
+ <div><b><span class="cnt" data-n="18">۰</span></b><span>مربی زن با مدرک بین‌المللی</span></div>
+ <div><b><span class="cnt" data-n="40">۰</span><em>+</em></b><span>کلاس گروهی در هفته</span></div>
+</div></div>
+
+<section id="challenge">
+ <div class="wrap chal">
+  <div class="rv">
+   <span class="kick">چالش ۲۱ روز اول</span>
+   <h2 class="h2">زنجیره را<br><em>پاره نکن.</em></h2>
+   <p class="lead" style="margin-top:14px">پژوهش‌های تغییر عادت نشان می‌دهند تکرار در یک زمان و مکان ثابت، مهم‌تر از شدت تمرین است. در اپ نیرو هر روز تمرین، یک خانه رنگی می‌شود؛ خانه‌ها را بزن و حسش را ببین.</p>
+   <div style="margin-top:22px"><span class="streak" id="streak">🔥 زنجیره: ۰ روز</span></div>
+  </div>
+  <div class="heat rv" id="heat"></div>
+ </div>
+</section>
+
+<section id="coaches" style="padding-top:0">
+ <div class="wrap">
+  <div class="rv" style="margin-bottom:34px"><span class="kick">مربی‌ها</span><h2 class="h2">کنارت هستند، نه بالای سرت.</h2></div>
+  <div class="coaches">
+   <div class="co rv"><span class="av" style="background:var(--pk)">م</span><h3>مریم احمدی</h3><small>سرمربی · بدنسازی و قدرتی</small><div class="tg"><span>۱۲ سال تجربه</span><span>مربی درجه‌یک فدراسیون</span></div></div>
+   <div class="co rv"><span class="av" style="background:var(--lm)">ز</span><h3>زهرا کریمی</h3><small>HIIT و طناب</small><div class="tg"><span>قهرمان کشوری</span><span>تغذیه‌ی ورزشی</span></div></div>
+   <div class="co rv"><span class="av" style="background:var(--vi)">ن</span><h3>نازنین رحیمی</h3><small>پیلاتس و یوگا</small><div class="tg"><span>مدرک بین‌المللی پیلاتس</span><span>تنفس درمانی</span></div></div>
+   <div class="co rv"><span class="av" style="background:#FFB347">س</span><h3>دکتر سارا نوری</h3><small>روانشناس ورزش</small><div class="tg"><span>دکتری روانشناسی ورزشی</span><span>مشاوره‌ی انگیزش</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="plans" style="padding-top:0">
+ <div class="wrap">
+  <div class="rv" style="text-align:center"><span class="kick">عضویت</span><h2 class="h2">ساده، شفاف، بدون قرارداد اجباری.</h2>
+   <div class="tog" id="tog"><button data-p="1" aria-pressed="true">ماهانه</button><button data-p="3" aria-pressed="false">سه‌ماهه<em>۱۵٪ تخفیف</em></button></div></div>
+  <div class="plans" id="plansG"></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="rv" style="margin-bottom:34px"><span class="kick">فضای امن</span><h2 class="h2">جایی که فقط مال خودت است.</h2></div>
+  <div class="safe">
+   <div class="sf rv"><div class="e">🚺</div><h3>کاملاً بانوان</h3><p>همه‌ی پرسنل، مربی‌ها و اعضا زن هستند.</p></div>
+   <div class="sf rv"><div class="e">📵</div><h3>بدون دوربین در سالن</h3><p>عکاسی و فیلم‌برداری در فضای تمرین ممنوع است.</p></div>
+   <div class="sf rv"><div class="e">👶</div><h3>کودکستان باشگاه</h3><p>فرزندت را در طول کلاس به مربی کودک بسپار.</p></div>
+   <div class="sf rv"><div class="e">♨️</div><h3>رختکن و سونا</h3><p>کمد شخصی، دوش آب گرم و سونای خشک.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="rv" style="margin-bottom:34px"><span class="kick">اعضای نیرو</span><h2 class="h2">تغییری که حسش می‌کنند.</h2></div>
+  <div class="revs">
+   <div class="rv2 rv"><span class="chg">⚡ انرژی بیشتر در روز</span><p>«سال‌ها هر باشگاهی را بعد از دو هفته ول می‌کردم. اینجا هم‌تمرینی‌ام هر صبح پیام می‌دهد که کجایی؛ حالا هفت ماه است که حتی یک هفته را جا نینداخته‌ام.»</p><div class="who"><i style="background:var(--pk)">ل</i><div>لیلا، ۳۴ ساله<small>عضو از فروردین ۱۴۰۵</small></div></div></div>
+   <div class="rv2 rv"><span class="chg">🧠 استرس کمتر</span><p>«به جای وزن، هدفم را خواب بهتر گذاشتم. بعد از یک ماه پیلاتس، شب‌ها راحت‌تر می‌خوابم و این خودش انگیزه‌ام شد که ادامه بدهم.»</p><div class="who"><i style="background:var(--vi)">ف</i><div>فاطمه، ۴۱ ساله<small>عضو از تیر ۱۴۰۵</small></div></div></div>
+   <div class="rv2 rv"><span class="chg">💪 اولین بارفیکس</span><p>«روز اول حتی یک شنا نمی‌توانستم بروم. هفته‌ی دوازدهم اولین بارفیکسم را زدم و کل کلاس برایم دست زدند!»</p><div class="who"><i style="background:var(--lm)">ر</i><div>ریحانه، ۲۶ ساله<small>عضو از اردیبهشت ۱۴۰۵</small></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="cta rv">
+   <video data-lv src="vid/portrait.mp4" poster="img/portrait.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+   <div class="ct"><span class="kick">اولین قدم</span><h2>بهترین زمان برای شروع،<br>همین هفته است.</h2><p>یک جلسه‌ی رایگان با مربی، تست آمادگی جسمانی و گفت‌وگوی کوتاه درباره‌ی هدفت. بدون تعهد.</p><button class="btn b-lm" data-trial>رزرو جلسه‌ی رایگان</button></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><a href="#" class="logo" style="margin-bottom:14px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#FF4F7B"/><path d="M18 46V18l28 28V18" stroke="#0D0B10" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>نیرو</span></a><p>باشگاه ورزشی بانوان؛ تمرین هوشمند، فضای امن و همراهی واقعی.</p></div>
+   <div><h4>باشگاه</h4><ul><li><a href="#classes">کلاس‌ها</a></li><li><a href="#schedule">برنامه‌ی هفتگی</a></li><li><a href="#coaches">مربی‌ها</a></li><li><a href="#plans">عضویت</a></li></ul></div>
+   <div><h4>ساعت کاری</h4><ul><li>شنبه تا پنجشنبه ۶ تا ۲۲</li><li>جمعه‌ها ۸ تا ۱۴</li></ul></div>
+   <div><h4>آدرس</h4><ul><li>تهران، سعادت‌آباد، بلوار پاکنژاد</li><li style="direction:ltr;text-align:right">021 - 2280 0000</li></ul></div>
+  </div>
+  <div class="fb"><span>© ۱۴۰۵ نیرو · طراحی مفهومی</span>
+   <div class="sig"><span>طراحی و توسعه: <b>AhmadEngArt</b></span><a class="tgl" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg>@ohokidscartoon</a></div></div>
+ </div>
+</footer>
+<a class="pill" href="../" aria-label="AhmadEngArt portfolio"><i>A</i>Design by <b>AhmadEngArt</b></a>
+<div class="fab"><button class="btn b-pk" data-trial>جلسه‌ی آزمایشی رایگان</button></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-labelledby="mT"></div>
+<nav class="mnav" id="mnav" aria-label="منوی موبایل"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><b style="font-size:24px">نیرو</b><button class="x" data-close aria-label="بستن">×</button></div><a href="#method" data-close>روش ما</a><a href="#quiz" data-close>برنامه‌ی من</a><a href="#classes" data-close>کلاس‌ها</a><a href="#schedule" data-close>برنامه‌ی هفتگی</a><a href="#plans" data-close>عضویت</a></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const faD=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let tt;const toast=m=>{$('#toast').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)};
+addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>40);document.body.classList.toggle('fabon',scrollY>innerHeight*.8)},{passive:true});
+$('#mq').innerHTML=Array(2).fill(['قدرت','انرژی','آرامش','اعتمادبه‌نفس','نظم','هم‌تیمی','پیشرفت'].map(t=>`<span>${t}</span>`).join('')).join('');
+
+/* quiz */
+const Q=[
+ ['مهم‌ترین چیزی که از ورزش می‌خواهی؟','goal',[['⚡','انرژی بیشتر','خستگی کمتر در روز'],['💪','قوی‌تر شدن','قدرت و فرم بدن'],['🧠','آرامش ذهن','استرس کمتر، خواب بهتر'],['✨','اعتمادبه‌نفس','حس بهتر نسبت به خودم']]],
+ ['تا حالا چقدر ورزش کرده‌ای؟','lvl',[['🌱','تازه‌کارم','یا مدت‌هاست ورزش نکرده‌ام'],['🌿','گاهی','چند ماه یک‌بار شروع کرده‌ام'],['🌳','منظم','بیشتر هفته‌ها ورزش می‌کنم']]],
+ ['در هفته چند جلسه وقت داری؟','days',[['۲','دو جلسه','شروع آرام'],['۳','سه جلسه','بهترین نقطه‌ی شروع'],['۴','چهار جلسه یا بیشتر','آماده‌ی جدی‌تر شدن']]],
+ ['کدام حال‌وهوا را بیشتر دوست داری؟','vibe',[['🎶','گروهی و پرانرژی','موسیقی و هم‌تیمی'],['🎧','آرام و متمرکز','تمرین در سکوت'],['🤝','با یک مربی','برنامه‌ی شخصی']]],
+];
+let qi=0,ans={};
+const PLAN={
+ goal:{'انرژی بیشتر':['hiit','func','pil'],'قوی‌تر شدن':['str','func','hiit'],'آرامش ذهن':['pil','run','func'],'اعتمادبه‌نفس':['str','hiit','pil']},
+ tip:{'تازه‌کارم':['قانون دو دقیقه','فقط تعهد کن لباس ورزشی بپوشی و به باشگاه بیایی. شروع کردن سخت‌ترین بخش است؛ بقیه‌اش خودش می‌آید.'],'گاهی':['نیت اجرایی','بنویس «{D} ساعت ۱۸ بعد از کار، مستقیم به باشگاه می‌روم.» برنامه‌ی دقیق زمان و مکان، احتمال انجام را تا دو برابر بالا می‌برد.'],'منظم':['هدف فرایندی','به جای عدد روی ترازو، روی رکوردهای تمرینی تمرکز کن؛ هر ماه یک رکورد شخصی تازه ثبت می‌کنیم.']}
+};
+const CN={hiit:'طناب و HIIT',func:'فانکشنال',pil:'پیلاتس و یوگا',str:'بدنسازی',run:'دویدن گروهی'};
+function quiz(){$$('#qprog span').forEach((s,i)=>s.classList.toggle('on',i<qi||i===qi&&qi<4));
+ if(qi<Q.length){const q=Q[qi];$('#qstep').textContent=`سؤال ${fa(qi+1)} از ${fa(Q.length)}`;
+  $('#qbox').innerHTML=`<div class="qq"><h3>${q[0]}</h3><div class="opts">${q[2].map(o=>`<button class="op" data-a="${o[1]}"><span class="e">${o[0]}</span><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join('')}</div>${qi?'<button style="margin-top:16px;color:var(--mut);font-size:14px" id="qb">← سؤال قبل</button>':''}</div>`;return;}
+ $('#qstep').textContent='برنامه‌ی تو آماده است';$$('#qprog span').forEach(s=>s.classList.add('on'));
+ const cls=PLAN.goal[ans.goal];const n={'دو جلسه':2,'سه جلسه':3,'چهار جلسه یا بیشتر':4}[ans.days];
+ const pattern={2:[0,3],3:[0,2,4],4:[0,1,3,5]}[n];const DN=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+ const t=PLAN.tip[ans.lvl];const solo=ans.vibe==='با یک مربی';
+ $('#qbox').innerHTML=`<div class="res"><div class="big">هدف تو: <em>${ans.goal}</em><br>${fa(n)} جلسه در هفته، ${solo?'با مربی شخصی':ans.vibe==='آرام و متمرکز'?'در کلاس‌های کم‌جمعیت':'در کلاس‌های گروهی'}</div>
+ <div class="wk">${DN.map((d,i)=>{const k=pattern.indexOf(i);return `<div class="${k>-1?'on':''}"><b>${d}</b>${k>-1?`<span>${CN[cls[k%cls.length]]}</span>`:'<span style="color:var(--dim)">استراحت</span>'}</div>`}).join('')}</div>
+ <div class="tip"><b>راهکار روانشناسی: ${t[0]}</b><br>${t[1].replace('{D}',pattern.map(i=>DN[i]).join('، ').replace(/، ([^،]+)$/,' و $1'))}</div>
+ <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn b-pk" data-trial style="height:50px">شروع با جلسه‌ی رایگان</button><button class="btn b-gh" id="qr" style="height:50px">از اول</button></div></div>`;}
+quiz();
+$('#qbox').addEventListener('click',e=>{const o=e.target.closest('[data-a]');if(o){ans[Q[qi][1]]=o.dataset.a;qi++;quiz();return}
+ if(e.target.closest('#qb')){qi--;quiz()}if(e.target.closest('#qr')){qi=0;ans={};quiz()}});
+
+/* schedule */
+const SL=[['06:30','hiit','طناب و HIIT صبحگاهی','زهرا کریمی · سالن ۲',20],['08:00','pil','پیلاتس مت','نازنین رحیمی · استودیو',14],['10:00','str','بدنسازی بانوان مبتدی','مریم احمدی · سالن ۱',12],['17:30','func','فانکشنال گروهی','زهرا کریمی · سالن ۲',18],['19:00','hiit','طناب و HIIT','زهرا کریمی · سالن ۲',20],['20:30','pil','یوگا و تنفس','نازنین رحیمی · استودیو',14]];
+let dsel=0;const booked=new Set();
+const dates=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+$('#days').innerHTML=dates.map((d,i)=>`<button class="day" data-d="${i}" aria-pressed="${!i}"><small>${i?d.toLocaleDateString('fa-IR-u-ca-persian',{weekday:'long'}):'امروز'}</small><b>${d.toLocaleDateString('fa-IR-u-ca-persian',{day:'numeric'})}</b><small>${d.toLocaleDateString('fa-IR-u-ca-persian',{month:'short'})}</small></button>`).join('');
+function slots(){$('#slots').innerHTML=SL.map((s,i)=>{const taken=Math.min(s[4],[6,9,14,11,19,7][(i+dsel)%6]-(dsel%3)+(i===4?2:0));const k=dsel+'-'+i;const left=s[4]-taken-(booked.has(k)?1:0);const full=left<=0&&!booked.has(k);
+ return `<div class="sl" style="animation-delay:${i*50}ms"><span class="tm">${faD(s[0])}</span><div><h4>${s[2]}</h4><p>${s[3]} · ${s[1]==='pil'?'۵۵':s[1]==='str'?'۶۰':'۴۵'} دقیقه</p></div><div class="cap ${left<=3?'hot':''}">${full?'ظرفیت تکمیل':`${fa(Math.max(left,0))} جای خالی از ${fa(s[4])}`}<div class="tr"><i style="width:${Math.min(100,(s[4]-Math.max(left,0))/s[4]*100)}%"></i></div></div><button class="bk ${booked.has(k)?'done':''}" data-bk="${k}" ${full?'disabled':''}>${booked.has(k)?'رزرو شد ✓':full?'لیست انتظار':'رزرو'}</button></div>`}).join('');}
+slots();
+$('#days').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;dsel=+b.dataset.d;$$('#days .day').forEach(x=>x.setAttribute('aria-pressed',x===b));slots()};
+$('#slots').onclick=e=>{const b=e.target.closest('[data-bk]');if(!b||b.disabled)return;const k=b.dataset.bk;booked.has(k)?booked.delete(k):booked.add(k);slots();if(booked.has(k))toast('جایت رزرو شد. یک ساعت قبل یادآوری می‌کنیم 💪')};
+
+/* challenge heatmap */
+const done=new Set([1,2,3,5,6,8,9,10]);
+function heat(){let streak=0;for(let i=21;i>=1;i--){if(done.has(i)){streak++}else if(streak){break}}
+ let s=0;for(let i=1;i<=21;i++){if(done.has(i))s=i}let cur=0;for(let i=s;i>=1&&done.has(i);i--)cur++;
+ $('#heat').innerHTML=`<div class="hh"><div><b>${fa(done.size)}</b> <small>از ۲۱ روز</small></div><small>روی روزها بزن</small></div>`+[...Array(21)].map((_,i)=>{const d=i+1;return `<i role="button" tabindex="0" data-h="${d}" class="${done.has(d)?'l'+(1+d%3):''}" aria-label="روز ${d}">${fa(d)}</i>`}).join('');
+ $('#streak').textContent=`🔥 زنجیره‌ی فعلی: ${fa(cur)} روز`;}
+heat();
+$('#heat').onclick=e=>{const c=e.target.closest('[data-h]');if(!c)return;const d=+c.dataset.h;done.has(d)?done.delete(d):done.add(d);heat();if(done.size===21)toast('۲۱ روز کامل! عادت ساخته شد 🎉')};
+
+/* plans */
+const PL=[['پایه',1890000,['دسترسی به سالن بدنسازی','۸ کلاس گروهی در ماه','کمد و رختکن','برنامه‌ی تمرینی آغازین']],['حرفه‌ای',2890000,['دسترسی نامحدود به همه‌ی کلاس‌ها','یک جلسه‌ی ماهانه با روانشناس ورزش','برنامه‌ی تمرین و تغذیه‌ی شخصی','هم‌تمرین و گروه پشتیبان','سونا'],1],['ویژه',4690000,['همه‌ی امکانات حرفه‌ای','۴ جلسه‌ی مربی شخصی در ماه','آنالیز ترکیب بدنی ماهانه','کودکستان رایگان']]];
+let per=1;
+function plans(){$('#plansG').innerHTML=PL.map(p=>{const pr=per===3?Math.round(p[1]*.85):p[1];return `<div class="pn ${p[3]?'hot':''} rv vis">${p[3]?'<span class="bd">انتخاب بیشتر اعضا</span>':''}<h3>${p[0]}</h3><div class="pr">${fa(pr)} <small>تومان / ماه</small></div><small style="color:var(--mut)">${per===3?'پرداخت سه‌ماهه: '+fa(pr*3)+' تومان':'پرداخت ماهانه، لغو در هر زمان'}</small><ul>${p[2].map(f=>`<li>${f}</li>`).join('')}</ul><button class="btn ${p[3]?'b-pk':'b-gh'}" data-plan="${p[0]}">انتخاب ${p[0]}</button></div>`}).join('');}
+plans();
+$('#tog').onclick=e=>{const b=e.target.closest('button');if(!b)return;per=+b.dataset.p;$$('#tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));plans()};
+
+/* trial modal */
+function trial(){const ds=dates.slice(1,5);
+ $('#mdl').innerHTML=`<button class="x" data-close aria-label="بستن">×</button><h3 id="mT">جلسه‌ی آزمایشی رایگان</h3><p>۴۵ دقیقه با مربی: تست آمادگی، تمرین کوتاه و گفت‌وگو درباره‌ی هدفت.</p>
+ <div class="gl" id="tD">${ds.map((d,i)=>`<button aria-pressed="${!i}"><b>${d.toLocaleDateString('fa-IR-u-ca-persian',{weekday:'long'})}</b><small>${d.toLocaleDateString('fa-IR-u-ca-persian',{day:'numeric',month:'long'})}</small></button>`).join('')}</div>
+ <div class="gl" id="tT">${['۰۸:۰۰ صبح','۱۱:۰۰ صبح','۱۷:۳۰ عصر','۱۹:۳۰ عصر'].map((t,i)=>`<button aria-pressed="${i===2}"><b>${t}</b><small>${['صبح‌های خلوت','قبل از ظهر','بعد از کار','ساعت پرانرژی'][i]}</small></button>`).join('')}</div>
+ <button class="btn b-pk" style="width:100%" id="tOk">ثبت جلسه‌ی رایگان</button>`;
+ open($('#mdl'));}
+$('#mdl').addEventListener('click',e=>{const g=e.target.closest('.gl button');if(g){g.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===g))}
+ if(e.target.closest('#tOk')){const d=$('#tD [aria-pressed=true] b').textContent,t=$('#tT [aria-pressed=true] b').textContent;
+  $('#mdl').innerHTML=`<button class="x" data-close aria-label="بستن">×</button><div class="ok"><svg class="ring" viewBox="0 0 96 96" fill="none" stroke="#C6FF4A" stroke-width="4" stroke-linecap="round"><circle cx="48" cy="48" r="44"/><path d="M30 49l12 12 25-26"/></svg><h3>منتظرت هستیم!</h3><p>${d}، ساعت ${t}. لباس راحت و یک بطری آب کافی است.</p></div>`}});
+
+const open=el=>{el.classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden'};
+const closeAll=()=>{$$('.mdl,.mnav').forEach(el=>el.classList.remove('on'));$('#scrim').classList.remove('on');document.body.style.overflow=''};
+$('#burger').onclick=()=>open($('#mnav'));$('#scrim').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-close]')){closeAll();return}
+ if(e.target.closest('[data-trial]')){e.preventDefault();trial();return}
+ const p=e.target.closest('[data-plan]');if(p){toast(`عضویت «${p.dataset.plan}» انتخاب شد؛ مرحله‌ی پرداخت در نسخه‌ی نهایی فعال می‌شود.`)}
+ const g=e.target.closest('[data-go]');if(g){$('#schedule').scrollIntoView({behavior:'smooth'})}
+});
+
+/* reveal, counters, videos */
+const cnt=el=>{if(el.dataset.d)return;el.dataset.d=1;const n=+el.dataset.n,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1600);el.textContent=fa(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('vis');t.querySelectorAll('.cnt').forEach(cnt);if(t.querySelector('#moodBar'))setTimeout(()=>$('#moodBar').style.width='87%',300);io.unobserve(t)}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));$$('.chipz .cnt').forEach(cnt);
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'150px'});
+$$('video[data-lv]').forEach(v=>vo.observe(v));
+</script>
+</body>
+</html>
