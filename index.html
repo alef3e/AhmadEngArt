@@ -7,7 +7,7 @@
 <meta name="description" content="پورتفولیوی AhmadEngArt: طراحی و ساخت وب‌سایت، فروشگاه اینترنتی، هویت بصری و انیمیشن؛ فارسی و راست‌چین، از اولین طرح تا نسخه‌ی زنده.">
 <meta property="og:title" content="AhmadEngArt | Web, Brand & Animation">
 <meta property="og:description" content="طراحی و ساخت وب‌سایت، فروشگاه اینترنتی، هویت بصری و انیمیشن.">
-<meta property="og:image" content="work/web-masir.webp">
+<meta property="og:image" content="brand/og.jpg">
 <meta name="theme-color" content="#0E1118">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ccircle cx='32' cy='13' r='3.5' fill='%23F4F1EA'/%3E%3Cpath d='M32 16 17 52M32 16l15 36' stroke='%23F4F1EA' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M20 40q12-9 24 0' stroke='%23E8401C' stroke-width='5.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -106,21 +106,37 @@ html[lang=en] .hero h1{line-height:1.05}
 .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
 .tg{width:22px;height:22px}
 
-.stack{position:relative;height:520px;perspective:1600px}
+.hero{background:#0B0A0C}
+.hero::before{background:radial-gradient(55% 60% at 22% 42%,rgba(232,64,28,.20),transparent 70%),radial-gradient(40% 40% at 90% 10%,rgba(255,138,76,.08),transparent 70%)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-top:22px;font-family:SG;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8E8A88;direction:ltr;justify-content:flex-end}
+html[dir=ltr] .eyebrow{justify-content:flex-start}
+.eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--red2))}
+.caps{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:38px;padding-top:24px;border-top:1px solid var(--lineD);font-size:14px;color:#A7A3A1}
+.caps>span{display:inline-flex;align-items:center;gap:9px}
+.caps>span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2)}
+.vis{position:relative;aspect-ratio:1;max-height:640px;margin:-40px auto -10px;width:100%;perspective:1400px}
+.vis .glow{position:absolute;inset:14% 12% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,96,32,.42),rgba(232,64,28,.12) 55%,transparent);filter:blur(30px);animation:breathe 5.5s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55;transform:scale(.94)}}
+.vis .art{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.vis img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%);animation:rise 1.6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(8px)}}
+.vis .ring{position:absolute;left:50%;top:50%;width:94%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,140,90,.14);transform:translate(-50%,-50%);pointer-events:none}
+.vis .ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--red2);box-shadow:0 0 18px 4px rgba(255,106,69,.7)}
+.vis .ring{animation:spin 26s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.vis .chip2{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:rgba(22,20,22,.55);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;color:#E9E5E1;box-shadow:0 20px 40px -20px rgba(0,0,0,.8);animation:float 6s ease-in-out infinite;white-space:nowrap}
+.vis .chip2 b{font-family:SG,Vazirmatn;font-size:20px;color:#fff;direction:ltr}
+.vis .chip2 small{display:block;color:#98928F;font-size:11.5px}
+.vis .c1{top:16%;right:2%}.vis .c2{bottom:20%;left:0;animation-delay:-2s}.vis .c3{bottom:6%;right:12%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.vis .cap{position:absolute;top:6%;left:4%;font-family:SG;font-size:11px;letter-spacing:.26em;color:#7D7774;text-transform:uppercase;direction:ltr}
+.vis .cap i{display:block;width:40px;height:1px;background:#4A4442;margin-top:10px}
 .bw{position:absolute;width:86%;border-radius:14px;overflow:hidden;background:#1A1F2B;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);transition:transform 1s var(--ease),opacity 1s var(--ease),filter 1s;will-change:transform}
 .bar{height:30px;background:#1E2430;display:flex;align-items:center;gap:6px;padding:0 12px;direction:ltr}
 .bar i{width:9px;height:9px;border-radius:50%;background:#3A4150}
 .bar i:nth-child(1){background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
 .bar span{margin-left:12px;flex:1;max-width:60%;height:18px;border-radius:6px;background:#141922;font-family:SG;font-size:10.5px;color:#7F8796;display:flex;align-items:center;padding:0 10px}
 .bw img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top}
-.bw[data-p="0"]{transform:translate3d(0,40px,0) rotateY(-14deg) rotateX(4deg);z-index:3;left:4%}
-.bw[data-p="1"]{transform:translate3d(-60px,-10px,-140px) rotateY(-14deg) rotateX(4deg);z-index:2;left:4%;opacity:.75;filter:brightness(.7)}
-.bw[data-p="2"]{transform:translate3d(-120px,-60px,-280px) rotateY(-14deg) rotateX(4deg);z-index:1;left:4%;opacity:.45;filter:brightness(.5)}
-.bw[data-p="3"]{transform:translate3d(80px,120px,80px) rotateY(-14deg);opacity:0;z-index:4;left:4%}
-.stk-label{position:absolute;bottom:6px;right:0;font-size:13px;color:#9AA0AC;display:flex;align-items:center;gap:10px}
-.stk-label b{color:#fff}
-.dots{display:flex;gap:6px}.dots button{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.2);transition:.3s}.dots button[aria-current=true]{background:var(--red2);width:34px}
-
 .hstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--lineD);margin-top:70px;position:relative}
 .hstats div{padding:28px 0 32px}
 .hstats div+div{border-inline-start:1px solid var(--lineD);padding-inline-start:28px}
@@ -300,7 +316,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
 
 @media (max-width:1060px){
  .nav,.hdr .b-red{display:none}.burger{display:grid}
- .hg{grid-template-columns:1fr}.stack{height:380px;margin-top:20px}
+ .hg{grid-template-columns:1fr}.vis{max-width:560px;margin:10px auto 0}
  .case,.case:nth-child(even){grid-template-columns:1fr}.case:nth-child(even) .cm{order:0}
  .cm{min-height:0;padding:22px}.cb{padding:28px}
  .mgrid,.svc{grid-template-columns:1fr 1fr}
@@ -311,7 +327,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
 @media (max-width:640px){
  .mc.w2{grid-column:auto}.mc.w2 .mm{aspect-ratio:4/3;min-height:0}
  .wrap{padding:0 18px}
- .hero{padding-top:110px}.stack{height:250px}.bw{width:92%}
+ .hero{padding-top:110px}.vis{margin:4px auto -50px}.vis .chip2{padding:8px 12px;font-size:12px}.vis .chip2 b{font-size:16px}.vis .c1{right:-2%}.vis .c2{left:-2%}.vis .cap{display:none}.eyebrow{justify-content:flex-start;font-size:11px}html[dir=rtl] .eyebrow{justify-content:flex-end}
  .hstats div{padding:20px 0}.hstats div+div{padding-inline-start:16px}
  .sec{padding:72px 0}
  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
@@ -371,15 +387,25 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
   <div class="hg">
    <div class="rv">
     <span class="avail"><i></i><span class="fa">پذیرش پروژه‌ی جدید</span><span class="en">Available for new projects</span></span>
-    <h1 id="h1"><span class="fa">سایتی که <span class="r">دیده</span> می‌شود،<br><span class="u">و می‌فروشد.</span></span><span class="en">Websites that get <span class="r">seen</span>,<br><span class="u">and sell.</span></span></h1>
-    <p class="lead fa">من <b>احمد</b> هستم؛ طراح و سازنده‌ی <b>وب‌سایت و فروشگاه اینترنتی</b>، <b>هویت بصری</b> و <b>انیمیشن</b>. از اولین طرح تا نسخه‌ی زنده، همه‌چیز را خودم می‌سازم؛ فارسی، راست‌چین و سریع.</p>
-    <p class="lead en">I'm <b>Ahmad</b>. I design and build <b>websites and online stores</b>, <b>brand identities</b> and <b>animation</b>, from the first sketch to the live product. Persian-first, fast and RTL-native.</p>
+    <div class="eyebrow">Design · Code · Motion</div>
+    <h1 id="h1"><span class="fa">ایده‌ی شما،<br><span class="r">تجربه‌ای</span> <span class="u">که می‌ماند.</span></span><span class="en">Your idea, as an<br><span class="r">experience</span> <span class="u">that lasts.</span></span></h1>
+    <p class="lead fa">من <b>احمد</b> هستم؛ طراح و توسعه‌دهنده‌ی محصول دیجیتال. <b>وب‌سایت</b>، <b>فروشگاه اینترنتی</b>، <b>هویت بصری</b> و <b>انیمیشن</b> را با یک نگاه یکپارچه می‌سازم: طراحی دقیق، کد تمیز و سرعتی که کاربر حسش می‌کند.</p>
+    <p class="lead en">I'm <b>Ahmad</b>, a digital product designer and developer. I build <b>websites</b>, <b>online stores</b>, <b>brand identities</b> and <b>animation</b> as one connected whole: precise design, clean code and speed people can feel.</p>
     <div class="cta">
      <a class="btn b-red" href="#work"><span class="fa">دیدن نمونه‌کارها</span><span class="en">See the work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
      <a class="btn b-line" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><span class="fa">پیام در تلگرام</span><span class="en">Message on Telegram</span></a>
     </div>
+    <div class="caps"><span><span class="fa">طراحی رابط و تجربه کاربری</span><span class="en">UI/UX design</span></span><span><span class="fa">توسعه‌ی وب و فروشگاه</span><span class="en">Web & e-commerce build</span></span><span><span class="fa">برند و موشن</span><span class="en">Brand & motion</span></span></div>
    </div>
-   <div class="stack rv" id="stack" aria-label="Featured projects"></div>
+   <div class="vis rv" id="vis">
+    <div class="glow"></div>
+    <div class="art" id="art"><img src="brand/mark.webp" alt="AhmadEngArt" width="1100" height="1100" fetchpriority="high"></div>
+    <div class="ring"></div>
+    <div class="cap">Signature mark<i></i></div>
+    <div class="chip2 c1"><b>UI · UX</b><div><span class="fa">طراحی دقیق</span><span class="en">Precise design</span><small><span class="fa">از ایده تا جزئیات</span><span class="en">Idea to detail</span></small></div></div>
+    <div class="chip2 c2"><b>&lt;/&gt;</b><div><span class="fa">کد تمیز و سریع</span><span class="en">Clean, fast code</span><small><span class="fa">موبایل‌محور و راست‌چین</span><span class="en">Mobile-first, RTL</span></small></div></div>
+    <div class="chip2 c3"><b>2D/3D</b><div><span class="fa">موشن و انیمیشن</span><span class="en">Motion & animation</span></div></div>
+   </div>
   </div>
   <div class="hstats">
    <div><b><span class="cn" data-n="9">0</span><em>+</em></b><span class="fa">وب‌سایت و فروشگاه زنده</span><span class="en">Live sites and stores</span></div>
@@ -637,13 +663,12 @@ $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="st rv"><div class="n">0${i+1
 $('#mq').innerHTML=Array(2).fill(['MASIR','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
 $('#yr').textContent=new Date().getFullYear();
 
-/* hero stack */
-const FEAT=CASES.filter(c=>!c.video).slice(0,4);
-$('#stack').innerHTML=FEAT.map((c,i)=>`<div class="bw" data-p="${i}"><div class="bar"><i></i><i></i><i></i><span>${c.host}</span></div><img src="${c.img}" alt="" ${i<2?'':'loading="lazy"'}></div>`).join('')+`<div class="stk-label"><span id="stkName"></span><div class="dots" id="dots">${FEAT.map((c,i)=>`<button aria-label="${c.id}" aria-current="${!i}"></button>`).join('')}</div></div>`;
-let cur=0;const L=FEAT.length;
-function stack(n){cur=(n+L)%L;$$('#stack .bw').forEach((el,i)=>el.dataset.p=(i-cur+L)%L);$$('#dots button').forEach((b,i)=>b.setAttribute('aria-current',i===cur));$('#stkName').innerHTML=FEAT[cur].t;}
-stack(0);let si=setInterval(()=>stack(cur+1),3800);
-$('#dots').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearInterval(si);stack([...b.parentNode.children].indexOf(b));si=setInterval(()=>stack(cur+1),3800)};
+/* hero visual */
+const vis=$('#vis'),art=$('#art');
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+ vis.addEventListener('pointermove',e=>{const r=vis.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;art.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg) translateZ(20px)`});
+ vis.addEventListener('pointerleave',()=>art.style.transform='');
+}
 
 /* filters */
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
