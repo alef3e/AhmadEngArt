@@ -522,6 +522,13 @@ const CASES=[
   tags:['UI/UX','Data viz','RTL','Persian calendar','E-commerce'],
   more:{fa:['سازنده‌ی برنامه: پایه، رشته و هدف را انتخاب کن و بسته‌ی مناسب را ببین','تقویم آزمون با تاریخ شمسی واقعی و شمارش معکوس تا آزمون بعدی','کارنامه‌ی نمونه با مقایسه‌ی هر درس با ۱۰٪ برتر و نمودار روند تراز','تخمین رتبه با اسلایدر درصد هر درس و نمایش لحظه‌ای تراز','فروشگاه کتاب با جلدهای ساخته‌شده با کد، سبد خرید و کلاس آنلاین'],en:['Plan builder: pick grade, field and goal to see the right package','Exam calendar with real Persian dates and a countdown to the next exam','Sample report card comparing each subject to the top 10% with a trend chart','Rank estimator with per-subject sliders and a live score','Book store with code-built covers, cart and live classes']},
   facts:[[T('نقش','Role'),T('طراحی رابط، تجربه کاربری و پیاده‌سازی','UI, UX and front-end build')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('برند خیالی؛ برای نمونه‌کار','Fictional brand, made for the portfolio')]]},
+ {id:'revpart',f:'shop',url:'revpart/',host:'revpart · demo',bg:'#101012',img:'work/web-revpart.webp',gal:['work/web-revpart.webp','work/web-revpart-mobile.webp','work/web-revpart-flow.webp'],
+  lab:T('فروشگاه قطعات خودرو · طراحی رابط و پیاده‌سازی','Auto parts store · UI design & build'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),
+  t:'<bdi dir="ltr">REV PART</bdi>',
+  d:T('فروشگاه آنلاین قطعات یدکی خودروهای خارجی با حال‌وهوای تیره و اسپرت: خریدار اول خودرویش را انتخاب می‌کند و فقط قطعه‌های همان مدل را می‌بیند.','A dark, sporty online store for imported-car spare parts: shoppers pick their car first and only see the parts that fit it.'),
+  tags:['E-commerce','Automotive','UI/UX','RTL','Bilingual'],
+  more:{fa:['جست‌وجوی قطعه بر اساس برند و مدل خودرو، با فهرست مدل‌هایی که با برند تغییر می‌کند','فیلتر دسته‌ی قطعه، مرتب‌سازی قیمت و جست‌وجوی زنده با نام یا کد قطعه، با پشتیبانی از ارقام فارسی','دو زبانه‌ی کامل فارسی و انگلیسی با تغییر جهت صفحه و قالب قیمت و اعداد','نمایش سریع هر قطعه با خودروی سازگار و کد قطعه، و سبد خرید با تغییر تعداد','سبک و سریع: بدون کتابخانه‌ی جانبی، با سبد خرید و زبان ذخیره‌شده در مرورگر'],en:['Part finder by make and model, with the model list following the chosen make','Category filter, price sorting and live search by part name or code, including Persian digits','Full Persian and English versions that flip page direction, prices and number format','Quick view with the matching car and part code, plus a cart with quantity controls','Lightweight and fast: no libraries, with cart and language saved in the browser']},
+  facts:[[T('نقش','Role'),T('طراحی رابط، تجربه کاربری و پیاده‌سازی','UI, UX and front-end build')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('فروشگاه خیالی؛ قیمت‌ها و تطابق قطعات نمونه‌اند','Fictional store; prices and fitment are examples')]]},
  {id:'niru',f:'web',url:'niru/',host:'niru · women\'s gym',bg:'#FF4F7B',img:'work/web-niru.webp',gal:['work/web-niru.webp','work/web-niru-mobile.webp','work/web-niru-flow.webp'],
   lab:T('باشگاه ورزشی بانوان · طراحی رابط و پیاده‌سازی','Women\'s gym · UI design & build'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),
   t:T('نیرو','NIRU'),
@@ -627,7 +634,7 @@ mg.insertAdjacentHTML('beforeend',MORE.map((m,i)=>[m,i]).filter(([m])=>m.kind===
 
 $('#svc').innerHTML=SVC.map(s=>`<div class="sv rv"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="st rv"><div class="n">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-$('#mq').innerHTML=Array(2).fill(['MASIR','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#mq').innerHTML=Array(2).fill(['MASIR','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
 $('#yr').textContent=new Date().getFullYear();
 
 /* hero stack */
