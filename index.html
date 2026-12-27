@@ -276,6 +276,12 @@ html[dir=rtl] .hstats b{text-align:right}
 .contact p{max-width:600px;margin:18px auto 34px;font-size:18px;color:rgba(255,255,255,.85);position:relative}
 .contact .btn{background:#fff;color:var(--red);height:62px;padding:0 34px;font-size:17px;position:relative}
 .contact .btn:hover{transform:translateY(-3px);box-shadow:0 20px 40px -16px rgba(0,0,0,.45)}
+.contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:570px;margin:0 auto;position:relative}
+.contact .contact-link{height:auto;min-height:76px;padding:14px 18px;border-radius:20px;gap:13px;white-space:normal;box-shadow:0 8px 24px -14px rgba(0,0,0,.4);color:var(--ink)}
+.contact .contact-link svg{width:32px;height:32px;flex-shrink:0}
+.contact-link-text{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.4}
+.contact-address{font-family:SG,system-ui,sans-serif;font-size:12px;font-weight:500;color:#555B66;overflow-wrap:anywhere}
+@media(max-width:540px){.contact-links{gap:9px}.contact .contact-link{flex-direction:column;gap:7px;min-height:106px;padding:12px 6px;font-size:15px;border-radius:16px}.contact-link-text{align-items:center}.contact-address{font-size:clamp(9px,2.6vw,12px)}}
 .handle{display:block;margin-top:16px;font-family:SG;opacity:.85;position:relative;direction:ltr}
 
 footer{background:var(--ink);color:#8C909C;font-size:14px}
@@ -525,9 +531,10 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
   <h2 id="cH"><span class="fa">پروژه‌ات را تعریف کن.</span><span class="en">Tell me about your project.</span></h2>
   <p class="fa">چند خط درباره‌ی کسب‌وکار، هدف و زمان‌بندی‌ات بنویس. یک پیشنهاد روشن با هزینه و زمان تحویل برایت می‌فرستم.</p>
   <p class="en">Send a few lines about your business, goal and timeline. I'll reply with a clear proposal, price and delivery time.</p>
-  <a class="btn" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><span class="fa">پیام در تلگرام</span><span class="en">Message on Telegram</span></a>
-  <span class="handle">@ohokidscartoon</span>
-  <a class="btn" href="mailto:Ahmad.eng89@gmail.com" dir="ltr" style="margin-top:18px;padding:0 16px;font-size:15px;max-width:100%"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="3.5" stroke-linejoin="round"><path d="M3 7v13" stroke="#4285F4"/><path d="M21 7v13" stroke="#34A853"/><path d="M3 7V4l9 7 9-7v3" stroke="#EA4335"/><path d="M21 4v7" stroke="#FBBC04"/><path d="M3 4l9 7" stroke="#C5221F"/><path d="M12 11l9-7" stroke="#EA4335"/></svg>Ahmad.eng89@gmail.com</a>
+  <div class="contact-links">
+   <a class="btn contact-link" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><span class="contact-link-text"><span class="fa">تلگرام</span><span class="en">Telegram</span><span class="contact-address" dir="ltr">@ohokidscartoon</span></span></a>
+   <a class="btn contact-link" href="mailto:Ahmad.eng89@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 7.1 5.8 10v10H2z"/><path fill="#34A853" d="M22 7.1 18.2 10v10H22z"/><path fill="#EA4335" d="M5.8 5.5 12 10.2l6.2-4.7V11L12 15.6 5.8 11z"/><path fill="#C5221F" d="M2 5.2a1.7 1.7 0 0 1 2.7-1.4l1.1.8V11L2 8.1z"/><path fill="#FBBC04" d="M22 5.2a1.7 1.7 0 0 0-2.7-1.4l-1.1.8V11L22 8.1z"/></svg><span class="contact-link-text"><span class="fa">جیمیل</span><span class="en">Gmail</span><span class="contact-address" dir="ltr">Ahmad.eng89@gmail.com</span></span></a>
+  </div>
  </div>
 </section>
 </main>
