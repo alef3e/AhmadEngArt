@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroPark | Next-Gen Cosmic Amusement Park</title>
+  <meta name="description" content="AstroPark: a bilingual amusement park site with rides, themed zones, a photo gallery and a digital ticket builder." />
+  <meta name="theme-color" content="#070913" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3aed'/%3E%3Cpath d='M32 12l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-text" data-i18n="brandName">AstroPark</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#rides" data-i18n="navRides">Rides</a>
+        <a href="#zones" data-i18n="navZones">Zones</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#tickets" data-i18n="navTickets">Tickets</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="btn-pill" aria-label="Switch Language">فارسی</button>
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle Theme" title="Toggle Theme">☀️</button>
+        <a href="#tickets" class="btn-primary btn-sm" data-i18n="navBook">Book Now</a>
+        <button id="menuToggle" class="btn-icon mobile-only" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img
+        src="img/hero.webp"
+        alt="Swing ride at AstroPark"
+        class="hero-img"
+        onerror="this.style.display='none'"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="live-badge">
+        <span class="pulse-dot"></span>
+        <span data-i18n="heroBadge">OPEN TODAY • 10:00 AM – 11:30 PM</span>
+      </div>
+
+      <h1 class="hero-title" data-i18n="heroTitle">Beyond Gravity. Into Pure Wonder.</h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        Experience 45+ world-class thrill rides, neon-lit boardwalks, immersive 4D worlds, and nightly cosmic fireworks.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#tickets" class="btn-primary btn-lg" data-i18n="heroBtnPrimary">Get Digital Pass</a>
+        <a href="#rides" class="btn-glass btn-lg" data-i18n="heroBtnSecondary">Explore Rides</a>
+      </div>
+
+      <!-- Live Park Telemetry Bento Strip -->
+      <div class="telemetry-grid">
+        <div class="telemetry-card">
+          <span class="telemetry-label" data-i18n="statWaitLabel">Avg. Wait Time</span>
+          <strong class="telemetry-value" data-i18n="statWaitVal">12 min</strong>
+        </div>
+        <div class="telemetry-card">
+          <span class="telemetry-label" data-i18n="statRidesLabel">Active Attractions</span>
+          <strong class="telemetry-value" data-i18n="statRidesVal">44 / 45</strong>
+        </div>
+        <div class="telemetry-card">
+          <span class="telemetry-label" data-i18n="statWeatherLabel">Park Weather</span>
+          <strong class="telemetry-value" data-i18n="statWeatherVal">23°C Clear</strong>
+        </div>
+        <div class="telemetry-card">
+          <span class="telemetry-label" data-i18n="statShowLabel">Next Fireworks</span>
+          <strong class="telemetry-value" data-i18n="statShowVal">9:30 PM</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rides & Attractions Section -->
+  <section class="section" id="rides">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="ridesEyebrow">ATTRACTIONS</span>
+          <h2 class="section-title" data-i18n="ridesTitle">Signature Rides &amp; Experiences</h2>
+        </div>
+        <div class="filter-bar" id="rideFilters">
+          <button class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+          <button class="filter-btn" data-filter="thrill" data-i18n="filterThrill">Thrill</button>
+          <button class="filter-btn" data-filter="family" data-i18n="filterFamily">Family</button>
+          <button class="filter-btn" data-filter="water" data-i18n="filterWater">Water</button>
+          <button class="filter-btn" data-filter="arcade" data-i18n="filterArcade">Arcade</button>
+        </div>
+      </div>
+
+      <div class="rides-grid" id="ridesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Themed Zones Section -->
+  <section class="section section-alt" id="zones">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="zonesEyebrow">INTERACTIVE MAP</span>
+          <h2 class="section-title" data-i18n="zonesTitle">4 Immersive Park Zones</h2>
+        </div>
+      </div>
+
+      <div class="zones-layout">
+        <div class="zones-tabs" id="zonesTabs"></div>
+        <div class="zone-preview" id="zonePreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="galleryEyebrow">MOMENTS</span>
+          <h2 class="section-title" data-i18n="galleryTitle">Captured in Neon Light</h2>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Ticket Calculator & Digital Pass Section -->
+  <section class="section section-alt" id="tickets">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="ticketsEyebrow">INSTANT BOOKING</span>
+          <h2 class="section-title" data-i18n="ticketsTitle">Build Your Digital Pass</h2>
+        </div>
+      </div>
+
+      <div class="booking-grid">
+        <!-- Calculator Form -->
+        <div class="booking-card">
+          <h3 class="card-heading" data-i18n="selectTier">1. Choose Pass Tier</h3>
+          <div class="tier-grid" id="tierGrid"></div>
+
+          <h3 class="card-heading mt-lg" data-i18n="selectGuests">2. Guests &amp; Visit Date</h3>
+          <div class="guests-row">
+            <div class="counter-box">
+              <div>
+                <div class="counter-title" data-i18n="adultLabel">Adults (12+)</div>
+                <div class="counter-sub" id="adultPriceHint"></div>
+              </div>
+              <div class="counter-controls">
+                <button type="button" class="qty-btn" data-target="adult" data-delta="-1">−</button>
+                <span id="adultCount" class="qty-val">2</span>
+                <button type="button" class="qty-btn" data-target="adult" data-delta="1">+</button>
+              </div>
+            </div>
+
+            <div class="counter-box">
+              <div>
+                <div class="counter-title" data-i18n="childLabel">Kids (3–11)</div>
+                <div class="counter-sub" id="childPriceHint"></div>
+              </div>
+              <div class="counter-controls">
+                <button type="button" class="qty-btn" data-target="child" data-delta="-1">−</button>
+                <span id="childCount" class="qty-val">1</span>
+                <button type="button" class="qty-btn" data-target="child" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row mt-md">
+            <div class="input-group">
+              <label for="guestName" data-i18n="guestNameLabel">Full Name</label>
+              <input type="text" id="guestName" placeholder="Alex Mercer" />
+            </div>
+            <div class="input-group">
+              <label for="visitDate" data-i18n="visitDateLabel">Visit Date</label>
+              <input type="date" id="visitDate" />
+            </div>
+          </div>
+
+          <div class="total-bar mt-lg">
+            <div>
+              <span class="total-label" data-i18n="totalLabel">Estimated Total</span>
+              <div class="total-amount" id="totalPrice">$0</div>
+            </div>
+            <button type="button" id="generatePassBtn" class="btn-primary btn-lg" data-i18n="generatePassBtn">
+              Generate QR Pass
+            </button>
+          </div>
+        </div>
+
+        <!-- Digital Boarding Pass Preview -->
+        <div class="pass-wrapper">
+          <div class="boarding-pass" id="boardingPass">
+            <div class="pass-top">
+              <div>
+                <span class="pass-brand">✦ ASTROPARK</span>
+                <div class="pass-tier-badge" id="passTierBadge">COSMIC VIP</div>
+              </div>
+              <span class="pass-code" id="passCode">AP-2026-8492</span>
+            </div>
+
+            <div class="pass-divider"></div>
+
+            <div class="pass-details">
+              <div>
+                <span class="pass-meta-label" data-i18n="passGuest">GUEST</span>
+                <strong class="pass-meta-val" id="passGuestVal">Alex Mercer</strong>
+              </div>
+              <div>
+                <span class="pass-meta-label" data-i18n="passDate">DATE</span>
+                <strong class="pass-meta-val" id="passDateVal">—</strong>
+              </div>
+              <div>
+                <span class="pass-meta-label" data-i18n="passGuests">ADMISSION</span>
+                <strong class="pass-meta-val" id="passGuestsVal">2 Adults, 1 Kid</strong>
+              </div>
+              <div>
+                <span class="pass-meta-label" data-i18n="passTotal">TOTAL</span>
+                <strong class="pass-meta-val" id="passTotalVal">$0</strong>
+              </div>
+            </div>
+
+            <div class="pass-qr-box">
+              <div id="qrContainer" class="qr-svg"></div>
+              <p class="pass-note" data-i18n="passNote">Scan at Express Gate A–D for instant entry.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="reviewsEyebrow">GUEST REVIEWS</span>
+          <h2 class="section-title" data-i18n="reviewsTitle">Loved by Thrill Seekers</h2>
+        </div>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section section-alt" id="faq">
+    <div class="container container-narrow">
+      <div class="section-header centered">
+        <div>
+          <span class="eyebrow" data-i18n="faqEyebrow">SUPPORT</span>
+          <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-icon">✦</span>
+          <span class="brand-text" data-i18n="brandName">AstroPark</span>
+        </div>
+        <p class="footer-desc" data-i18n="footerDesc">
+          The premier neon amusement destination blending high-speed thrills, family wonder, and cosmic night shows.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <p data-i18n="footerHours">Daily: 10:00 AM – 11:30 PM</p>
+        <p data-i18n="footerCopy">© 2026 AstroPark Entertainment. All rights reserved.</p>
+        <p data-i18n="footerDemo">Fictional park, built as a design demo.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="credit-pill" href="../" aria-label="AhmadEngArt portfolio"><i>A</i>Design by <b>AhmadEngArt</b></a>
+
+  <!-- Ride Detail Modal -->
+  <div class="modal" id="rideModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="rideModal"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" data-close="rideModal" aria-label="Close">✕</button>
+      <div id="rideModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal" id="lightboxModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="lightboxModal"></div>
+    <div class="lightbox-dialog">
+      <button class="modal-close" data-close="lightboxModal" aria-label="Close">✕</button>
+      <button class="lightbox-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+      <img id="lbImage" src="" alt="" />
+      <p id="lbCaption" class="lightbox-caption"></p>
+      <button class="lightbox-nav next" id="lbNext" aria-label="Next">›</button>
+    </div>
+  </div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

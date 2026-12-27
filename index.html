@@ -556,6 +556,13 @@ const CASES=[
   tags:['UI/UX','Data viz','RTL','Persian calendar','E-commerce'],
   more:{fa:['سازنده‌ی برنامه: پایه، رشته و هدف را انتخاب کن و بسته‌ی مناسب را ببین','تقویم آزمون با تاریخ شمسی واقعی و شمارش معکوس تا آزمون بعدی','کارنامه‌ی نمونه با مقایسه‌ی هر درس با ۱۰٪ برتر و نمودار روند تراز','تخمین رتبه با اسلایدر درصد هر درس و نمایش لحظه‌ای تراز','فروشگاه کتاب با جلدهای ساخته‌شده با کد، سبد خرید و کلاس آنلاین'],en:['Plan builder: pick grade, field and goal to see the right package','Exam calendar with real Persian dates and a countdown to the next exam','Sample report card comparing each subject to the top 10% with a trend chart','Rank estimator with per-subject sliders and a live score','Book store with code-built covers, cart and live classes']},
   facts:[[T('نقش','Role'),T('طراحی رابط، تجربه کاربری و پیاده‌سازی','UI, UX and front-end build')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('برند خیالی؛ برای نمونه‌کار','Fictional brand, made for the portfolio')]]},
+ {id:'astropark',f:'web',url:'astropark/',host:'astropark · demo',bg:'#1B1240',img:'work/web-astropark.webp',gal:['work/web-astropark.webp','work/web-astropark-mobile.webp','work/web-astropark-flow.webp'],
+  lab:T('سایت شهربازی · طراحی رابط و پیاده‌سازی','Amusement park · UI design & build'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),
+  t:T('آستروپارک','AstroPark'),
+  d:T('سایت دوزبانه‌ی یک شهربازی با حال‌وهوای نئونی: معرفی بازی‌ها، چهار منطقه‌ی موضوعی، گالری عکس و ساخت بلیط دیجیتال با محاسبه‌ی لحظه‌ای قیمت.','A bilingual, neon-lit amusement park site: rides, four themed zones, a photo gallery and a digital ticket builder with live pricing.'),
+  tags:['UI/UX','Ticket builder','Bilingual','RTL','Dark & light'],
+  more:{fa:['ساخت بلیط: نوع بلیط، تعداد بزرگسال و کودک و تاریخ را انتخاب کن و قیمت و کارت ورود هم‌زمان عوض می‌شود','فیلتر بازی‌ها به هیجانی، خانوادگی، آبی و آرکید، با زمان صف، حداقل قد و سرعت هر بازی','چهار منطقه‌ی پارک با تصویر، توضیح و جاذبه‌های هر بخش','فارسی و انگلیسی کامل با تغییر جهت صفحه، ارقام و واحد پول','تم تیره و روشن، گالری تمام‌صفحه و سوالات متداول'],en:['Ticket builder: pick a tier, guests and date, and the price and boarding pass update together','Ride filters for thrill, family, water and arcade, with wait time, minimum height and speed','Four park zones, each with its own photo, story and attractions','Full Persian and English versions that flip direction, digits and currency','Dark and light themes, a lightbox gallery and an FAQ']},
+  facts:[[T('نقش','Role'),T('طراحی رابط، تجربه کاربری و پیاده‌سازی','UI, UX and front-end build')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('شهربازی خیالی؛ عکس‌ها از Unsplash و بلیط نمونه است','Fictional park; photos from Unsplash, tickets are samples')]]},
  {id:'revpart',f:'shop',url:'revpart/',host:'revpart · demo',bg:'#101012',img:'work/web-revpart.webp',gal:['work/web-revpart.webp','work/web-revpart-mobile.webp','work/web-revpart-flow.webp'],
   lab:T('فروشگاه قطعات خودرو · طراحی رابط و پیاده‌سازی','Auto parts store · UI design & build'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),
   t:'<bdi dir="ltr">REV PART</bdi>',
@@ -673,7 +680,7 @@ mg.insertAdjacentHTML('beforeend',MORE.map((m,i)=>[m,i]).filter(([m])=>m.kind===
 
 $('#svc').innerHTML=SVC.map(s=>`<div class="sv rv"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="st rv"><div class="n">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-$('#mq').innerHTML=Array(2).fill(['MASIR','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#mq').innerHTML=Array(2).fill(['MASIR','ASTROPARK','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
 $('#yr').textContent=new Date().getFullYear();
 
 /* hero visual */
