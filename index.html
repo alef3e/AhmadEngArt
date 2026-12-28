@@ -190,8 +190,43 @@ html[dir=rtl] .hstats b{text-align:right}
 .cact{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .cact .btn{height:48px;padding:0 22px;font-size:14.5px}
 
+/* depth showcase */
+.x3{display:none}
+.x3-on .x3:not([hidden]){display:block}.x3-on #cases{display:none}
+.x3{position:relative;background:#09090d;color:#fff}
+.x3-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.x3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.x3-hit{position:absolute;border-radius:16px}
+.x3-ps{position:absolute;inset:0;max-width:1400px;margin:0 auto;pointer-events:none}
+.x3-p{position:absolute;inset-inline-start:max(28px,4vw);top:0;bottom:0;width:min(33vw,440px);display:flex;flex-direction:column;justify-content:center;visibility:hidden;will-change:transform,opacity}
+.x3-p .lab{color:#fff;opacity:.72;font-weight:500;font-size:14px}
+.x3-p h3{font-size:clamp(44px,5.4vw,84px);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin:8px 0 6px}
+.x3-p .status{color:#D5D8E0}
+.x3-p p{color:#D5D8E0;font-size:17px}
+.x3-p .tag{background:rgba(255,255,255,.1);color:#fff}
+.x3-p .cact{margin-top:0;pointer-events:auto}
+.x3-p .b-w{background:#fff;color:var(--ink)}.x3-p .b-w:hover{transform:translateY(-2px)}
+.x3-ui{position:absolute;bottom:22px;inset-inline:max(28px,4vw);display:flex;justify-content:flex-end;align-items:center;gap:6px;direction:ltr}
+.x3-ui button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25)}
+.x3-ui button:hover{background:rgba(255,255,255,.12)}
+.x3-ui svg{width:20px;height:20px}
+.x3-n{font:500 14px SG,sans-serif;min-width:64px;text-align:center}
+.x3-skip{order:-1;margin-inline-end:12px;font-size:14px;padding:10px 4px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.4)}
+.x3-bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.x3-bar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+html[dir=rtl] .x3-bar i{transform-origin:right}
+@media (max-width:899px){
+ .x3-p{inset-inline:20px;width:auto;top:54%;bottom:76px;justify-content:flex-start}
+ .x3-p h3{font-size:clamp(36px,11vw,52px);margin:2px 0 0}
+ .x3-p .status{margin:4px 0 8px}
+ .x3-p p{font-size:15px;line-height:1.65;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+ .x3-p .tags{display:none}.x3-p .cact{margin-top:16px}
+ .x3-ui{inset-inline:18px;bottom:16px}
+}
+@media (max-width:899px) and (max-height:700px){.x3-p p{-webkit-line-clamp:2}}
+
 /* more */
-.more{margin-top:90px}
+.more{margin-top:90px;scroll-margin-top:90px}
 .more h3{font-size:28px;font-weight:900;margin-bottom:26px}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .mc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
@@ -437,8 +472,23 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
    </div>
   </div>
   <div class="cases" id="cases"></div>
-
-  <div class="more">
+ </div>
+ <div class="x3" id="x3">
+  <div class="x3-stage">
+   <canvas aria-hidden="true"></canvas>
+   <button class="x3-hit" data-open="lunapark" aria-label="Open project"></button>
+   <div class="x3-ps" id="x3ps"></div>
+   <div class="x3-ui">
+    <button class="x3-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+    <span class="x3-n">1</span>
+    <button class="x3-next" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <a class="x3-skip" href="#more"><span class="fa">رد شدن از نمونه‌ها</span><span class="en">Skip projects</span></a>
+   </div>
+   <div class="x3-bar"><i></i></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="more" id="more">
    <h3 class="rv"><span class="fa">کارهای بیشتر</span><span class="en">More work</span></h3>
    <div class="mgrid" id="mgrid">
     <figure class="mc rv w2" data-f="anim" style="margin:0">
@@ -680,6 +730,16 @@ $('#cases').innerHTML=CASES.map((c,i)=>`
   </div>
  </article>`).join('');
 
+/* depth showcase: replaces the card list where WebGL is available and motion is welcome */
+let x3=null;
+(()=>{let ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(_){}
+ if(!ok||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ $('#x3ps').innerHTML=CASES.map(c=>`<article class="x3-p"><span class="lab">${c.lab}</span><h3>${c.t}</h3><span class="status ${c.c?'c':''}"><i></i>${c.st}</span><p>${c.d}</p><div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <div class="cact"><a class="btn b-w" href="${c.url}" ${ext(c.url)?'target="_blank" rel="noopener"':''}>${T(c.c?'دموی زنده':'دیدن سایت',c.c?'Live demo':'Visit site')}${arrow}</a><button class="btn b-line" data-open="${c.id}">${T('جزئیات پروژه','Case details')}</button></div></article>`).join('');
+ document.documentElement.classList.add('x3-on');
+ import('./more/work3d.js').then(m=>{x3=m.start(CASES,$('#x3'))}).catch(()=>document.documentElement.classList.remove('x3-on'));
+})();
+
 /* more */
 const mg=$('#mgrid');
 mg.insertAdjacentHTML('afterbegin',MORE.filter(m=>m.kind==='video').map(m=>`<figure class="mc rv" data-f="${m.f}" style="margin:0"><div class="mm"><video data-lv src="${m.src}" poster="${m.poster}" muted loop playsinline preload="none" style="object-position:${m.pos||'center'}"></video></div><figcaption class="mb"><b>${m.t}</b><em>${m.e}</em></figcaption></figure>`).join(''));
@@ -699,7 +759,7 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
 
 /* filters */
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
- $$('.case').forEach(c=>c.hidden=!(f==='all'||c.dataset.f===f));$$('.mc').forEach(c=>c.hidden=!(f==='all'||c.dataset.f===f||(f==='shop'&&false)));});
+ $$('.case').forEach(c=>c.hidden=!(f==='all'||c.dataset.f===f));$$('.mc').forEach(c=>c.hidden=!(f==='all'||c.dataset.f===f||(f==='shop'&&false)));if(x3)x3.filter(f);});
 
 /* dialog */
 const dlg=$('#dlg'),sheet=$('#sheet');
