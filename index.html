@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AhmadEngArt | طراحی و ساخت وب‌سایت، فروشگاه اینترنتی و برند</title>
-<meta name="description" content="پورتفولیوی AhmadEngArt: طراحی و ساخت وب‌سایت، فروشگاه اینترنتی، هویت بصری و انیمیشن؛ فارسی و راست‌چین، از اولین طرح تا نسخه‌ی زنده.">
+<title>AhmadEngArt | Digital Product Designer &amp; Web Developer</title>
+<meta name="description" content="Ahmad Sorayya designs and builds digital products: responsive websites, e-commerce, multiplayer games, brand identity and motion. Available for remote projects.">
 <meta property="og:title" content="AhmadEngArt | Web, Brand & Animation">
-<meta property="og:description" content="طراحی و ساخت وب‌سایت، فروشگاه اینترنتی، هویت بصری و انیمیشن.">
-<meta property="og:image" content="brand/og.jpg">
+<meta property="og:description" content="Digital product design, web development, e-commerce, online games and motion. Explore live projects by Ahmad Sorayya.">
+<meta property="og:image" content="https://alef3e.github.io/AhmadEngArt/brand/og.jpg">
+<meta property="og:url" content="https://alef3e.github.io/AhmadEngArt/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://alef3e.github.io/AhmadEngArt/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmad Sorayya","url":"https://alef3e.github.io/AhmadEngArt/","jobTitle":"Digital Product Designer and Web Developer","sameAs":["https://github.com/alef3e"],"knowsAbout":["UI/UX design","Web development","E-commerce","Multiplayer games","Motion design"]}</script>
 <meta name="theme-color" content="#0E1118">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161F'/%3E%3Ccircle cx='32' cy='13' r='3.5' fill='%23F4F1EA'/%3E%3Cpath d='M32 16 17 52M32 16l15 36' stroke='%23F4F1EA' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M20 40q12-9 24 0' stroke='%23E8401C' stroke-width='5.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -347,8 +352,9 @@ dialog::backdrop{background:rgba(14,17,24,.78);backdrop-filter:blur(4px)}
 .pill.on{transform:none}
 .pill svg{width:34px;height:34px}
 
-.rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.rv.vis{opacity:1;transform:none}
+.rv{opacity:1;transform:none}
+.rv.is-revealed:not(.vis){animation:reveal-in .32s var(--ease) both}
+@keyframes reveal-in{from{transform:translateY(8px)}to{transform:none}}
 .mnav{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:22px 28px;transform:translateX(100%);transition:.45s var(--ease);display:flex;flex-direction:column}
 html[dir=ltr] .mnav{transform:translateX(-100%)}
 .mnav.on{transform:none!important}
@@ -379,6 +385,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
  .pill span{display:none}.pill{padding:0 8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.three-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.has-3d .three-fallback{display:none}
 </style>
 </head>
 <body>
@@ -411,7 +418,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
   </nav>
   <div class="hr">
    <button class="lang" id="lang" aria-label="Switch language"><span class="fa">EN</span><span class="en">فا</span></button>
-   <a class="btn b-red" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener"><span class="fa">شروع پروژه</span><span class="en">Start a project</span></a>
+   <a class="btn b-red" href="#contact"><span class="fa">شروع پروژه</span><span class="en">Start a project</span></a>
    <button class="lang burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h11"/></svg></button>
   </div>
  </div>
@@ -427,11 +434,11 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
  <div class="wrap">
   <div class="hg">
    <div class="rv">
-    <span class="avail"><i></i><span class="fa">پذیرش پروژه‌ی جدید</span><span class="en">Available for new projects</span></span>
+    <span class="avail"><i></i><span class="fa">پذیرش پروژه‌های دورکاری</span><span class="en">Available for remote projects</span></span>
     <div class="eyebrow">Design · Code · Motion</div>
     <h1 id="h1"><span class="fa">ایده‌ی شما،<br><span class="r">تجربه‌ای</span> <span class="u">که می‌ماند.</span></span><span class="en">Your idea, as an<br><span class="r">experience</span> <span class="u">that lasts.</span></span></h1>
-    <p class="lead fa">من <b>احمد</b> هستم؛ طراح و توسعه‌دهنده‌ی محصول دیجیتال. <b>وب‌سایت</b>، <b>فروشگاه اینترنتی</b>، <b>هویت بصری</b> و <b>انیمیشن</b> را با یک نگاه یکپارچه می‌سازم: طراحی دقیق، کد تمیز و سرعتی که کاربر حسش می‌کند.</p>
-    <p class="lead en">I'm <b>Ahmad</b>, a digital product designer and developer. I build <b>websites</b>, <b>online stores</b>, <b>brand identities</b> and <b>animation</b> as one connected whole: precise design, clean code and speed people can feel.</p>
+    <p class="lead fa">من <b>احمد ثریا</b> هستم؛ طراح و توسعه‌دهنده‌ی محصول دیجیتال. <b>وب‌سایت</b>، <b>فروشگاه اینترنتی</b>، <b>هویت بصری</b> و <b>انیمیشن</b> را با یک نگاه یکپارچه می‌سازم: طراحی دقیق، کد تمیز و سرعتی که کاربر حسش می‌کند.</p>
+    <p class="lead en">I'm <b>Ahmad Sorayya</b>, a digital product designer and developer. I build <b>websites</b>, <b>online stores</b>, <b>brand identities</b> and <b>animation</b> as one connected whole: precise design, clean code and speed people can feel.</p>
     <div class="cta">
      <a class="btn b-red" href="#work"><span class="fa">دیدن نمونه‌کارها</span><span class="en">See the work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
      <a class="btn b-line" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29A9EB"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><span class="fa">پیام در تلگرام</span><span class="en">Message on Telegram</span></a>
@@ -449,7 +456,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
    </div>
   </div>
   <div class="hstats">
-   <div><b><span class="cn" data-n="9">0</span><em>+</em></b><span class="fa">وب‌سایت و فروشگاه زنده</span><span class="en">Live sites and stores</span></div>
+   <div><b><span class="cn" data-n="14">0</span></b><span class="fa">پروژه اصلی و دموی زنده</span><span class="en">Featured projects &amp; demos</span></div>
    <div><b><span class="cn" data-n="3">0</span></b><span class="fa">برند و هویت بصری</span><span class="en">Brands and identities</span></div>
    <div><b>2D<em>/</em>3D</b><span class="fa">انیمیشن زنده در مرورگر</span><span class="en">Live animation in the browser</span></div>
    <div><b><span class="cn" data-n="100">0</span><em>%</em></b><span class="fa">فارسی و راست‌چین از پایه</span><span class="en">Persian and RTL by design</span></div>
@@ -466,6 +473,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
    <div class="filters" role="group" aria-label="Filter" id="filters">
     <button class="chip" data-f="all" aria-pressed="true"><span class="fa">همه</span><span class="en">All</span></button>
     <button class="chip" data-f="shop" aria-pressed="false"><span class="fa">فروشگاهی</span><span class="en">E-commerce</span></button>
+    <button class="chip" data-f="game" aria-pressed="false"><span class="fa">بازی آنلاین</span><span class="en">Online games</span></button>
     <button class="chip" data-f="web" aria-pressed="false"><span class="fa">آموزشی و خدماتی</span><span class="en">Services &amp; education</span></button>
     <button class="chip" data-f="anim" aria-pressed="false"><span class="fa">برند و انیمیشن</span><span class="en">Brand &amp; animation</span></button>
     <button class="chip" data-f="video" aria-pressed="false"><span class="fa">ویدیو</span><span class="en">Video</span></button>
@@ -476,7 +484,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
  <div class="x3" id="x3">
   <div class="x3-stage">
    <canvas aria-hidden="true"></canvas>
-   <button class="x3-hit" data-open="lunapark" aria-label="Open project"></button>
+   <button class="x3-hit" data-open="yarook" aria-label="Open project"></button>
    <div class="x3-ps" id="x3ps"></div>
    <div class="x3-ui">
     <button class="x3-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -547,7 +555,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
      <figcaption class="mb"><b><span class="fa">«Liftoff»: صحنه‌ی انیمیشن وکتور، کاملاً دست‌ساز و زنده</span><span class="en">“Liftoff”: hand-built vector explainer scene, running live</span></b><em><span class="fa">انیمیشن دوبعدی</span><span class="en">2D Animation</span></em></figcaption>
     </figure>
     <figure class="mc rv" data-f="anim" style="margin:0">
-     <div class="mm card__three" id="three-host"><span class="live">● Live 3D</span></div>
+     <div class="mm card__three" id="three-host"><img class="three-fallback" src="more/logo-main.webp" alt="NORTHPEAK logo" loading="lazy"><span class="live" id="three-label">NORTHPEAK</span></div>
      <figcaption class="mb"><b><span class="fa">رونمایی سه‌بعدی لوگوی NORTHPEAK، رندر زنده؛ بکشید تا بچرخد</span><span class="en">NORTHPEAK 3D logo reveal, real-time render; drag to rotate</span></b><em><span class="fa">انیمیشن سه‌بعدی</span><span class="en">3D Animation</span></em></figcaption>
     </figure>
    </div>
@@ -589,7 +597,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
 </section>
 </main>
 
-<footer><div class="wrap"><span class="lat">© <span id="yr"></span> AhmadEngArt</span><span class="fa">طراحی و ساخت: AhmadEngArt</span><span class="en">Designed &amp; built by AhmadEngArt</span></div></footer>
+<footer><div class="wrap"><span class="lat">© <span id="yr"></span> AhmadEngArt</span><span class="fa">طراحی و ساخت: AhmadEngArt</span><span class="en">Designed &amp; built by AhmadEngArt</span><a href="https://github.com/alef3e" target="_blank" rel="noopener" aria-label="AhmadEngArt on GitHub">GitHub ↗</a></div></footer>
 
 <a class="pill" id="pill" href="https://t.me/ohokidscartoon" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M5.4 11.8l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#29A9EB"/></svg><span class="fa">مشاوره‌ی رایگان</span><span class="en">Free consult</span></a>
 
@@ -599,6 +607,13 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
 const T=(fa,en)=>`<span class="fa">${fa}</span><span class="en">${en}</span>`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const CASES=[
+ {id:'yarook',f:'game',url:'https://yarook.ir/',host:'yarook.ir',bg:'#151E2C',img:'work/web-yarook.jpg',video:'work/yarook-motion.mp4',poster:'work/web-yarook.jpg',gal:['video:work/yarook-motion.mp4','work/web-yarook.jpg','work/yarook-nard.webp','work/yarook-hokm.webp'],
+  lab:T('پلتفرم بازی آنلاین · طراحی و توسعه','Online multiplayer games · Product development'),c:0,st:T('محصول آنلاین','Live product'),t:T('یاروک','Yarook'),
+  d:T('پلتفرم بازی‌های آنلاین چندنفره ایرانی با اتاق‌های بازی، رابط تعاملی و مجموعه‌ای از بازی‌های رومیزی و کارتی.','An Iranian multiplayer gaming platform with game rooms, interactive interfaces and a collection of board and card games.'),
+  tags:['Multiplayer','Game UI','Web application','RTL','Motion showcase'],
+  more:{fa:['نمایش سینمایی چندلایه از تصاویر واقعی محصول؛ ویدئو نمایشی و بدون ضبط بازی زنده','طراحی تجربه کاربری و جریان ورود به اتاق بازی','مجموعه بازی‌های رومیزی و کارتی از جمله تخته‌نرد و حکم','توسعه و نگهداری محصول آنلاین'],en:['Layered cinematic showcase using real product screenshots (not live gameplay recording)','Game room experience and player-facing flows','Board and card games including backgammon and Hokm','Development and maintenance of a live online product']},
+  facts:[[T('نقش','Role'),T('مالک محصول، طراحی و توسعه','Product owner, design & development')],[T('پلتفرم','Platform'),T('وب','Web')]]},
+
  {id:'lunapark',f:'web',url:'lunapark/',host:'lunapark · demo',bg:'#201333',img:'work/web-lunapark.webp',gal:['work/web-lunapark.webp','lunapark/island.webp'],
   lab:T('شهربازی خیالی · طراحی تعاملی و توسعه','Immersive amusement park · UI design & build'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),
   t:T('لوناپارک','LUNAPARK'),
@@ -606,7 +621,7 @@ const CASES=[
   tags:['UI/UX','Immersive web','Motion','Bilingual','RTL'],
   more:{fa:['جزیره‌ و هویت بصری اختصاصی با جلوه‌های نوری و پارالاکس','سه منطقهٔ تفریحی تعاملی و معرفی جاذبه‌ها','انتخاب تاریخ، تعداد بازدیدکننده و نوع بلیت با محاسبهٔ مبلغ نمونه','طراحی واکنش‌گرا و تغییر زبان انگلیسی و فارسی'],en:['Original floating-island art direction, light effects and parallax','Three interactive districts with attraction details','Date, guest count and pass type with instant sample pricing','Responsive English and Persian experience']},
   facts:[[T('نقش','Role'),T('طراحی، تصویرسازی و توسعهٔ رابط','Art direction, imagery and front-end development')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('شهربازی خیالی؛ رزرو نمونه و بدون پرداخت','Fictional park; sample tickets only')]]},
- {id:'masir',f:'web',url:'masir/',host:'masir · demo',bg:'#DDE4FA',img:'work/web-masir.webp',gal:['work/web-masir.webp','work/web-masir-mobile.webp','work/web-masir-flow.webp'],
+ {id:'masir',f:'web shop',url:'masir/',host:'masir · demo',bg:'#DDE4FA',img:'work/web-masir.webp',gal:['work/web-masir.webp','work/web-masir-mobile.webp','work/web-masir-flow.webp'],
   lab:T('سایت آموزشی · طراحی رابط و پیاده‌سازی','Education platform · UI design & build'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),
   t:T('مسیر','MASIR'),
   d:T('سایت یک مؤسسه‌ی آزمون آزمایشی و کنکور: تقویم آزمون، کارنامه‌ی تحلیلی با نمودار، ابزار تخمین رتبه و فروشگاه کتاب کمک‌آموزشی.','A test-prep institute site: exam calendar, an analytical report card with charts, a rank estimator and a study-book store.'),
@@ -689,6 +704,8 @@ const CASES=[
  tags:['E-commerce','RTL','UI/UX'],more:{fa:['برآورد تعداد پنل با مصرف ماهانه','فیلتر محصولات و خرید آزمایشی'],en:['Panel estimates based on monthly use','Product filters and demo checkout']},
  facts:[[T('نقش','Role'),T('طراحی و توسعه','Design and development')]]}
 ];
+const priority=['yarook','darspol'];
+CASES.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));
 const MORE=[
  {f:'video',kind:'video',src:'more/doc-shorts.mp4',poster:'more/doc-shorts.webp',t:T('کانال مستند فارسی: شورت‌های روایی با اسناد متحرک، زیرنویس فارسی و منبع روی تصویر','Persian documentary channel: narrative Shorts with animated documents, Persian captions and on-screen sources'),e:T('تدوین و موشن‌گرافیک','Editing & motion graphics')},
  {f:'video',kind:'video',src:'more/v-reel.mp4',poster:'more/v-reel.webp',pos:'center 30%',t:T('«New Drop»: ریلز فشن با کات‌های هم‌زمان با بیت و تایپوگرافی متحرک','“New Drop” fashion reel: beat-synced cuts, flash transitions, kinetic type'),e:T('ریلز اینستاگرام','Instagram Reels')},
@@ -737,7 +754,7 @@ let x3=null;
  $('#x3ps').innerHTML=CASES.map(c=>`<article class="x3-p"><span class="lab">${c.lab}</span><h3>${c.t}</h3><span class="status ${c.c?'c':''}"><i></i>${c.st}</span><p>${c.d}</p><div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
   <div class="cact"><a class="btn b-w" href="${c.url}" ${ext(c.url)?'target="_blank" rel="noopener"':''}>${T(c.c?'دموی زنده':'دیدن سایت',c.c?'Live demo':'Visit site')}${arrow}</a><button class="btn b-line" data-open="${c.id}">${T('جزئیات پروژه','Case details')}</button></div></article>`).join('');
  document.documentElement.classList.add('x3-on');
- import('./more/work3d.js').then(m=>{x3=m.start(CASES,$('#x3'))}).catch(()=>document.documentElement.classList.remove('x3-on'));
+ import('./more/work3d.js?v=20261228-2').then(m=>{x3=m.start(CASES,$('#x3'))}).catch(()=>document.documentElement.classList.remove('x3-on'));
 })();
 
 /* more */
@@ -747,7 +764,7 @@ mg.insertAdjacentHTML('beforeend',MORE.map((m,i)=>[m,i]).filter(([m])=>m.kind===
 
 $('#svc').innerHTML=SVC.map(s=>`<div class="sv rv"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="st rv"><div class="n">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-$('#mq').innerHTML=Array(2).fill(['MASIR','ASTROPARK','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#mq').innerHTML=Array(2).fill(['YAROOK','LUNAPARK','MASIR','ASTROPARK','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
 $('#yr').textContent=new Date().getFullYear();
 
 /* hero visual */
@@ -759,7 +776,7 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
 
 /* filters */
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
- $$('.case').forEach(c=>c.hidden=!(f==='all'||c.dataset.f===f));$$('.mc').forEach(c=>c.hidden=!(f==='all'||c.dataset.f===f||(f==='shop'&&false)));if(x3)x3.filter(f);});
+ $$('.case').forEach(c=>c.hidden=!(f==='all'||c.dataset.f.split(' ').includes(f)));$$('.mc').forEach(c=>c.hidden=!(f==='all'||c.dataset.f===f||(f==='shop'&&false)));if(x3)x3.filter(f);});
 
 /* dialog */
 const dlg=$('#dlg'),sheet=$('#sheet');
@@ -767,7 +784,7 @@ const galNav=n=>n>1?`<div class="gnav"><button data-g="1" aria-label="Next">›<
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');
  if(o){const c=CASES.find(x=>x.id===o.dataset.open);
-  sheet.innerHTML=`<button class="x" data-x aria-label="Close">×</button><div class="gal" id="gal">${c.gal.map(g=>g.startsWith('video:')?`<div><video src="${g.slice(6)}" poster="${c.poster}" autoplay muted loop playsinline></video></div>`:`<div><img src="${g}" alt=""></div>`).join('')}</div>${galNav(c.gal.length)}
+  sheet.innerHTML=`<button class="x" data-x aria-label="Close">×</button><div class="gal" id="gal">${c.gal.map(g=>g.startsWith('video:')?`<div><video src="${g.slice(6)}" poster="${c.poster}" autoplay muted loop playsinline ${c.id==='yarook'?'controls':'' }></video></div>`:`<div><img src="${g}" alt=""></div>`).join('')}</div>${galNav(c.gal.length)}
   <div class="cd"><div><span class="lab">${c.lab}</span><h2 id="dT">${c.t}</h2><p>${c.d}</p><ul class="fa">${c.more.fa.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="en">${c.more.en.map(x=>`<li>${x}</li>`).join('')}</ul>
    <div class="cact" style="margin-top:22px"><a class="btn b-red" href="${c.url}" ${ext(c.url)?'target="_blank" rel="noopener"':''}>${T(c.c?'دموی زنده':'دیدن سایت',c.c?'Live demo':'Visit site')}${arrow}</a>${c.extra?`<a class="btn b-out" href="${c.extra[0]}" target="_blank" rel="noopener">${c.extra[1]}</a>`:''}</div></div>
    <div class="facts">${c.facts.map(f=>`<div><small>${f[0]}</small><b>${f[1]}</b></div>`).join('')}</div></div>`;
@@ -796,7 +813,7 @@ $('#burger').onclick=()=>$('#mnav').classList.add('on');
 
 /* language */
 const html=document.documentElement;
-function setLang(l){html.lang=l;html.dir=l==='fa'?'rtl':'ltr';try{localStorage.setItem('lang',l)}catch(_){}}
+function setLang(l){if(!['en','fa'].includes(l))l='en';html.lang=l;html.dir=l==='fa'?'rtl':'ltr';document.title=l==='fa'?'AhmadEngArt | طراحی محصول دیجیتال و توسعه وب':'AhmadEngArt | Digital Product Designer & Web Developer';document.querySelector('meta[name=description]').content=l==='fa'?'احمد ثریا، طراح محصول دیجیتال و توسعه‌دهنده وب، فروشگاه اینترنتی، بازی آنلاین و موشن. پذیرش پروژه دورکاری.':'Ahmad Sorayya designs and builds digital products: responsive websites, e-commerce, multiplayer games, brand identity and motion. Available for remote projects.';try{localStorage.setItem('lang',l)}catch(_){}}
 $('#lang').onclick=()=>setLang(html.lang==='fa'?'en':'fa');
 try{const s=localStorage.getItem('lang');if(s)setLang(s)}catch(_){}
 
@@ -805,12 +822,12 @@ addEventListener('scroll',()=>{$('#hdr').classList.toggle('solid',scrollY>30);$(
 
 /* reveal, counters, videos, 3D */
 const cnt=el=>{const n=+el.dataset.n,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('vis');io.unobserve(en.target)}}),{threshold:.08});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('is-revealed');io.unobserve(en.target)}}),{threshold:.08});
 $$('.rv').forEach(el=>io.observe(el));
 const co=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){cnt(en.target);co.unobserve(en.target)}}));$$('.cn').forEach(el=>co.observe(el));
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'120px'});
 $$('video[data-lv]').forEach(v=>vo.observe(v));
-const h3=$('#three-host');if(h3){const to=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){to.disconnect();import('./more/anim3d.js')}},{rootMargin:'300px'});to.observe(h3)}
+const h3=$('#three-host');if(h3){const to=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){to.disconnect();let supported=false;try{supported=!!document.createElement('canvas').getContext('webgl2')}catch(_){}if(supported&&!matchMedia('(prefers-reduced-motion:reduce)').matches)import('./more/anim3d.js').then(()=>{if(h3.querySelector('canvas')){h3.classList.add('has-3d');$('#three-label').textContent='● Live 3D';}}).catch(()=>{});}},{rootMargin:'200px'});to.observe(h3)}
 </script>
 </body>
 </html>

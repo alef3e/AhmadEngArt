@@ -7,6 +7,7 @@ const PH = (x, y, w = 350, h = 734) => [x, y, w, h];
 const phones = id => [`work/web-${id}-mobile.webp`, PH(625, 110), PH(1075, 190)];
 // glow colour, and the pieces that float in front: [image, crop A, crop B]
 const LOOK = {
+  yarook: ['#28b6ff', ['work/yarook-nard.webp', [0, 0, 780, 1688], null]],
   lunapark: ['#a45cff', ['lunapark/island.webp', [640, 60, 560, 560], [180, 330, 420, 420]]],
   masir: ['#2f5bff', phones('masir')],
   astropark: ['#6b4dff', phones('astropark')],
@@ -239,6 +240,10 @@ export function start(CASES, root) {
       const u = it.mat.uniforms;
       u.map.value = texture(slabPicture(img, it.c.host), true); u.has.value = 1; img.close();
       renderer.initTexture(u.map.value);
+      if (it.c.id==='yarook' && it.c.video){
+        const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.src=it.c.video;
+        it.video=v;it.videoTime=-1;it.videoPlaying=false;u.map.value.generateMipmaps=false;u.map.value.minFilter=THREE.LinearFilter;
+      }
       if (s) {
         const t = texture(s, false);
         it.sats.forEach(({ m, r }) => {
@@ -253,6 +258,7 @@ export function start(CASES, root) {
   }
   function unload(it) {
     if (it.state !== 2) return;
+    if(it.video){it.video.pause();it.video.removeAttribute('src');it.video.load();it.video=null;it.videoPlaying=false;}
     const u = it.mat.uniforms; u.map.value.dispose(); u.map.value = null; u.has.value = 0;
     it.sats.forEach(({ m }) => { const q = m.material.uniforms; if (q.map.value) q.map.value.dispose(); q.map.value = null; q.has.value = 0; });
     it.state = 0;
@@ -315,6 +321,16 @@ export function start(CASES, root) {
     frames.forEach((l, k) => { const z = (((k * 2 + pos * 6) % 22) + 22) % 22 - 20; l.position.z = z; l.rotation.z = z * 0.035; l.material.opacity = 0.34 * ss(-20, -12, z) * (1 - ss(-3.5, 0.5, z)); });
     dust.material.uniforms.run.value = pos * 13 + time * 0.25;
     cam.position.x = px * 0.35 + Math.sin(pos * 2.4) * 0.12; cam.position.y = -py * 0.25; cam.rotation.z = Math.sin(pos * Math.PI) * 0.02;
+    items.forEach(it=>{
+      const v=it.video;if(!v)return;
+      const active=it.g.visible && list.includes(it) && Math.abs(list.indexOf(it)-pos)<.7;
+      if(active&&!it.videoPlaying){it.videoPlaying=true;v.play().catch(()=>{});}
+      if(!active&&it.videoPlaying){v.pause();it.videoPlaying=false;}
+      if(active&&v.readyState>=2&&Math.floor(v.currentTime*24)!==it.videoTime){
+        const tex=it.mat.uniforms.map.value, c=tex.image, g=c.getContext('2d'), bar=58, k=Math.min(c.width/v.videoWidth,(c.height-bar)/v.videoHeight);
+        g.fillStyle='#0a1021';g.fillRect(0,bar,c.width,c.height-bar);g.drawImage(v,(c.width-v.videoWidth*k)/2,bar+(c.height-bar-v.videoHeight*k)/2,v.videoWidth*k,v.videoHeight*k);tex.needsUpdate=true;it.videoTime=Math.floor(v.currentTime*24);
+      }
+    });
     renderer.render(scene, cam);
 
     list.forEach((it, k) => {
@@ -349,7 +365,7 @@ export function start(CASES, root) {
     slow = dt > 0.028 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 40 && dpr > 1) { dpr = Math.max(1, dpr * 0.75); slow = -60; layout(); }
   }
-  const play = on => { if (on === running) return; running = on; if (on) { last = performance.now(); raf = requestAnimationFrame(loop); } else cancelAnimationFrame(raf); };
+  const play = on => { if (on === running) return; running = on; if (on) { last = performance.now(); raf = requestAnimationFrame(loop); } else {cancelAnimationFrame(raf);items.forEach(it=>{if(it.video){it.video.pause();it.videoPlaying=false;}});} };
   new IntersectionObserver(es => play(es[es.length - 1].isIntersecting && !window.__still), { rootMargin: '20%' }).observe(root);
 
   if (matchMedia('(hover:hover)').matches) stage.addEventListener('pointermove', e => { tx = e.clientX / vw * 2 - 1; ty = e.clientY / vh * 2 - 1; });
@@ -366,7 +382,7 @@ export function start(CASES, root) {
   layout(); pos = target(); stream();
   return {
     filter(f) {
-      list = items.filter(it => f === 'all' || it.c.f === f);
+      list = items.filter(it => f === 'all' || it.c.f.split(' ').includes(f));
       root.hidden = !list.length;
       if (!list.length) { list = items; return; }
       panels.forEach(p => { p._on = false; p.style.visibility = 'hidden'; p.style.opacity = 0; });
