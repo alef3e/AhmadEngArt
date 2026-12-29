@@ -456,7 +456,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
    </div>
   </div>
   <div class="hstats">
-   <div><b><span class="cn" data-n="16">0</span></b><span class="fa">پروژه اصلی و دموی زنده</span><span class="en">Featured projects &amp; demos</span></div>
+   <div><b><span class="cn" data-n="19">0</span></b><span class="fa">پروژه اصلی و دموی زنده</span><span class="en">Featured projects &amp; demos</span></div>
    <div><b><span class="cn" data-n="3">0</span></b><span class="fa">برند و هویت بصری</span><span class="en">Brands and identities</span></div>
    <div><b>2D<em>/</em>3D</b><span class="fa">انیمیشن زنده در مرورگر</span><span class="en">Live animation in the browser</span></div>
    <div><b><span class="cn" data-n="100">0</span><em>%</em></b><span class="fa">فارسی و راست‌چین از پایه</span><span class="en">Persian and RTL by design</span></div>
@@ -475,6 +475,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
     <button class="chip" data-f="shop" aria-pressed="false"><span class="fa">فروشگاهی</span><span class="en">E-commerce</span></button>
     <button class="chip" data-f="game" aria-pressed="false"><span class="fa">بازی آنلاین</span><span class="en">Online games</span></button>
     <button class="chip" data-f="web" aria-pressed="false"><span class="fa">آموزشی و خدماتی</span><span class="en">Services &amp; education</span></button>
+    <button class="chip" data-f="biz" aria-pressed="false"><span class="fa">فرایند و تحلیل</span><span class="en">Operations &amp; analysis</span></button>
     <button class="chip" data-f="anim" aria-pressed="false"><span class="fa">برند و انیمیشن</span><span class="en">Brand &amp; animation</span></button>
     <button class="chip" data-f="video" aria-pressed="false"><span class="fa">ویدیو</span><span class="en">Video</span></button>
    </div>
@@ -607,7 +608,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
 const T=(fa,en)=>`<span class="fa">${fa}</span><span class="en">${en}</span>`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const CASES=[
- {id:'petroledger',f:'web',url:'petroledger/',host:'PetroLedger · live demo',bg:'#101c26',img:'work/petro-overview.jpg',gal:['work/petro-overview.jpg','work/petro-boq.jpg','work/petro-fa.jpg'],
+ {id:'petroledger',f:'web biz',url:'petroledger/',host:'PetroLedger · live demo',bg:'#101c26',img:'work/petro-overview.jpg',gal:['work/petro-overview.jpg','work/petro-boq.jpg','work/petro-fa.jpg'],
   lab:T('صنعت نفت و گاز · طراحی و توسعه نرم‌افزار','Oil & gas · EPC project controls'),c:1,st:T('نمونه تعاملی','Interactive demo'),t:T('پترو لجر','PetroLedger'),
   d:T('سامانه دوزبانه مدیریت مالی پروژه‌های EPC؛ متره و برآورد، کنترل هزینه، مدیریت پیمان، صورت‌وضعیت و گزارش‌های مدیریتی.','Bilingual EPC cost management workspace for quantity surveying, budgets, contracts, payment certificates and management reports.'),
   tags:['EPC','Cost control','BOQ','SaaS','Data visualization','RTL'],
@@ -620,6 +621,27 @@ const CASES=[
   tags:['SaaS','HR dashboard','UI/UX','Interactive charts','RTL','Responsive'],
   more:{fa:['هشت بخش تعاملی با تم روشن و تیره و پشتیبانی انگلیسی و فارسی','جستجو، افزودن و ویرایش کارکنان و ارزیابی زنده KPI','ثبت تاریخ‌دار تردد، بررسی درخواست‌ها و تقویم ماهانه','خروجی CSV و گزارش قابل چاپ؛ داده‌های نمونه و ذخیره محلی'],en:['Eight interactive modules, light and dark themes, English and Persian layouts','Employee search and editing, live KPI evaluation and radar visualization','Dated attendance records, request review and monthly calendar','CSV exports and printable reports; sample records saved locally']},
   facts:[[T('نقش','Role'),T('طراحی محصول و توسعه فرانت‌اند','Product design & frontend development')],[T('نوع','Type'),T('نمونه تعاملی با داده‌های آزمایشی','Interactive demo using sample data')],[T('زبان','Language'),T('انگلیسی و فارسی','English & Persian')],[T('سال','Year'),'2026']]},
+
+ {id:'salesflow',f:'biz',url:'cases/sales-flow/',host:'sales flow · demo',bg:'#0E1118',img:'work/web-salesflow.webp',gal:['work/web-salesflow.webp','work/web-salesflow-mobile.webp','work/web-salesflow-flow.webp'],
+  lab:T('اتوماسیون فروش · طراحی جریان کار','Sales automation · Workflow design'),c:1,st:T('نمونه تعاملی','Interactive sample'),t:T('اتوماسیون فروش','Sales Flow'),
+  d:T('جریان کاری که پیام‌های اینستاگرام، واتساپ و سایت را جمع می‌کند، قیمت را از انبار می‌خواند، پاسخ می‌دهد و سفارش‌های بزرگ را به مدیر فروش می‌رساند.','A workflow that collects Instagram, WhatsApp and website enquiries, reads prices from the warehouse, replies, and sends large orders to the sales director.'),
+  tags:['n8n','CRM','ERP integration','Telegram alerts','ROI model'],
+  more:{fa:['سه سناریوی تعاملی: استعلام قیمت، سفارش بزرگ و سوال مبهم','محاسبه‌گر بازگشت سرمایه با نقطه‌ی سربه‌سر','ارجاع به کارشناس وقتی پاسخ قطعی نیست','صف پیام برای زمان قطعی سرویس'],en:['Three interactive scenarios: price check, large order and unclear question','Payback calculator with a break-even month','Handover to a person when the answer is uncertain','Message queue that covers service outages']},
+  facts:[[T('نقش','Role'),T('طراحی فرایند و مدل مالی','Process design and financial model')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('ارقام نمونه؛ برای نمایش روش کار','Sample figures that show the method')]]},
+
+ {id:'billing',f:'biz',url:'cases/contract-billing/',host:'contract billing · demo',bg:'#0E1118',img:'work/web-billing.webp',gal:['work/web-billing.webp','work/web-billing-mobile.webp','work/web-billing-flow.webp'],
+  lab:T('امور پیمان نفت و گاز · صورت‌وضعیت و لایحه','Oil & gas contracts · Billing & claims'),c:1,st:T('نمونه تعاملی','Interactive sample'),t:T('صورت‌وضعیت و لایحه','Contract Billing'),
+  d:T('صورت‌وضعیت موقت یک پروژه‌ی پایپینگ در عسلویه: ریزمتره، تعدیل و روکش مالی به هم وصل‌اند و لایحه‌ی تاخیرات مسیر بحرانی کنارشان آمده است.','An interim certificate for a piping job in Asaluyeh, with linked measurement, price adjustment and cover sheets, plus a critical-path delay claim.'),
+  tags:['Quantity surveying','Price adjustment','Delay analysis','Piping','Excel'],
+  more:{fa:['ریزمتره‌ی قابل ویرایش که تا خالص پرداخت محاسبه می‌شود','تعدیل بر اساس شاخص هر رشته','کسورات حسن انجام کار، بیمه و پیش‌پرداخت','تفکیک ۸۸ روز تمدید به روزهای با هزینه و بدون هزینه'],en:['Editable measurement sheet that recalculates down to net payment','Price adjustment by trade index','Retention, insurance and advance-payment deductions','An 88-day extension split into days with and without cost']},
+  facts:[[T('نقش','Role'),T('متره، صورت‌وضعیت و تحلیل تاخیرات','Quantity surveying, billing and delay analysis')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('ارقام نمونه؛ برای نمایش روش کار','Sample figures that show the method')]]},
+
+ {id:'searchgrowth',f:'biz',url:'cases/search-growth/',host:'search growth · demo',bg:'#0E1118',img:'work/web-searchgrowth.webp',gal:['work/web-searchgrowth.webp','work/web-searchgrowth-mobile.webp','work/web-searchgrowth-flow.webp'],
+  lab:T('سئو فنی و گوگل ادز · ممیزی و تحلیل','Technical SEO & Google Ads · Audit & analysis'),c:1,st:T('نمونه تعاملی','Interactive sample'),t:T('رشد جست‌وجو','Search Growth'),
+  d:T('ممیزی فنی سئو و تحلیل پنج کمپین گوگل ادز برای یک کلینیک ایمپلنت، با جدا کردن جست‌وجوی نام برند از هزینه‌ی واقعی جذب مشتری تازه.','A technical SEO audit and an analysis of five Google Ads campaigns for a dental implant clinic, separating brand searches from the real cost of a new customer.'),
+  tags:['Technical SEO','Google Ads','Core Web Vitals','Schema','Reporting'],
+  more:{fa:['سه ایراد فنی اصلی با نشانه و راه‌حل هرکدام','مقایسه‌ی هزینه‌ی سرنخ، نرخ تبدیل و نرخ کلیک کمپین‌ها','نمای بدون نام برند برای هزینه‌ی واقعی جذب'],en:['Three main technical faults, each with evidence and a fix','Campaign comparison by cost per lead, conversion and click-through rate','A brand-excluded view that shows the real acquisition cost']},
+  facts:[[T('نقش','Role'),T('ممیزی سئو و تحلیل تبلیغات','SEO audit and ads analysis')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('ارقام نمونه؛ برای نمایش روش کار','Sample figures that show the method')]]},
 
  {id:'yarook',f:'game',url:'https://yarook.ir/',host:'yarook.ir',bg:'#151E2C',img:'work/web-yarook.jpg',video:'work/yarook-motion.mp4',poster:'work/web-yarook.jpg',gal:['video:work/yarook-motion.mp4','work/web-yarook.jpg','work/yarook-nard.webp','work/yarook-hokm.webp'],
   lab:T('پلتفرم بازی آنلاین · طراحی و توسعه','Online multiplayer games · Product development'),c:0,st:T('محصول آنلاین','Live product'),t:T('یاروک','Yarook'),
@@ -768,7 +790,7 @@ let x3=null;
  $('#x3ps').innerHTML=CASES.map(c=>`<article class="x3-p"><span class="lab">${c.lab}</span><h3>${c.t}</h3><span class="status ${c.c?'c':''}"><i></i>${c.st}</span><p>${c.d}</p><div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
   <div class="cact"><a class="btn b-w" href="${c.url}" ${ext(c.url)?'target="_blank" rel="noopener"':''}>${T(c.c?'دموی زنده':'دیدن سایت',c.c?'Live demo':'Visit site')}${arrow}</a><button class="btn b-line" data-open="${c.id}">${T('جزئیات پروژه','Case details')}</button></div></article>`).join('');
  document.documentElement.classList.add('x3-on');
- import('./more/work3d.js?v=20261228-2').then(m=>{x3=m.start(CASES,$('#x3'))}).catch(()=>document.documentElement.classList.remove('x3-on'));
+ import('./more/work3d.js?v=20261229-1').then(m=>{x3=m.start(CASES,$('#x3'))}).catch(()=>document.documentElement.classList.remove('x3-on'));
 })();
 
 /* more */
@@ -778,7 +800,7 @@ mg.insertAdjacentHTML('beforeend',MORE.map((m,i)=>[m,i]).filter(([m])=>m.kind===
 
 $('#svc').innerHTML=SVC.map(s=>`<div class="sv rv"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="st rv"><div class="n">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-$('#mq').innerHTML=Array(2).fill(['YAROOK','LUNAPARK','MASIR','ASTROPARK','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#mq').innerHTML=Array(2).fill(['YAROOK','SALES FLOW','CONTRACT BILLING','SEARCH GROWTH','LUNAPARK','MASIR','ASTROPARK','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
 $('#yr').textContent=new Date().getFullYear();
 
 /* hero visual */

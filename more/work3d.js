@@ -8,6 +8,9 @@ const phones = id => [`work/web-${id}-mobile.webp`, PH(625, 110), PH(1075, 190)]
 // glow colour, and the pieces that float in front: [image, crop A, crop B]
 const LOOK = {
   yarook: ['#28b6ff', ['work/yarook-nard.webp', [0, 0, 780, 1688], null]],
+  salesflow: ['#4a78ff', phones('salesflow')],
+  billing: ['#ff9a3c', phones('billing')],
+  searchgrowth: ['#2fbf83', phones('searchgrowth')],
   lunapark: ['#a45cff', ['lunapark/island.webp', [640, 60, 560, 560], [180, 330, 420, 420]]],
   masir: ['#2f5bff', phones('masir')],
   astropark: ['#6b4dff', phones('astropark')],

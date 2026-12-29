@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical SEO and Google Ads | AhmadEngArt</title>
+<meta name="description" content="Technical SEO audit and Google Ads performance analysis for a sample dental clinic.">
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../case.css">
+<style>
+:root{--aD:#7FDDB4}
+.kv{display:grid;gap:0}.kv>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:baseline;padding:15px 0;border-top:1px solid var(--lineD)}.kv>div:first-child{border:0}
+.kv s{text-decoration:none;color:#AEB5C3}.kv b{font-size:30px;line-height:1.2;min-width:3.4em;text-align:end}.kv span,.kv s,.kv b{font-variant-numeric:tabular-nums}
+.br{display:grid;grid-template-columns:minmax(120px,3fr) 9fr;gap:16px;align-items:center;padding:7px 0}.bt{position:relative;height:26px}.bt i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--a);border-start-end-radius:4px;border-end-end-radius:4px}.bt b{position:absolute;top:0;line-height:26px;font-size:15px;white-space:nowrap}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px}.fx small{color:var(--mut);display:block}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr);gap:2px}.kv b{font-size:24px}.kv>div{gap:12px}.fx{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav wrap"><a href="../../">AhmadEngArt</a><button id="lang" aria-label="Change language"><span class="fa">English</span><span class="en">فارسی</span></button></nav><div class="wrap hero"><div><p class="kind"><span class="fa">سئو فنی و گوگل ادز</span><span class="en">Technical SEO and Google Ads</span></p><h1><span class="fa">اول خطاهای فنی، بعد محتوا و تبلیغ</span><span class="en">Fix the technical faults first, then content and ads</span></h1><p class="lead"><span class="fa">ممیزی فنی و برنامه‌ی رشد جست‌وجو برای یک کلینیک ایمپلنت و زیبایی در تهران، با تحلیل پنج کمپین گوگل ادز.</span><span class="en">A technical audit and search growth plan for a dental implant clinic in Tehran, with an analysis of five Google Ads campaigns.</span></p><p class="note"><span class="fa">ارقام این صفحه نمونه‌اند و برای نمایش روش تحلیل آورده شده‌اند.</span><span class="en">Figures on this page are sample data that show the method of analysis.</span></p></div><div class="panel"><h2><span class="fa">سناریوی ۹ ماهه</span><span class="en">Nine-month scenario</span></h2><div class="kv" id="kv"></div></div></div></header><main class="wrap"><section><h2><span class="fa">سه ایراد و راه‌حل هرکدام</span><span class="en">Three faults and their fixes</span></h2><p class="sub"><span class="fa">سایت بیش از ۱۸۰ مقاله داشت، ولی کلمات اصلی در صفحه‌ی ۳ و ۴ نتایج مانده بودند.</span><span class="en">The site had more than 180 articles, yet its main keywords were stuck on pages 3 and 4.</span></p><div class="card scroll"><table id="ft"></table></div></section><section><h2><span class="fa">کدام کمپین واقعاً سرنخ ارزان می‌آورد؟</span><span class="en">Which campaign really brings cheaper leads?</span></h2><p class="sub"><span class="fa">جست‌وجوی نام برند ارزان است چون مخاطبش کلینیک را می‌شناسد. آن را کنار بگذارید تا هزینه‌ی واقعی جذب مشتری تازه دیده شود.</span><span class="en">Brand searches are cheap because those people already know the clinic. Leave them out to see what a new customer really costs.</span></p><div class="seg" id="ms"></div> <div class="seg"><button id="bb"></button></div><div class="card"><div class="stats" id="as"></div><div id="bars"></div></div><div class="card scroll" style="margin-top:24px"><table id="at"></table></div></section></main>
+<footer class="wrap"><div class="foot"><a href="../../#work"><span class="fa">بازگشت به نمونه‌کارها</span><span class="en">Back to selected work</span></a></div></footer>
+<script src="../case.js"></script>
+<script>
+
+const A=[['ایمپلنت، عبارت دقیق','Implant, exact',18400,2245,.82,312,9],['لمینت، عبارتی','Laminate, phrase',24100,2190,.74,245,8],['کلینیک نزدیک من','Clinic near me',14200,1680,.65,228,9],['ارتودنسی، عبارت دقیق','Orthodontics, exact',11800,980,.58,114,8],['نام برند','Brand name',6200,1890,.14,410,10]];
+const usd=v=>'$'+num(v,2),M=[['هزینه هر سرنخ','Cost per lead',a=>a[3]*a[4]/a[5],usd],['نرخ تبدیل','Conversion rate',a=>a[5]/a[3],pct],['نرخ کلیک','Click-through rate',a=>a[3]/a[2],pct]];
+let met=0,brand=true;
+const tot=r=>{const s=i=>r.reduce((t,a)=>t+a[i],0),cost=r.reduce((t,a)=>t+a[3]*a[4],0);return{im:s(2),cl:s(3),ld:s(5),cost}};
+function ads(){
+  const r=A.filter((_,i)=>brand||i<4),t=tot(r),[fa,en,f,fmt]=M[met],mx=Math.max(...A.map(f));
+  $('#ms').innerHTML=M.map((x,i)=>`<button data-m="${i}" aria-pressed="${i===met}">${T(x[0],x[1])}</button>`).join('');
+  $('#bb').textContent=T('بدون نام برند','Exclude brand');$('#bb').setAttribute('aria-pressed',!brand);
+  $('#as').innerHTML=[[T('هزینه هر سرنخ','Cost per lead'),usd(t.cost/t.ld)],[T('سرنخ','Leads'),num(t.ld)],[T('هزینه کل','Total spend'),usd(t.cost)],[T('نرخ تبدیل','Conversion rate'),pct(t.ld/t.cl)]].map(x=>`<div><small>${x[0]}</small><b><bdi>${x[1]}</bdi></b></div>`).join('');
+  $('#bars').innerHTML=`<p style="font-weight:600;margin-bottom:8px">${T(fa,en)}</p>`+r.map(a=>{const w=f(a)/mx*86;return `<div class="br"><span>${T(a[0],a[1])}</span><div class="bt" tabindex="0" data-tip="${T(a[0],a[1])}: ${fmt(f(a))}"><i style="width:${w}%"></i><b style="inset-inline-start:calc(${w}% + 8px)"><bdi>${fmt(f(a))}</bdi></b></div></div>`}).join('');
+  const row=(n,im,cl,cost,ld,q,c='')=>`<tr class="${c}"><td>${n}</td>${[num(im),num(cl),pct(cl/im),usd(cost/cl),usd(cost),num(ld),pct(ld/cl),usd(cost/ld),q].map(x=>`<td class="n"><bdi>${x}</bdi></td>`).join('')}</tr>`;
+  $('#at').innerHTML=`<thead><tr><th>${T('کمپین','Campaign')}</th>${[['نمایش','Impressions'],['کلیک','Clicks'],['نرخ کلیک','CTR'],['هزینه کلیک','CPC'],['هزینه','Spend'],['سرنخ','Leads'],['نرخ تبدیل','CVR'],['هزینه سرنخ','Cost per lead'],['امتیاز کیفیت','Quality score']].map(h=>`<th class="n">${T(...h)}</th>`).join('')}</tr></thead><tbody>${r.map(a=>row(T(a[0],a[1]),a[2],a[3],a[3]*a[4],a[5],num(a[6]))).join('')}${row(T('جمع','Total'),t.im,t.cl,t.cost,t.ld,'','sum')}</tbody>`;
+}
+$('#ms').onclick=e=>{const b=e.target.closest('[data-m]');if(b){met=+b.dataset.m;ads();$(`[data-m="${met}"]`).focus()}};
+$('#bb').onclick=()=>{brand=!brand;ads()};
+boot(()=>{ads();
+  $('#kv').innerHTML=[[T('کلیک ارگانیک در ماه','Organic clicks per month'),num(3400),num(28900)],[T('کلمه در سه رتبه‌ی اول','Keywords in the top three'),num(7),num(64)],[T('تماس و فرم در ماه','Calls and forms per month'),num(48),num(410)],[T('بارگذاری محتوای اصلی (LCP)','Largest Contentful Paint'),num(4.8,1)+T(' ث',' s'),num(1.6,1)+T(' ث',' s')]].map(r=>`<div><span>${r[0]}</span><s>${r[1]}</s><b>${r[2]}</b></div>`).join('');
+  $('#ft').innerHTML=`<thead><tr><th>${T('ایراد','Fault')}</th><th>${T('نشانه','Evidence')}</th><th>${T('اقدام','Fix')}</th></tr></thead><tbody>${[[['صفحه‌های بی‌ارزش در ایندکس','Low-value pages in the index'],['بیش از ۴٬۲۰۰ آدرس پارامتردار و تگ تکراری','More than 4,200 parameter URLs and duplicate tags'],['حذف یا ریدایرکت بیش از ۳٬۸۰۰ صفحه، اصلاح robots.txt و canonical','Removed or redirected more than 3,800 pages, corrected robots.txt and canonicals']],[['رقابت صفحه‌ها با هم','Pages competing with each other'],['۵ صفحه روی «قیمت ایمپلنت دندان»','5 pages targeting “dental implant price”'],['ادغام مقاله‌های هم‌موضوع در یک صفحه‌ی مرجع','Merged related articles into one reference page']],[['کندی نسخه‌ی موبایل','Slow mobile pages'],['LCP برابر ۴٫۸ ثانیه و CLS برابر ۰٫۳۱','LCP of 4.8 s and CLS of 0.31'],['تصاویر WebP، CSS ضروری درون صفحه و کش سمت سرور','WebP images, inlined critical CSS and server caching']]].map(r=>`<tr>${r.map((c,i)=>`<td>${i?T(...c):'<b>'+T(...c)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales enquiry automation | AhmadEngArt</title>
+<meta name="description" content="Workflow design for routing, answering and logging sales enquiries, with a payback calculator.">
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../case.css">
+<style>
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nd{border:1px solid var(--lineD);border-radius:12px;padding:14px;opacity:.42;transition:opacity .25s,background .25s,border-color .25s;min-height:104px}
+.nd b{display:block;line-height:1.4}.nd small{color:#AEB5C3;font-size:13.5px;line-height:1.5;display:block;margin-top:4px}
+.nd.on{opacity:1;background:#22315a;border-color:var(--aD)}.nd.on small{color:#D5DDF3}
+.msg{background:#0E1118;border-radius:12px;padding:14px 16px;margin-bottom:14px;min-height:56px}
+.out{margin-top:14px;min-height:3.4em;color:#fff}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.nd{min-height:0;padding:11px 14px}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav wrap"><a href="../../">AhmadEngArt</a><button id="lang" aria-label="Change language"><span class="fa">English</span><span class="en">فارسی</span></button></nav><div class="wrap hero"><div><p class="kind"><span class="fa">اتوماسیون فروش</span><span class="en">Sales automation</span></p><h1><span class="fa">هر پیام مشتری، پاسخ، ثبت و پیگیری می‌شود</span><span class="en">Every enquiry answered, logged and followed up</span></h1><p class="lead"><span class="fa">طراحی یک جریان کار برای فروش تجهیزات پزشکی: پیام‌های اینستاگرام، واتساپ و سایت وارد یک صف می‌شوند، قیمت و موجودی از انبار خوانده می‌شود و سفارش‌های بزرگ مستقیم به مدیر فروش می‌رسند.</span><span class="en">A workflow design for a medical equipment seller. Instagram, WhatsApp and website messages enter one queue, price and stock come from the warehouse system, and large orders go straight to the sales director.</span></p><p class="note"><span class="fa">ارقام این صفحه فرضی‌اند و برای نمایش روش کار آورده شده‌اند.</span><span class="en">Figures on this page are illustrative and show how the design is evaluated.</span></p></div><div class="panel"><h2><span class="fa">یک پیام را در مسیر دنبال کنید</span><span class="en">Follow a message through the flow</span></h2><div class="seg" id="sc"></div><div class="msg" id="msg"></div><div class="flow" id="flow"></div><p class="out" id="out" aria-live="polite"></p></div></div></header><main class="wrap"><section><h2><span class="fa">بازگشت سرمایه در ۱۲ ماه</span><span class="en">Payback over 12 months</span></h2><p class="sub"><span class="fa">ورودی‌ها را تغییر دهید تا نقطه‌ی سربه‌سر جابه‌جا شود. مبالغ به میلیون تومان است.</span><span class="en">Change the inputs and the break-even point moves. Amounts are in million toman.</span></p><div class="two"><div class="card" id="inp"></div><div class="card"><div class="stats" id="rs"></div><div id="ch"></div></div></div></section><section><h2><span class="fa">معیارهای ارزیابی</span><span class="en">How success is measured</span></h2><p class="sub"><span class="fa">سناریوی نمونه برای مقایسه‌ی وضعیت دستی با ۹۰ روز پس از راه‌اندازی.</span><span class="en">A sample scenario comparing manual handling with 90 days after launch.</span></p><div class="card scroll"><table id="kp"></table></div></section><section class="two"><div><h2><span class="fa">خطا کجا گرفته می‌شود</span><span class="en">Where errors get caught</span></h2></div><div class="card"><ul class="list"><li><b><span class="fa">قیمت فقط از انبار می‌آید</span><span class="en">Prices only come from the warehouse</span></b><span class="fa">هیچ قیمتی در متن‌ها یا پایگاه دانش ذخیره نمی‌شود. هر پاسخ قیمت، یک استعلام لحظه‌ای است.</span><span class="en">No price is stored in the message templates or the knowledge base. Each quote is a live lookup.</span></li><li><b><span class="fa">پاسخ نامطمئن به کارشناس می‌رسد</span><span class="en">Uncertain answers go to a person</span></b><span class="fa">اگر اطمینان پاسخ کمتر از ۰٫۷۸ باشد، گفت‌وگو با خلاصه‌ی نیاز مشتری به کارشناس سپرده می‌شود.</span><span class="en">Below a confidence of 0.78, the chat is handed over with a summary of what the customer needs.</span></li><li><b><span class="fa">قطعی سرویس، پیام را از بین نمی‌برد</span><span class="en">An outage does not lose messages</span></b><span class="fa">پیام‌ها در صف می‌مانند و پیام تکراری دوباره پردازش نمی‌شود.</span><span class="en">Messages wait in a queue and duplicates are not processed twice.</span></li></ul></div></section></main>
+<footer class="wrap"><div class="foot"><a href="../../#work"><span class="fa">بازگشت به نمونه‌کارها</span><span class="en">Back to selected work</span></a></div></footer>
+<script src="../case.js"></script>
+<script>
+
+const N=[['in','دریافت پیام','Receive message','اینستاگرام، واتساپ، سایت','Instagram, WhatsApp, website'],['clean','پاک‌سازی و صف','Clean and queue','حذف پیام تکراری','Duplicates removed'],['stock','استعلام انبار','Check warehouse','قیمت و موجودی لحظه‌ای','Live price and stock'],['answer','پاسخ به مشتری','Reply to customer','بر اساس کاتالوگ تأییدشده','From approved catalogues'],['human','ارجاع به کارشناس','Hand to a person','همراه با خلاصه‌ی گفت‌وگو','With a chat summary'],['alert','خبر به مدیر فروش','Alert sales director','بالای ۲۰۰ میلیون تومان','Above 200 million toman'],['crm','ثبت در CRM','Log in CRM','همه‌ی مسیرها به اینجا می‌رسند','Every route ends here']];
+const S=[['استعلام قیمت','Price check','سلام، قیمت و موجودی اتوکلاو ۲۳ لیتری؟','Hi, price and stock for the 23-litre autoclave?',['in','clean','stock','answer','crm'],'قیمت روز از انبار خوانده و ارسال می‌شود. مشتری و کالای درخواستی در CRM ثبت می‌شود.','The current price is read from the warehouse and sent. The customer and product are logged in the CRM.'],
+['سفارش بزرگ','Large order','برای تجهیز سه مطب، سه یونیت کامل می‌خواهیم.','We need three complete dental units for three practices.',['in','clean','stock','answer','alert','crm'],'ارزش سفارش از آستانه بالاتر است. مدیر فروش فوری باخبر می‌شود و معامله هم‌زمان در CRM باز می‌شود.','The order is above the threshold. The sales director is alerted at once and a deal opens in the CRM.'],
+['سوال مبهم','Unclear question','این دستگاه با سیستم قدیمی ما کار می‌کند؟','Will this work with our old system?',['in','clean','human','crm'],'اطمینان پاسخ کافی نیست، پس کارشناس گفت‌وگو را با خلاصه‌ی آماده ادامه می‌دهد.','Confidence is too low, so a specialist continues the chat with a summary in hand.']];
+let cur=1;
+const I={team:[96,20,200,2,'هزینه‌ی ماهانه‌ی تیم','Monthly team cost'],share:[100,20,100,5,'سهم قابل صرفه‌جویی','Share of that cost saved'],build:[140,20,400,5,'هزینه‌ی راه‌اندازی','Setup cost'],run:[12.5,2,60,.5,'سرور و نگهداری ماهانه','Monthly running cost']};
+const val=k=>k==='share'?num(I[k][0])+T('٪','%'):num(I[k][0],I[k][0]%1?1:0);
+function roi(){
+  const v=k=>I[k][0],save=v('team')*v('share')/100,cum=[];let c=-v('build');
+  for(let i=0;i<12;i++){c+=save-v('run');cum.push(c)}
+  const cost=v('build')+12*v('run'),be=cum.findIndex(x=>x>=0);
+  $('#rs').innerHTML=`<div><small>${T('صرفه‌جویی خالص سال اول','First-year net saving')}</small><b>${num(c)}</b></div><div><small>${T('بازگشت سرمایه','Return on cost')}</small><b>${pct(c/cost,0)}</b></div><div><small>${T('ماه سربه‌سر','Break-even month')}</small><b>${be<0?T('پس از ۱۲ ماه','After 12 months'):num(be+1)}</b></div>`;
+  const W=720,H=300,p=20,hi=Math.max(0,...cum),lo=Math.min(0,...cum),k=(H-70)/(hi-lo||1),y0=p+12+hi*k,bw=W/12;
+  $('#ch').innerHTML=`<p style="font-weight:600">${T('صرفه‌جویی تجمعی در پایان هر ماه','Cumulative saving at the end of each month')}</p><svg viewBox="0 0 ${W} ${H}" width="100%" direction="ltr" role="img" aria-label="${T('نمودار صرفه‌جویی تجمعی','Cumulative saving chart')}">${cum.map((c,i)=>{const h=Math.max(1,Math.abs(c)*k),x=i*bw+10,y=c>=0?y0-h:y0;return `<g data-tip="${T('ماه','Month')} ${num(i+1)}: ${num(c,1)}"><rect x="${i*bw}" y="0" width="${bw}" height="${H}" fill="transparent"/><rect x="${x}" y="${y}" width="${bw-20}" height="${h}" rx="4" fill="var(${c>=0?'--a':'--b'})"/>${c>=0?`<rect x="${x}" y="${y0-Math.min(4,h)}" width="${bw-20}" height="${Math.min(4,h)}" fill="var(--a)"/>`:`<rect x="${x}" y="${y0}" width="${bw-20}" height="${Math.min(4,h)}" fill="var(--b)"/>`}${i===0||i===11?`<text x="${i*bw+bw/2}" y="${c>=0?y-7:y+h+16}" text-anchor="middle" style="fill:var(--tx);font-weight:700">${num(c,c%1?1:0)}</text>`:''}</g>`}).join('')}<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="#565B68"/>${cum.map((_,i)=>`<text x="${i*bw+bw/2}" y="${H-4}" text-anchor="middle">${num(i+1)}</text>`).join('')}</svg>`;
+}
+function flow(){
+  const s=S[cur];
+  $('#sc').innerHTML=S.map((x,i)=>`<button data-s="${i}" aria-pressed="${i===cur}">${T(x[0],x[1])}</button>`).join('');
+  $('#msg').textContent=T(s[2],s[3]);$('#out').textContent=T(s[5],s[6]);
+  $('#flow').innerHTML=N.map(n=>`<div class="nd ${s[4].includes(n[0])?'on':''}"><b>${T(n[1],n[2])}</b><small>${T(n[3],n[4])}</small></div>`).join('');
+}
+$('#sc').onclick=e=>{const b=e.target.closest('[data-s]');if(b){cur=+b.dataset.s;flow();$(`[data-s="${cur}"]`).focus()}};
+$('#inp').oninput=e=>{const k=e.target.dataset.k;I[k][0]=+e.target.value;$('#o-'+k).textContent=val(k);roi()};
+boot(()=>{flow();
+  $('#inp').innerHTML=Object.entries(I).map(([k,i])=>`<label class="fld"><span class="l">${T(i[4],i[5])}<output id="o-${k}">${val(k)}</output></span><input type="range" data-k="${k}" min="${i[1]}" max="${i[2]}" step="${i[3]}" value="${i[0]}"></label>`).join('');roi();
+  const R=[['میانگین زمان پاسخ اول','Average first reply',T('۴ ساعت و ۳۰ دقیقه','4 h 30 min'),T('۱۴ ثانیه','14 seconds')],['تبدیل پیام به پیش‌فاکتور','Enquiries that become quotes',pct(.062),pct(.148)],['گفت‌وگوهای بسته‌شده بدون کارشناس','Chats closed without a person',pct(0,0),pct(.76,0)]];
+  $('#kp').innerHTML=`<thead><tr><th>${T('معیار','Measure')}</th><th class="n">${T('دستی','Manual')}</th><th class="n">${T('پس از ۹۰ روز','After 90 days')}</th></tr></thead><tbody>${R.map(r=>`<tr><td>${T(r[0],r[1])}</td><td class="n">${r[2]}</td><td class="n"><b>${r[3]}</b></td></tr>`).join('')}</tbody>`;
+});
+</script>
+</body>
+</html>
