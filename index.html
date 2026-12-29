@@ -456,7 +456,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
    </div>
   </div>
   <div class="hstats">
-   <div><b><span class="cn" data-n="14">0</span></b><span class="fa">پروژه اصلی و دموی زنده</span><span class="en">Featured projects &amp; demos</span></div>
+   <div><b><span class="cn" data-n="16">0</span></b><span class="fa">پروژه اصلی و دموی زنده</span><span class="en">Featured projects &amp; demos</span></div>
    <div><b><span class="cn" data-n="3">0</span></b><span class="fa">برند و هویت بصری</span><span class="en">Brands and identities</span></div>
    <div><b>2D<em>/</em>3D</b><span class="fa">انیمیشن زنده در مرورگر</span><span class="en">Live animation in the browser</span></div>
    <div><b><span class="cn" data-n="100">0</span><em>%</em></b><span class="fa">فارسی و راست‌چین از پایه</span><span class="en">Persian and RTL by design</span></div>
@@ -607,6 +607,13 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
 const T=(fa,en)=>`<span class="fa">${fa}</span><span class="en">${en}</span>`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const CASES=[
+ {id:'petroledger',f:'web',url:'petroledger/',host:'PetroLedger · live demo',bg:'#101c26',img:'work/petro-overview.jpg',gal:['work/petro-overview.jpg','work/petro-boq.jpg','work/petro-fa.jpg'],
+  lab:T('صنعت نفت و گاز · طراحی و توسعه نرم‌افزار','Oil & gas · EPC project controls'),c:1,st:T('نمونه تعاملی','Interactive demo'),t:T('پترو لجر','PetroLedger'),
+  d:T('سامانه دوزبانه مدیریت مالی پروژه‌های EPC؛ متره و برآورد، کنترل هزینه، مدیریت پیمان، صورت‌وضعیت و گزارش‌های مدیریتی.','Bilingual EPC cost management workspace for quantity surveying, budgets, contracts, payment certificates and management reports.'),
+  tags:['EPC','Cost control','BOQ','SaaS','Data visualization','RTL'],
+  more:{fa:['داشبورد پویا با نمودار هزینه و پیشرفت فیزیکی','ثبت پروژه و نرخ‌های اختصاصی، متره و تغییرات پیمان','محاسبه خالص صورت‌وضعیت و کسورات واردشده','خروجی CSV و PDF از طریق چاپ؛ داده‌های نمونه و ذخیره محلی'],en:['Interactive cost and physical progress dashboard','Project records, custom rate library, BOQ and variations','Net payment calculations using entered contract deductions','CSV export and print-to-PDF; illustrative records and local storage']},
+  facts:[[T('نقش','Role'),T('طراحی محصول و توسعه فرانت‌اند','Product design & frontend development')],[T('نوع','Type'),T('دموی تعاملی، بدون نرخ رسمی','Interactive demo, no official rates')],[T('زبان','Language'),T('انگلیسی و فارسی','English & Persian')],[T('سال','Year'),'2026']]},
+
  {id:'aura-os',f:'web',url:'https://aura-os-ahmadengart.boxythrush8.chatgpt.site',host:'AURA OS · live demo',bg:'#0a1018',img:'work/aura-overview.jpg',gal:['work/aura-overview.jpg','work/aura-performance.jpg','work/aura-fa.jpg'],
   lab:T('سامانه منابع انسانی · طراحی محصول و توسعه فرانت‌اند','HR platform · Product design & frontend development'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),t:T('آورا اواس ۳.۰','AURA OS 3.0'),
   d:T('داشبورد دوزبانه مدیریت منابع انسانی با تحلیل KPI، مدیریت کارکنان، ثبت تردد، درخواست‌های اداری، چارت سازمانی و تقویم تعاملی.','A bilingual workforce intelligence dashboard with KPI analytics, employee records, attendance, approvals, organization map and interactive calendar.'),
