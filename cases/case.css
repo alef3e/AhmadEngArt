@@ -60,3 +60,4 @@ svg text{font-family:SG,Vazirmatn,sans-serif;fill:var(--mut);font-size:13px}
 main.wrap{padding-bottom:88px}
 html[lang=fa] body *{font-variant-numeric:normal}
 @media(max-width:600px){#sheet td:first-child,#at td:first-child{min-width:170px}#ft{min-width:560px}}
+.dl ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px}.dl a{display:flex;align-items:center;gap:16px;min-height:54px;padding:10px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none}.dl a:hover{border-color:var(--tx)}.dl a span span,.dl a>span{color:var(--mut)}.dl a b span{color:var(--tx)}

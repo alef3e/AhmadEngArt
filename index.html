@@ -456,7 +456,7 @@ html[dir=ltr] .mnav{transform:translateX(-100%)}
    </div>
   </div>
   <div class="hstats">
-   <div><b><span class="cn" data-n="19">0</span></b><span class="fa">پروژه اصلی و دموی زنده</span><span class="en">Featured projects &amp; demos</span></div>
+   <div><b><span class="cn" data-n="24">0</span></b><span class="fa">پروژه اصلی و دموی زنده</span><span class="en">Featured projects &amp; demos</span></div>
    <div><b><span class="cn" data-n="3">0</span></b><span class="fa">برند و هویت بصری</span><span class="en">Brands and identities</span></div>
    <div><b>2D<em>/</em>3D</b><span class="fa">انیمیشن زنده در مرورگر</span><span class="en">Live animation in the browser</span></div>
    <div><b><span class="cn" data-n="100">0</span><em>%</em></b><span class="fa">فارسی و راست‌چین از پایه</span><span class="en">Persian and RTL by design</span></div>
@@ -678,6 +678,36 @@ const CASES=[
   tags:['E-commerce','Automotive','UI/UX','RTL','Bilingual'],
   more:{fa:['جست‌وجوی قطعه بر اساس برند و مدل خودرو، با فهرست مدل‌هایی که با برند تغییر می‌کند','فیلتر دسته‌ی قطعه، مرتب‌سازی قیمت و جست‌وجوی زنده با نام یا کد قطعه، با پشتیبانی از ارقام فارسی','دو زبانه‌ی کامل فارسی و انگلیسی با تغییر جهت صفحه و قالب قیمت و اعداد','نمایش سریع هر قطعه با خودروی سازگار و کد قطعه، و سبد خرید با تغییر تعداد','سبک و سریع: بدون کتابخانه‌ی جانبی، با سبد خرید و زبان ذخیره‌شده در مرورگر'],en:['Part finder by make and model, with the model list following the chosen make','Category filter, price sorting and live search by part name or code, including Persian digits','Full Persian and English versions that flip page direction, prices and number format','Quick view with the matching car and part code, plus a cart with quantity controls','Lightweight and fast: no libraries, with cart and language saved in the browser']},
   facts:[[T('نقش','Role'),T('طراحی رابط، تجربه کاربری و پیاده‌سازی','UI, UX and front-end build')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('فروشگاه خیالی؛ قیمت‌ها و تطابق قطعات نمونه‌اند','Fictional store; prices and fitment are examples')]]},
+ {id:'phonedesk',f:'biz',url:'cases/phone-reception/',host:'phone reception · demo',bg:'#0E1118',img:'work/web-phonedesk.webp',gal:['work/web-phonedesk.webp','work/web-phonedesk-mobile.webp','work/web-phonedesk-flow.webp'],
+  lab:T('پذیرش تلفنی کلینیک · طراحی سیستم','Clinic phone reception · System design'),c:1,st:T('نمونه تعاملی','Interactive sample'),t:T('پذیرش تلفنی','Phone Reception'),
+  d:T('طراحی سیستمی که تماس‌های کلینیک را به فارسی جواب می‌دهد، نوبت را در تقویم پزشک ثبت می‌کند و سؤال پزشکی را به کارشناس می‌سپارد.','A system design that answers clinic calls in Persian, books slots in the doctor’s calendar and hands medical questions to staff.'),
+  tags:['VoIP','Asterisk','Booking','Persian calendar'],
+  more:{fa:['سه تماس نمونه: رزرو، سؤال پزشکی و خارج از ساعت کاری','بودجه‌ی زمان پاسخ با اسلایدر برای هر مرحله','قواعد روشن برای انتقال تماس به کارشناس'],en:['Three sample calls: booking, medical question and after hours','Response-time budget with a slider for each stage','Clear rules for handing a call to staff']},
+  facts:[[T('نقش','Role'),T('معماری سیستم و طراحی مکالمه','System architecture and call design')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('ارقام نمونه؛ برای نمایش روش کار','Sample figures that show the method')]]},
+ {id:'invoicecheck',f:'biz',url:'cases/invoice-check/',host:'invoice check · demo',bg:'#0E1118',img:'work/web-invoicecheck.webp',gal:['work/web-invoicecheck.webp','work/web-invoicecheck-mobile.webp','work/web-invoicecheck-flow.webp'],
+  lab:T('پردازش اسناد مالی · طراحی فرایند','Financial documents · Process design'),c:1,st:T('نمونه تعاملی','Interactive sample'),t:T('بررسی فاکتور','Invoice Check'),
+  d:T('مسیر ثبت خودکار فاکتور: شناسه‌ی ملی با رقم کنترل سنجیده می‌شود و سند مبهم یا پرمبلغ به حسابدار می‌رسد.','An invoice intake flow that verifies the seller’s national ID by its check digit and sends unclear or high-value documents to an accountant.'),
+  tags:['Accounting','Validation','ERP','Cost analysis'],
+  more:{fa:['آزمایش زنده‌ی فاکتور با شناسه‌ی ملی، مبلغ و دقت خواندن','محاسبه‌ی صرفه‌جویی پس از کسر زمان بازبینی','مقایسه‌ی هزینه‌ی سه‌ساله با ورود دستی'],en:['Live invoice test by national ID, amount and reading confidence','Time saved after review work is deducted','Three-year cost comparison with manual entry']},
+  facts:[[T('نقش','Role'),T('طراحی فرایند و تحلیل هزینه','Process design and cost analysis')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('ارقام نمونه؛ برای نمایش روش کار','Sample figures that show the method')]]},
+ {id:'finalaccount',f:'biz',url:'cases/final-account/',host:'final account · demo',bg:'#0E1118',img:'work/web-finalaccount.webp',gal:['work/web-finalaccount.webp','work/web-finalaccount-mobile.webp','work/web-finalaccount-flow.webp'],
+  lab:T('امور پیمان پتروشیمی · صورت‌وضعیت قطعی و ادعا','Petrochemical contracts · Final account & claims'),c:1,st:T('نمونه تعاملی','Interactive sample'),t:T('صورت‌وضعیت قطعی','Final Account'),
+  d:T('تسویه‌ی نهایی پیمان مخازن ذخیره در ماهشهر، با کنترل سقف ۲۵٪، بهای اقلام جدید و هزینه‌ی دوره‌ی تمدید.','Final settlement of a storage tank contract in Mahshahr, with the 25% change limit, new-item pricing and extended site costs.'),
+  tags:['Final account','Claims','Rate analysis','Storage tanks'],
+  more:{fa:['خالص پرداخت با دو تفسیر از رقم صورت‌وضعیت‌های موقت','کنترل زنده‌ی سقف ۲۵٪ و ۱۰٪ ماده ۲۹','محاسبه‌ی ادعا بر اساس مدت تمدید و بیکاری ماشین‌آلات'],en:['Net payment under two readings of the interim total','Live check of the 25% and 10% limits in Article 29','Claim value by extension length and idle plant days']},
+  facts:[[T('نقش','Role'),T('صورت‌وضعیت، آنالیز بها و ادعا','Billing, rate analysis and claims')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('ارقام نمونه؛ برای نمایش روش کار','Sample figures that show the method')]]},
+ {id:'shopmigration',f:'biz',url:'cases/shop-migration/',host:'shop migration · demo',bg:'#0E1118',img:'work/web-shopmigration.webp',gal:['work/web-shopmigration.webp','work/web-shopmigration-mobile.webp','work/web-shopmigration-flow.webp'],
+  lab:T('سئو فنی فروشگاه · برنامه‌ی انتقال','E-commerce SEO · Migration plan'),c:1,st:T('نمونه تعاملی','Interactive sample'),t:T('مهاجرت فروشگاه','Shop Migration'),
+  d:T('برنامه‌ی انتقال فروشگاهی با ۸۵٬۰۰۰ محصول به Next.js، با قاعده‌ی مشخص برای آدرس محصول، دسته، فیلتر و مرتب‌سازی.','A plan for moving an 85,000-product store to Next.js, with a rule for each product, category, filter and sort address.'),
+  tags:['Technical SEO','Next.js','WooCommerce','Redirects','Schema'],
+  more:{fa:['ابزار تصمیم برای چهار نوع آدرس','چک‌لیست انتقال با روش تأیید هر مرحله','نمونه‌ی داده‌ی ساختاریافته‌ی محصول'],en:['Decision tool for four types of address','Migration checklist with a check for each step','Sample product structured data']},
+  facts:[[T('نقش','Role'),T('برنامه‌ریزی سئو فنی','Technical SEO planning')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('ارقام نمونه؛ برای نمایش روش کار','Sample figures that show the method')]]},
+ {id:'b2bads',f:'biz',url:'cases/b2b-ads/',host:'b2b ads · demo',bg:'#0E1118',img:'work/web-b2bads.webp',gal:['work/web-b2bads.webp','work/web-b2bads-mobile.webp','work/web-b2bads-flow.webp'],
+  lab:T('گوگل ادز B2B · مدل بودجه','B2B Google Ads · Budget model'),c:1,st:T('نمونه تعاملی','Interactive sample'),t:T('قیف تبلیغات B2B','B2B Ads Funnel'),
+  d:T('مدل بودجه‌ی چهار کمپین تجهیزات صنعتی از کلیک تا قرارداد، همراه با بررسی آماری آزمایش صفحه‌ی فرود.','A budget model for four industrial equipment campaigns, from click to contract, with a statistical check of a landing page test.'),
+  tags:['Google Ads','Forecasting','A/B testing','B2B'],
+  more:{fa:['قیف ماهانه از بودجه تا قرارداد','آزمایش فرض‌ها با کیفیت سرنخ و ارزش قرارداد','محاسبه‌ی معنادار بودن آزمایش A/B'],en:['Monthly funnel from budget to contract','Assumption test by lead quality and contract value','A/B test significance calculator']},
+  facts:[[T('نقش','Role'),T('مدل‌سازی و تحلیل تبلیغات','Ads modelling and analysis')],[T('سال','Year'),'2026'],[T('یادداشت','Note'),T('ارقام نمونه؛ برای نمایش روش کار','Sample figures that show the method')]]},
  {id:'niru',f:'web',url:'niru/',host:'niru · women\'s gym',bg:'#FF4F7B',img:'work/web-niru.webp',gal:['work/web-niru.webp','work/web-niru-mobile.webp','work/web-niru-flow.webp'],
   lab:T('باشگاه ورزشی بانوان · طراحی رابط و پیاده‌سازی','Women\'s gym · UI design & build'),c:1,st:T('کانسپت، نسخه‌ی زنده','Concept, live demo'),
   t:T('نیرو','NIRU'),
@@ -790,7 +820,7 @@ let x3=null;
  $('#x3ps').innerHTML=CASES.map(c=>`<article class="x3-p"><span class="lab">${c.lab}</span><h3>${c.t}</h3><span class="status ${c.c?'c':''}"><i></i>${c.st}</span><p>${c.d}</p><div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
   <div class="cact"><a class="btn b-w" href="${c.url}" ${ext(c.url)?'target="_blank" rel="noopener"':''}>${T(c.c?'دموی زنده':'دیدن سایت',c.c?'Live demo':'Visit site')}${arrow}</a><button class="btn b-line" data-open="${c.id}">${T('جزئیات پروژه','Case details')}</button></div></article>`).join('');
  document.documentElement.classList.add('x3-on');
- import('./more/work3d.js?v=20261229-1').then(m=>{x3=m.start(CASES,$('#x3'))}).catch(()=>document.documentElement.classList.remove('x3-on'));
+ import('./more/work3d.js?v=20261229-3').then(m=>{x3=m.start(CASES,$('#x3'))}).catch(()=>document.documentElement.classList.remove('x3-on'));
 })();
 
 /* more */
@@ -800,7 +830,7 @@ mg.insertAdjacentHTML('beforeend',MORE.map((m,i)=>[m,i]).filter(([m])=>m.kind===
 
 $('#svc').innerHTML=SVC.map(s=>`<div class="sv rv"><div class="ic">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="st rv"><div class="n">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-$('#mq').innerHTML=Array(2).fill(['YAROOK','SALES FLOW','CONTRACT BILLING','SEARCH GROWTH','LUNAPARK','MASIR','ASTROPARK','REV PART','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#mq').innerHTML=Array(2).fill(['YAROOK','SALES FLOW','CONTRACT BILLING','SEARCH GROWTH','LUNAPARK','MASIR','ASTROPARK','REV PART','PHONE RECEPTION','INVOICE CHECK','FINAL ACCOUNT','SHOP MIGRATION','B2B ADS','NIRU','NILA','AYLA','DARSPOL','ARKA','VIRA','OHO!','HAMNAFAS','NORTHPEAK','VOLTURA'].map(t=>`<span>${t}</span>`).join('')).join('');
 $('#yr').textContent=new Date().getFullYear();
 
 /* hero visual */

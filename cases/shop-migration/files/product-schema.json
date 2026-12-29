@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://example-shop.ir/#organization",
+      "name": "فروشگاه تخصصی لوازم خانگی پارس",
+      "url": "https://example-shop.ir/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://example-shop.ir/assets/logo.webp",
+        "width": 240,
+        "height": 80
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+98-21-00000000",
+        "contactType": "customer service",
+        "areaServed": "IR",
+        "availableLanguage": "Persian"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://example-shop.ir/p/tv-oled-65c4/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "صفحه اصلی",
+          "item": "https://example-shop.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "تلویزیون و صوتی تصویری",
+          "item": "https://example-shop.ir/c/tv/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "تلویزیون اولد ۶۵ اینچ مدل C4"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://example-shop.ir/p/tv-oled-65c4/#product",
+      "name": "تلویزیون اولد ۶۵ اینچ 4K مدل C4 با گارانتی ۲۴ ماهه",
+      "sku": "OLED-65C4-IR",
+      "mpn": "OLED65C4PSA",
+      "image": [
+        "https://example-shop.ir/cdn/products/oled-65c4-front.avif",
+        "https://example-shop.ir/cdn/products/oled-65c4-side.avif"
+      ],
+      "description": "تلویزیون ۶۵ اینچ با پنل OLED evo، نرخ نوسازی ۱۲۰ هرتز، پردازنده هوشمند نسل ۷ مناسب گیمینگ و سینمای خانگی.",
+      "brand": {
+        "@type": "Brand",
+        "name": "LG"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://example-shop.ir/p/tv-oled-65c4/",
+        "priceCurrency": "IRR",
+        "price": "1185000000",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@id": "https://example-shop.ir/#organization"
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "IR",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 7,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "name": "Lead qualification",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Incoming Message",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "incoming-lead",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "incoming-lead"
+    },
+    {
+      "id": "normalize",
+      "name": "Normalize Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || {};\nconst latin = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));\nconst sender = latin(body.sender_id || '').replace(/[^0-9]/g, '');\nconst text = String(body.message || '').trim();\nif (!sender || !text) throw new Error('sender_id and message are required');\nconst quantity = Math.max(1, Math.floor(Number(body.quantity)) || 1);\nreturn [{ json: { sender_id: sender, channel: body.channel || 'whatsapp', text, quantity, received_at: new Date().toISOString() } }];"
+      }
+    },
+    {
+      "id": "erp",
+      "name": "ERP Price and Stock",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "url": "={{ $env.ERP_BASE_URL }}/api/v1/inventory/check",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "value",
+      "name": "Estimate Order Value",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// The ERP reply carries only stock data, so the customer fields come from the earlier node.\nconst lead = $('Normalize Message').first().json;\nconst erp = $input.first().json;\nconst unit = Number(erp.unit_price_irr);\nconst priced = Number.isFinite(unit) && unit > 0;\nreturn [{ json: {\n  ...lead,\n  product: erp.product_name || lead.text,\n  in_stock: Number(erp.stock || 0) >= lead.quantity,\n  price_found: priced,\n  estimated_order_value_irr: priced ? unit * lead.quantity : 0\n} }];"
+      }
+    },
+    {
+      "id": "crm",
+      "name": "Save Deal in CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        420
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_BASE_URL }}/api/deal/save",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Title",
+              "value": "={{ 'Lead - ' + $json.sender_id }}"
+            },
+            {
+              "name": "PipelineId",
+              "value": "={{ $env.CRM_PIPELINE_ID }}"
+            },
+            {
+              "name": "Price",
+              "value": "={{ $json.estimated_order_value_irr }}"
+            },
+            {
+              "name": "Description",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "router",
+      "name": "Large Order?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "min-value",
+              "leftValue": "={{ $json.estimated_order_value_irr }}",
+              "rightValue": 2000000000,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "alert",
+      "name": "Alert Sales Director",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1320,
+        160
+      ],
+      "parameters": {
+        "chatId": "={{ $env.SALES_DIRECTOR_TELEGRAM_ID }}",
+        "text": "=سفارش بزرگ | شماره: {{ $json.sender_id }} | ارزش تخمینی: {{ $json.estimated_order_value_irr }} ریال",
+        "additionalFields": {}
+      }
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "connections": {
+    "Incoming Message": {
+      "main": [
+        [
+          {
+            "node": "Normalize Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Message": {
+      "main": [
+        [
+          {
+            "node": "ERP Price and Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ERP Price and Stock": {
+      "main": [
+        [
+          {
+            "node": "Estimate Order Value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Estimate Order Value": {
+      "main": [
+        [
+          {
+            "node": "Save Deal in CRM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Large Order?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Large Order?": {
+      "main": [
+        [
+          {
+            "node": "Alert Sales Director",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
